@@ -321,7 +321,7 @@ test('APP_NAME personalises the app', () => {
   eq(plain(h.ctx.getAppData()).appName, 'Priya’s DSA Prep');
   eq(plain(H().ctx.getAppData()).appName, 'DSA Helper');
 });
-test('setup.html personalisation: its SETTINGS JSON is read by the app as-is', () => {
+test('setup page (index.html) personalisation: its SETTINGS JSON is read by the app as-is', () => {
   const fromSetup = { activeSet: 'n75', weekdayTargets: [3, 3, 3, 3, 3, 3, 3], reviewsPerDay: 5, retryDays: 3, planStrategy: 'easyfirst', targetDate: '2027-03-01' };
   const h = H({ props: { SETTINGS: JSON.stringify(fromSetup), OWNER_EMAIL: 'alex.dev@gmail.com', PROBLEMS_CSV_URL: 'https:' + '//alex.github.io/dsa-helper/dsa-problems.csv' } });
   h.ctx.__email = 'alex.dev@gmail.com';
@@ -329,7 +329,7 @@ test('setup.html personalisation: its SETTINGS JSON is read by the app as-is', (
   const sorted = o => JSON.stringify(Object.keys(o).sort().reduce((a, k) => { a[k] = o[k]; return a; }, {}));
   eq(sorted(d.settings), sorted(Object.assign({}, fromSetup, { dayOverrides: {} })));
   eq([d.user.isOwner, d.csvUrl], [true, 'https:' + '//alex.github.io/dsa-helper/dsa-problems.csv']);
-  const setup = require('fs').readFileSync(require('path').join(__dirname, '..', 'setup.html'), 'utf8');
+  const setup = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
   ['OWNER_EMAIL', 'SETTINGS', 'PROBLEMS_CSV_URL', 'APP_NAME', 'SPREADSHEET_ID', 'ALLOWED_EMAILS', 'EDITOR_EMAILS'].forEach(k => ok(setup.includes("'" + k + "'"), 'setup.html generates ' + k));
   ok(/const DEFAULT_SPREADSHEET_ID = '';/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'Code.gs'), 'utf8')), 'no personal sheet ID in the distributed code');
 });
