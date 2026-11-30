@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library Recall — C++ STL · Java Collections · Python</title>
+<meta name="description" content="Revise every built-in data structure and algorithm before a coding interview: C++ STL, Java Collections and the Python standard library — methods, complexity, verified snippets and gotchas.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='.5' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#6366f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f6fb; --surface: #fff; --surface-2: #f6f7fc; --surface-3: #eef0f8; --line: #e4e7f1; --line-2: #cfd4e5;
+  --text: #10132a; --text-2: #363d5a; --muted: #656d89; --faint: #9aa1ba;
+  --accent: #4f46e5; --accent-soft: #eef0ff; --accent-ink: #fff;
+  --o1: #047857; --o1-bg: #dcf5ea; --olog: #0369a1; --olog-bg: #dff1fb; --on: #a15c07; --on-bg: #fdf0d8; --onlog: #b4235a; --onlog-bg: #fde4ee;
+  --warn-bg: #fff6e5; --warn-line: #f5d9a3;
+  --code-bg: #f7f8fc; --code-line: #e4e7f1; --tk-kw: #7c3aed; --tk-str: #0f7a4f; --tk-num: #b45309; --tk-com: #8a91a8; --tk-fn: #1d4ed8; --tk-type: #be185d;
+  --shadow: 0 1px 2px rgba(16, 19, 42, .04), 0 4px 14px rgba(16, 19, 42, .05);
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --grad: linear-gradient(135deg, #0ea5e9, #6366f1 50%, #d946ef);
+  color-scheme: light;
+}
+:root[data-lang="cpp"] { --accent: #2563eb; --accent-soft: #e8f0ff; }
+:root[data-lang="java"] { --accent: #c2410c; --accent-soft: #fff0e6; }
+:root[data-lang="py"] { --accent: #0e7490; --accent-soft: #e2f6f9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14161d; --surface: #1c1f28; --surface-2: #222632; --surface-3: #2a2f3c; --line: #2e3340; --line-2: #3c4252;
+  --text: #e4e6ee; --text-2: #c0c5d2; --muted: #9098aa; --faint: #6b7183;
+  --accent-ink: #10132a; --o1: #74d3a8; --o1-bg: #1d3329; --olog: #7cc4ea; --olog-bg: #1b2e3b; --on: #e8bf6a; --on-bg: #3a2f1a; --onlog: #f09ab8; --onlog-bg: #3a2030;
+  --warn-bg: #2f291c; --warn-line: #4d4126;
+  --code-bg: #171a22; --code-line: #2a2f3b; --tk-kw: #c4a7ff; --tk-str: #8fd6a8; --tk-num: #f0b77a; --tk-com: #727a8f; --tk-fn: #8fb5ff; --tk-type: #f29cc4;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #14161d; --surface: #1c1f28; --surface-2: #222632; --surface-3: #2a2f3c; --line: #2e3340; --line-2: #3c4252;
+  --text: #e4e6ee; --text-2: #c0c5d2; --muted: #9098aa; --faint: #6b7183;
+  --accent-ink: #10132a; --o1: #74d3a8; --o1-bg: #1d3329; --olog: #7cc4ea; --olog-bg: #1b2e3b; --on: #e8bf6a; --on-bg: #3a2f1a; --onlog: #f09ab8; --onlog-bg: #3a2030;
+  --warn-bg: #2f291c; --warn-line: #4d4126;
+  --code-bg: #171a22; --code-line: #2a2f3b; --tk-kw: #c4a7ff; --tk-str: #8fd6a8; --tk-num: #f0b77a; --tk-com: #727a8f; --tk-fn: #8fb5ff; --tk-type: #f29cc4;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"])[data-lang="cpp"], :root[data-theme="dark"][data-lang="cpp"] { --accent: #7aa7f5; --accent-soft: #1f2a42; } :root:not([data-theme="light"])[data-lang="java"], :root[data-theme="dark"][data-lang="java"] { --accent: #f0a06a; --accent-soft: #3a2a20; } :root:not([data-theme="light"])[data-lang="py"], :root[data-theme="dark"][data-lang="py"] { --accent: #6fcbd8; --accent-soft: #19333a; } }
+:root[data-theme="dark"][data-lang="cpp"] { --accent: #7aa7f5; --accent-soft: #1f2a42; }
+:root[data-theme="dark"][data-lang="java"] { --accent: #f0a06a; --accent-soft: #3a2a20; }
+:root[data-theme="dark"][data-lang="py"] { --accent: #6fcbd8; --accent-soft: #19333a; }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+html, body { margin: 0; }
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; font-weight: 600; } a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; }
+code { font-family: var(--mono); font-size: .86em; background: var(--surface-3); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+h1, h2, h3, p { margin: 0; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1320px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; gap: 14px; }
+.logo { width: 38px; height: 38px; border-radius: 12px; background: var(--grad); color: #fff; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 14px; flex: none; }
+.brand b { display: block; font-size: 16px; line-height: 1.15; letter-spacing: -.01em; } .brand span { font-size: 12px; color: var(--muted); }
+.langs { display: flex; gap: 4px; background: var(--surface-3); padding: 4px; border-radius: 14px; margin-left: 10px; }
+.langs button { border: 0; background: transparent; padding: 7px 14px; border-radius: 10px; font-weight: 700; font-size: 13.5px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.langs button i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.langs button[data-l="cpp"] i { background: #3b82f6; } .langs button[data-l="java"] i { background: #ea580c; } .langs button[data-l="py"] i { background: #14b8c4; }
+.langs button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.sp { flex: 1; }
+.search { position: relative; width: min(340px, 34vw); }
+.search input { width: 100%; height: 40px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); padding: 0 34px 0 36px; font: inherit; font-size: 14px; }
+.search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--faint); font-size: 14px; pointer-events: none; }
+.search kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 11px; color: var(--faint); border: 1px solid var(--line-2); border-radius: 6px; padding: 0 6px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; display: grid; place-items: center; font-size: 16px; flex: none; }
+.icon-btn:hover { border-color: var(--faint); }
+#menu { display: none; }
+
+/* layout */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+.side { position: sticky; top: 80px; align-self: start; max-height: calc(100vh - 96px); overflow: auto; padding: 18px 0 30px; scrollbar-width: thin; }
+.side .g { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 16px 10px 6px; }
+.side a { display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 10px; color: var(--text-2); font-weight: 550; font-size: 14px; text-decoration: none; }
+.side a:hover { background: var(--surface-3); } .side a.cur { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.side a .e { width: 20px; text-align: center; flex: none; } .side a .d { margin-left: auto; color: var(--o1); font-size: 12px; font-weight: 800; }
+.side a.hide { display: none; }
+.prog-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+.prog-box b { font-size: 13px; } .prog-box span { font-size: 12.5px; color: var(--muted); }
+.bar { height: 7px; background: var(--surface-3); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; } .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.prog-box .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.link-btn { border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; }
+
+main { min-width: 0; padding: 22px 0 40px; }
+.hero { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 26px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent); }
+.hero h1 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -.03em; font-weight: 800; line-height: 1.15; }
+.hero p { color: var(--muted); margin-top: 8px; max-width: 760px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.stat { font-size: 12.5px; font-weight: 650; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip-btn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 650; cursor: pointer; color: var(--text-2); }
+.chip-btn:hover { border-color: var(--faint); } .chip-btn.on { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+.grp-h { display: flex; align-items: baseline; gap: 10px; margin: 30px 2px 12px; }
+.grp-h h2 { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.grp-h span { flex: 1; height: 1px; background: var(--line); }
+
+/* cards */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
+.card.done { border-color: color-mix(in srgb, var(--o1) 40%, var(--line)); }
+.card-h { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; user-select: none; }
+.card-h .em { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-soft); display: grid; place-items: center; font-size: 18px; flex: none; }
+.card-h h3 { font-size: 17px; font-weight: 750; letter-spacing: -.01em; font-family: var(--mono); }
+.card-h .use { font-size: 13px; color: var(--muted); margin-top: 1px; }
+.card-h .chev { margin-left: auto; color: var(--faint); transition: transform .2s; flex: none; }
+.card.closed .chev { transform: rotate(-90deg); } .card.closed .card-b { display: none; }
+.card-h .ok { font-size: 11.5px; font-weight: 800; color: var(--o1); background: var(--o1-bg); border-radius: 99px; padding: 2px 9px; flex: none; }
+.card-b { padding: 0 18px 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.inc { font-family: var(--mono); font-size: 12.5px; background: var(--surface-3); border: 0; border-radius: 8px; padding: 4px 10px; cursor: pointer; color: var(--text-2); }
+.inc:hover { background: var(--accent-soft); color: var(--accent); }
+.cx { font-size: 12px; color: var(--muted); display: inline-flex; gap: 5px; align-items: center; }
+
+.ops { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.op { display: grid; grid-template-columns: minmax(200px, 38%) minmax(0, 1fr) auto; gap: 14px; padding: 8px 14px; align-items: center; }
+.op + .op { border-top: 1px solid var(--line); }
+.op:nth-child(even) { background: var(--surface-2); }
+.op .sig { font-family: var(--mono); font-size: 12.8px; font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+.op .desc { font-size: 13.5px; color: var(--text-2); }
+.op.hide { display: none; }
+.big { font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 7px; white-space: nowrap; background: var(--surface-3); color: var(--muted); }
+.big.c1 { background: var(--o1-bg); color: var(--o1); } .big.clog { background: var(--olog-bg); color: var(--olog); } .big.cn { background: var(--on-bg); color: var(--on); } .big.cnlog { background: var(--onlog-bg); color: var(--onlog); }
+.cost { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.big.spc { background: transparent; border: 1px dashed var(--line-2); color: var(--muted); font-weight: 600; }
+.cxs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.cxs .h { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); width: 100%; }
+.cxc { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 3px 9px; color: var(--text-2); }
+.cxc b { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 700; } .cxc.space { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.more-ops { display: block; width: 100%; border: 0; border-top: 1px solid var(--line); background: var(--surface-2); padding: 8px; font-size: 12.5px; font-weight: 650; color: var(--muted); cursor: pointer; }
+
+.code { margin-top: 14px; border: 1px solid var(--code-line); border-radius: 14px; background: var(--code-bg); overflow: hidden; }
+.code-h { display: flex; align-items: center; gap: 8px; padding: 7px 10px 7px 14px; border-bottom: 1px solid var(--code-line); font-size: 12px; color: var(--muted); font-weight: 650; }
+.code-h .v { color: var(--o1); font-weight: 700; }
+.code-h button { margin-left: auto; border: 1px solid var(--line-2); background: var(--surface); border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 650; cursor: pointer; }
+.code pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; }
+.code pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.8px; line-height: 1.65; tab-size: 4; }
+.tk-kw { color: var(--tk-kw); font-weight: 600; } .tk-str { color: var(--tk-str); } .tk-num { color: var(--tk-num); } .tk-com { color: var(--tk-com); font-style: italic; } .tk-fn { color: var(--tk-fn); } .tk-type { color: var(--tk-type); }
+.tk-out { color: var(--o1); font-style: normal; font-weight: 600; }
+.nocode .code { display: none; }
+
+.tips { margin-top: 14px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 14px; padding: 10px 14px 10px 14px; }
+.tips b { font-size: 13px; } .tips ul { margin: 6px 0 0; padding-left: 20px; } .tips li { font-size: 13.5px; color: var(--text-2); margin: 3px 0; }
+.card-f { display: flex; gap: 8px; margin-top: 14px; align-items: center; }
+.done-btn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.card.done .done-btn { background: var(--o1-bg); color: var(--o1); border-color: transparent; }
+.card-f .to-top { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+
+/* cross-language map */
+.map { overflow-x: auto; }
+.map table { width: 100%; border-collapse: collapse; font-size: 13.2px; min-width: 640px; }
+.map th, .map td { text-align: left; padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.map th { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: 0; background: var(--surface-2); }
+.map td:first-child { font-weight: 650; color: var(--text); white-space: nowrap; }
+.map td { font-family: var(--mono); font-size: 12.3px; color: var(--text-2); }
+.map td:first-child { font-family: inherit; font-size: 13px; }
+.map .cur { background: var(--accent-soft); color: var(--text); }
+.map tr.hide { display: none; }
+
+mark { background: color-mix(in srgb, #facc15 45%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.empty { text-align: center; padding: 50px 20px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); margin-top: 20px; }
+.foot { max-width: 1320px; margin: 0 auto; padding: 26px 20px 40px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.made { font-size: 15px; font-weight: 700; color: var(--text); }
+.made .heart { color: #e11d48; display: inline-block; animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .made .heart { animation: none; } }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(10px); background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 650; opacity: 0; transition: .2s; pointer-events: none; z-index: 60; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+.scrim { display: none; }
+#totop { position: fixed; right: 18px; bottom: 18px; z-index: 25; opacity: 0; pointer-events: none; transition: opacity .2s; box-shadow: var(--shadow); }
+#totop.on { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 1020px) {
+  .search { width: auto; flex: 1; } .brand span { display: none; } .search kbd { display: none; }
+}
+@media (max-width: 860px) {
+  #menu { display: grid; }
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .side { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-height: none; background: var(--surface); z-index: 50; padding: 18px 12px 30px; transform: translateX(-105%); transition: transform .25s; border-right: 1px solid var(--line); }
+  body.nav-open .side { transform: none; }
+  body.nav-open .scrim { display: block; position: fixed; inset: 0; background: rgba(10, 12, 20, .45); z-index: 45; }
+  .top-in { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 10px; }
+  .brand { flex: 1; } .brand b { font-size: 15px; }
+  .langs { order: 3; margin-left: 0; width: 100%; } .langs button { flex: 1; justify-content: center; }
+  .search { order: 4; width: 100%; flex: none; }
+  .sp { display: none; }
+  .wrap, .foot { padding-left: 16px; padding-right: 16px; }
+  .hero { padding: 20px 18px; border-radius: 18px; }
+  .card-h { padding: 12px 14px; } .card-b { padding: 0 14px 14px; }
+  .card-h .use { display: none; }
+  .op { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 9px 12px; }
+  .op .sig { grid-column: 1; } .op .cost { grid-column: 2; grid-row: 1; align-self: start; } .op .desc { grid-column: 1 / -1; font-size: 13px; }
+  .code pre { font-size: 12px; }
+  html { scroll-padding-top: 150px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <button class="icon-btn" id="menu" aria-label="Open topics">☰</button>
+  <div class="logo">&lt;/&gt;</div>
+  <div class="brand"><b>Library Recall</b><span>Built-in data structures &amp; algorithms for interviews</span></div>
+  <nav class="langs" id="langs" aria-label="Language">
+    <button data-l="cpp"><i></i>C++ STL</button><button data-l="java"><i></i>Java</button><button data-l="py"><i></i>Python</button>
+  </nav>
+  <span class="sp"></span>
+  <label class="search"><span class="ic">🔍</span><input id="q" type="search" placeholder="Search methods… e.g. lower_bound, merge, heappush" autocomplete="off" spellcheck="false" aria-label="Search"><kbd>/</kbd></label>
+  <button class="icon-btn" id="theme" aria-label="Switch theme">🌙</button>
+</div></header>
+
+<div class="wrap">
+  <aside class="side" id="side" aria-label="Topics"></aside>
+  <main id="main"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<button class="icon-btn" id="totop" aria-label="Back to top">↑</button>
+<footer><div class="foot">
+  <div class="made">Built by Jeet Savsani <span class="heart">❤️</span></div>
+  <div>Snippets compiled &amp; run (C++20 · Java 21 · Python 3.9+) · Part of <a href="./">DSA Helper</a></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script id="data">
+/* Content. Every snippet is runnable as-is (C++ inside main(), Java inside main(), Python as a script);
+   a comment "→ x" shows the exact line that the statement prints. */
+const R = String.raw;
+const DATA = {
+/* ═════════════════════════════════════════ C++ ═════════════════════════════════════════ */
+cpp: {
+  name: 'C++', full: 'C++ STL', hl: 'cpp', std: 'C++17 / C++20',
+  intro: 'The Standard Template Library: containers, container adaptors, and the <algorithm> / <numeric> toolbox. Compiles with g++ / clang++ -std=c++20.',
+  groups: [
+  { g: 'Essentials', items: [
+    { id: 'io', t: 'Essentials & I/O', icon: '⚡', inc: '#include <bits/stdc++.h>', use: 'Fast I/O, integer limits, auto, structured bindings',
+      ops: [
+        ['ios::sync_with_stdio(false); cin.tie(nullptr);', 'Fast cin/cout — then don’t mix with scanf/printf', ''],
+        ['getline(cin, line)', 'Read a whole line. After `cin >> x`, call `cin.ignore()` first', 'O(n)'],
+        ["cout << x << '\\n'", "Prefer `'\\n'` over `endl` (endl flushes every time)", ''],
+        ['cout << fixed << setprecision(k) << x', 'Print k decimals (<iomanip>)', ''],
+        ['INT_MAX, INT_MIN, LLONG_MAX, LLONG_MIN', '<climits>; also `numeric_limits<int>::max()`', ''],
+        ['using ll = long long;', "Type alias. Note `1e9 + 7` is a double — write `1'000'000'007` or `(int)1e9 + 7`", ''],
+        ['auto x = expr;  for (auto& x : v)', 'Type deduction; `auto&` avoids copies and lets you modify', ''],
+        ['auto [a, b] = p;', 'Structured bindings (C++17) for pair / tuple / map entries', ''],
+        ['swap(a, b);  min(a, b);  max({a, b, c})', 'Both args of min/max must have the same type', 'O(1)']
+      ],
+      code: R`int a = INT_MAX;
+long long big = 1LL * a * 2;           // promote BEFORE multiplying
+cout << big << '\n';                   // → 4294967294
+cout << (1LL << 40) << '\n';           // → 1099511627776
+cout << fixed << setprecision(2) << 3.14159 << '\n'; // → 3.14
+pair<int, string> p = {7, "seven"};
+auto [num, word] = p;                  // structured binding
+cout << num << ' ' << word << '\n';    // → 7 seven
+cout << max({3, 9, 2}) << ' ' << min(4LL, big) << '\n'; // → 9 4`,
+      tips: ['`int * int` overflows before it is stored in a long long — write `1LL * a * b`.', '`1 << 40` is undefined for int; use `1LL << 40`.', '`<bits/stdc++.h>` is GCC-only (works on LeetCode / Codeforces, not on Apple clang) — include real headers there.'] },
+    { id: 'lambda', t: 'Lambdas & recursion', icon: 'λ', inc: '#include <functional>', use: 'Comparators, DFS inside a function, memoised recursion',
+      ops: [
+        ['[&](int x) { ... }', 'Capture everything by reference (typical inside solve())', ''],
+        ['[=]  [x, &y]  [this]', 'Capture by value / selected variables / the object', ''],
+        ['function<int(int)> f = [&](int u) {...};', 'Recursive lambda via std::function (small overhead)', ''],
+        ['auto f = [&](auto&& self, int u) -> int {...};', 'Faster generic recursive lambda: call as f(f, u)', ''],
+        ['[](const T& a, const T& b) { return a < b; }', 'Comparator for sort / set / priority_queue', '']
+      ],
+      code: R`vector<vector<int>> adj = {{1, 2}, {3}, {}, {}};
+vector<bool> seen(4, false);
+int visited = 0;
+function<void(int)> dfs = [&](int u) {
+    seen[u] = true; visited++;
+    for (int v : adj[u]) if (!seen[v]) dfs(v);
+};
+dfs(0);
+cout << visited << '\n';               // → 4
+auto fib = [&](auto&& self, int n) -> long long {
+    return n < 2 ? n : self(self, n - 1) + self(self, n - 2);
+};
+cout << fib(fib, 20) << '\n';          // → 6765`,
+      tips: ['Recursive lambdas need an explicit return type (`-> int`) when the type can’t be deduced.', 'Deep recursion (≈10⁵+ levels) can overflow the stack — switch to an explicit stack.'] },
+    { id: 'string', t: 'string', icon: '🔤', inc: '#include <string>', use: 'Mutable string; also <cctype> and <sstream> helpers',
+      ops: [
+        ['s.size()  s.length()  s.empty()', 'Length (unsigned!)', 'O(1)'],
+        ['s[i]  s.at(i)  s.front()  s.back()', 'Char access; at() checks bounds', 'O(1)'],
+        ['s += t;  s.push_back(c);  s.pop_back();', 'Append / remove last char', 'O(1)*'],
+        ['s.substr(pos, len)', 'Copy of len chars from pos (len optional)', 'O(len)'],
+        ['s.find(t, pos)  s.rfind(t)', 'Index of first / last match, or `string::npos`', 'O(n·m)'],
+        ['s.insert(pos, t)  s.erase(pos, len)', 'Insert / delete in the middle', 'O(n)'],
+        ['s.replace(pos, len, t)', 'Replace a range with t', 'O(n)'],
+        ['s == t  s < t  s.compare(t)', 'Lexicographic comparison', 'O(n)'],
+        ['to_string(x)  stoi(s)  stoll(s)  stod(s)', 'Number ↔ string conversions', 'O(n)'],
+        ['string(n, c)', 'n copies of character c', 'O(n)'],
+        ['reverse(s.begin(), s.end())', 'Reverse in place', 'O(n)'],
+        ['sort(s.begin(), s.end())', 'Sort characters (anagram keys)', 'O(n log n)'],
+        ['isdigit isalpha isalnum isspace islower isupper', '<cctype> classification', 'O(1)'],
+        ['tolower(c)  toupper(c)', 'Returns int — cast or assign back to char', 'O(1)'],
+        ['stringstream ss(s); while (ss >> w)', 'Split on whitespace (<sstream>)', 'O(n)'],
+        ['getline(ss, part, \',\')', 'Split on a custom delimiter', 'O(n)'],
+        ['s.starts_with(p)  s.ends_with(p)  s.contains(t)', 'C++20 / C++23 (contains)', 'O(m)']
+      ],
+      code: R`string s = "hello world";
+cout << s.substr(6) << '\n';           // → world
+cout << s.substr(0, 4) << '\n';        // → hell
+cout << s.find("o") << '\n';           // → 4
+cout << (s.find("xyz") == string::npos) << '\n'; // → 1
+s[0] = toupper(s[0]);
+cout << s << '\n';                     // → Hello world
+stringstream ss("a quick  brown fox");
+vector<string> words; string w;
+while (ss >> w) words.push_back(w);
+cout << words.size() << '\n';          // → 4
+stringstream cs("x,y,,z"); string part; vector<string> parts;
+while (getline(cs, part, ',')) parts.push_back(part);
+cout << parts.size() << '\n';          // empty field kept → 4
+cout << stoi("-42") + 1 << ' ' << to_string(7) + "!" << '\n'; // → -41 7!
+string t = s; reverse(t.begin(), t.end());
+cout << t << '\n';                     // → dlrow olleH`,
+      tips: ['`s.size() - 1` on an empty string wraps to a huge number — cast: `(int)s.size() - 1`.', '`s = s + c` copies the whole string each time (O(n²) in a loop); use `s += c`.', '`s.substr(pos)` throws if pos > size().', 'Compare a char with `\'a\'`, not with `"a"`.'] }
+  ] },
+  { g: 'Sequence containers', items: [
+    { id: 'vector', t: 'vector', icon: '📦', inc: '#include <vector>', use: 'Default dynamic array — contiguous, cache friendly',
+      ops: [
+        ['vector<int> v(n, val);', 'n copies of val (default 0)', 'O(n)'],
+        ['vector<vector<int>> g(n, vector<int>(m, 0));', '2-D grid n × m', 'O(n·m)'],
+        ['v.push_back(x)  v.emplace_back(args...)', 'Append (emplace constructs in place)', 'O(1)*'],
+        ['v.pop_back()', 'Remove last (returns void)', 'O(1)'],
+        ['v[i]  v.at(i)  v.front()  v.back()', 'Access; at() checks bounds', 'O(1)'],
+        ['v.size()  v.empty()', 'Size (unsigned) / emptiness', 'O(1)'],
+        ['v.insert(v.begin() + i, x)', 'Insert before position i', 'O(n)'],
+        ['v.erase(v.begin() + i)  v.erase(first, last)', 'Erase one / a range', 'O(n)'],
+        ['v.erase(remove(v.begin(), v.end(), x), v.end())', 'Erase all x (erase–remove idiom); C++20: `erase(v, x)`', 'O(n)'],
+        ['v.resize(n, val)  v.reserve(n)', 'Change size / pre-allocate capacity', 'O(n)'],
+        ['v.assign(n, val)  v.clear()', 'Refill / empty', 'O(n)'],
+        ['v.begin() v.end() v.rbegin() v.rend()', 'Iterators (reverse iterators for backwards)', 'O(1)'],
+        ['v.swap(w)', 'Swap contents', 'O(1)'],
+        ['vector<int> w(v.begin() + l, v.begin() + r);', 'Copy of the sub-range [l, r)', 'O(r−l)']
+      ],
+      code: R`vector<int> v = {5, 3, 8};
+v.push_back(1);                        // 5 3 8 1
+v.insert(v.begin() + 1, 9);            // 5 9 3 8 1
+v.erase(v.begin());                    // 9 3 8 1
+sort(v.begin(), v.end());              // 1 3 8 9
+for (int x : v) cout << x << ' ';
+cout << '\n';                          // → 1 3 8 9
+cout << v.front() << ' ' << v.back() << '\n'; // → 1 9
+vector<vector<int>> grid(2, vector<int>(3, 0));
+grid[1][2] = 7;
+cout << grid.size() << 'x' << grid[0].size() << '\n'; // → 2x3
+vector<int> w = {1, 2, 2, 3, 2};
+w.erase(remove(w.begin(), w.end(), 2), w.end());
+cout << w.size() << '\n';              // → 2`,
+      tips: ['push_back may reallocate: iterators, pointers and references into the vector become invalid.', 'Pass big vectors as `const vector<int>&` — by value copies them.', '`vector<bool>` is bit-packed: `auto& b = vb[i]` doesn’t compile; use `vector<char>` if needed.', 'Removing from the middle is O(n); swap with back() and pop_back() if order doesn’t matter.'] },
+    { id: 'array', t: 'array & C arrays', icon: '🧱', inc: '#include <array>', use: 'Fixed size known at compile time — counters, small DP tables',
+      ops: [
+        ['array<int, 26> cnt{};', 'Fixed-size, zero-initialised with {}', 'O(N)'],
+        ['int a[n];  int a[5] = {};', 'C array; = {} zero-fills', 'O(n)'],
+        ['memset(a, 0, sizeof a)', 'Byte fill — only correct for 0 and -1 (<cstring>)', 'O(n)'],
+        ['fill(begin(a), end(a), x)  arr.fill(x)', 'Fill with any value', 'O(n)'],
+        ['sort(a, a + n)', 'Algorithms take pointers as iterators', 'O(n log n)'],
+        ['cnt[c - \'a\']++', 'Letter frequency trick', 'O(1)']
+      ],
+      code: R`array<int, 26> cnt{};                  // all zeros
+for (char c : string("banana")) cnt[c - 'a']++;
+cout << cnt['a' - 'a'] << ' ' << cnt['n' - 'a'] << '\n'; // → 3 2
+int dp[5];
+memset(dp, -1, sizeof dp);             // OK for 0 / -1 only
+cout << dp[4] << '\n';                 // → -1
+int arr[] = {4, 1, 3};
+sort(arr, arr + 3);
+cout << arr[0] << ' ' << *max_element(arr, arr + 3) << '\n'; // → 1 4`,
+      tips: ['`memset(a, 1, sizeof a)` sets every BYTE to 1 → each int becomes 16843009.', 'Large arrays (≈10⁶+) belong in global scope or a vector — local arrays live on the stack.'] },
+    { id: 'deque', t: 'deque', icon: '↔️', inc: '#include <deque>', use: 'Fast insert/remove at both ends + random access — sliding windows',
+      ops: [
+        ['dq.push_front(x)  dq.push_back(x)', 'Add at either end', 'O(1)'],
+        ['dq.pop_front()  dq.pop_back()', 'Remove at either end (void)', 'O(1)'],
+        ['dq.front()  dq.back()  dq[i]', 'Access ends / index', 'O(1)'],
+        ['dq.insert(it, x)  dq.erase(it)', 'Middle insert / erase', 'O(n)'],
+        ['dq.size()  dq.empty()  dq.clear()', 'Size helpers', 'O(1)']
+      ],
+      code: R`deque<int> dq;
+dq.push_back(2); dq.push_back(3);
+dq.push_front(1);                      // 1 2 3
+cout << dq.front() << ' ' << dq.back() << ' ' << dq[1] << '\n'; // → 1 3 2
+// sliding-window maximum (monotonic deque of indices), k = 3
+vector<int> a = {1, 3, -1, -3, 5, 3, 6, 7};
+int k = 3; deque<int> q; vector<int> res;
+for (int i = 0; i < (int)a.size(); i++) {
+    while (!q.empty() && q.front() <= i - k) q.pop_front();     // left window
+    while (!q.empty() && a[q.back()] <= a[i]) q.pop_back();     // keep decreasing
+    q.push_back(i);
+    if (i >= k - 1) res.push_back(a[q.front()]);
+}
+for (int x : res) cout << x << ' ';
+cout << '\n';                          // → 3 3 5 5 6 7`,
+      tips: ['Not contiguous: no `.data()`, and inserting in the middle invalidates iterators.', 'For a plain queue/stack prefer the adaptors (queue / stack) — they make intent clear.'] },
+    { id: 'list', t: 'list', icon: '🔗', inc: '#include <list>', use: 'Doubly linked list — O(1) splice / erase by iterator (LRU cache)',
+      ops: [
+        ['l.push_front(x)  l.push_back(x)', 'Add at an end', 'O(1)'],
+        ['l.pop_front()  l.pop_back()', 'Remove at an end', 'O(1)'],
+        ['l.insert(it, x)', 'Insert before it, returns iterator to the new node', 'O(1)'],
+        ['l.erase(it)', 'Erase node, returns next iterator', 'O(1)'],
+        ['l.splice(pos, other, it)', 'Move one node (from any list) before pos — no copies', 'O(1)'],
+        ['l.remove(x)  l.remove_if(pred)', 'Remove all matching values', 'O(n)'],
+        ['l.sort()  l.reverse()  l.unique()', 'Member versions (std::sort needs random access)', 'O(n log n)'],
+        ['next(it)  prev(it)  advance(it, k)', 'Move iterators (no `it + 1` on lists)', 'O(k)']
+      ],
+      code: R`list<int> lst = {1, 2, 3};
+auto it = next(lst.begin());           // points to 2
+lst.insert(it, 9);                     // 1 9 2 3 (it still points to 2)
+lst.erase(it);                         // 1 9 3
+lst.splice(lst.begin(), lst, prev(lst.end())); // move 3 to the front
+for (int x : lst) cout << x << ' ';
+cout << '\n';                          // → 3 1 9
+// LRU idea: list<key> order + unordered_map<key, list<int>::iterator> pos
+unordered_map<int, list<int>::iterator> pos;
+for (auto i = lst.begin(); i != lst.end(); ++i) pos[*i] = i;
+lst.splice(lst.begin(), lst, pos[9]);  // "touch" 9 in O(1)
+cout << lst.front() << '\n';           // → 9`,
+      tips: ['No random access: `lst[i]` doesn’t exist; reaching index i is O(i).', 'Iterators stay valid after other nodes are inserted/erased — that’s what makes the LRU trick work.'] }
+  ] },
+  { g: 'Container adaptors', items: [
+    { id: 'stack', t: 'stack', icon: '🥞', inc: '#include <stack>', use: 'LIFO — parentheses, monotonic stack, iterative DFS',
+      ops: [
+        ['st.push(x)  st.emplace(args...)', 'Push on top', 'O(1)'],
+        ['st.top()', 'Read top (UB if empty)', 'O(1)'],
+        ['st.pop()', 'Remove top — returns void', 'O(1)'],
+        ['st.empty()  st.size()', 'Check before top()/pop()', 'O(1)']
+      ],
+      code: R`stack<char> st;
+string s = "({[]})";
+bool ok = true;
+for (char c : s) {
+    if (c == '(' || c == '{' || c == '[') { st.push(c); continue; }
+    if (st.empty()) { ok = false; break; }
+    char o = st.top(); st.pop();
+    if ((c == ')' && o != '(') || (c == '}' && o != '{') || (c == ']' && o != '[')) { ok = false; break; }
+}
+cout << (ok && st.empty()) << '\n';    // → 1
+// next greater element with a monotonic stack
+vector<int> a = {2, 1, 2, 4, 3}, nge(a.size(), -1);
+stack<int> idx;
+for (int i = 0; i < (int)a.size(); i++) {
+    while (!idx.empty() && a[idx.top()] < a[i]) { nge[idx.top()] = a[i]; idx.pop(); }
+    idx.push(i);
+}
+for (int x : nge) cout << x << ' ';
+cout << '\n';                          // → 4 2 4 -1 -1`,
+      tips: ['`int x = st.pop();` doesn’t compile — read `top()` first, then `pop()`.', 'A `vector` with push_back / back / pop_back works as a stack and can be iterated.'] },
+    { id: 'queue', t: 'queue', icon: '🚶', inc: '#include <queue>', use: 'FIFO — BFS, level order traversal',
+      ops: [
+        ['q.push(x)  q.emplace(args...)', 'Enqueue at the back', 'O(1)'],
+        ['q.front()  q.back()', 'Peek oldest / newest', 'O(1)'],
+        ['q.pop()', 'Remove front — returns void', 'O(1)'],
+        ['q.empty()  q.size()', 'Size helpers; `int sz = q.size()` for level-by-level BFS', 'O(1)']
+      ],
+      code: R`vector<vector<int>> adj = {{1, 2}, {3}, {3}, {}};
+vector<int> dist(4, -1);
+queue<int> q; q.push(0); dist[0] = 0;
+while (!q.empty()) {
+    int u = q.front(); q.pop();
+    for (int v : adj[u]) if (dist[v] == -1) { dist[v] = dist[u] + 1; q.push(v); }
+}
+cout << dist[3] << '\n';               // → 2
+// grid BFS directions
+int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+cout << dr[1] + dc[3] << '\n';         // → 2`,
+      tips: ['Mark a node visited when you PUSH it, not when you pop it — otherwise it’s queued many times.', 'No iteration or clear(): use `q = {}` (or `queue<int>().swap(q)`) to empty it.'] },
+    { id: 'pq', t: 'priority_queue', icon: '⛰️', inc: '#include <queue>', use: 'Heap — top-k, Dijkstra, merge k lists, scheduling',
+      ops: [
+        ['priority_queue<int> pq;', 'MAX-heap by default', ''],
+        ['priority_queue<int, vector<int>, greater<int>> pq;', 'MIN-heap', ''],
+        ['pq.push(x)  pq.emplace(args...)', 'Insert', 'O(log n)'],
+        ['pq.top()', 'Largest (or smallest for min-heap)', 'O(1)'],
+        ['pq.pop()', 'Remove top — returns void', 'O(log n)'],
+        ['priority_queue<int> pq(v.begin(), v.end());', 'Build from a range (heapify)', 'O(n)'],
+        ['priority_queue<T, vector<T>, decltype(cmp)> pq(cmp);', 'Custom comparator (lambda)', ''],
+        ['make_heap / push_heap / pop_heap (<algorithm>)', 'Heap operations on a plain vector', 'O(log n)']
+      ],
+      code: R`priority_queue<int> mx;
+for (int x : {3, 1, 4, 1, 5}) mx.push(x);
+cout << mx.top() << '\n';              // → 5
+priority_queue<int, vector<int>, greater<int>> mn;
+for (int x : {3, 1, 4, 1, 5}) mn.push(x);
+mn.pop();                              // removes one 1
+cout << mn.top() << '\n';              // → 1
+// (dist, node) for Dijkstra: pairs compare by first, then second
+priority_queue<pair<int,int>, vector<pair<int,int>>, greater<>> pq;
+pq.push({5, 2}); pq.push({1, 7}); pq.push({1, 3});
+cout << pq.top().first << ',' << pq.top().second << '\n'; // → 1,3
+// custom comparator: smallest .second on top
+auto cmp = [](const pair<int,int>& a, const pair<int,int>& b) { return a.second > b.second; };
+priority_queue<pair<int,int>, vector<pair<int,int>>, decltype(cmp)> byB(cmp);
+byB.push({1, 9}); byB.push({2, 4});
+cout << byB.top().first << '\n';       // → 2`,
+      tips: ['The comparator is “reversed”: it returns true when a has LOWER priority. `a > b` gives a min-heap.', 'No decrease-key: push the new value and skip stale entries when popped (lazy deletion).', 'k largest elements → keep a MIN-heap of size k; k smallest → MAX-heap of size k.'] }
+  ] },
+  { g: 'Ordered containers (red-black tree)', items: [
+    { id: 'set', t: 'set / multiset', icon: '🌳', inc: '#include <set>', use: 'Sorted unique (or repeated) keys — floor/ceiling queries, sliding window order stats',
+      ops: [
+        ['s.insert(x)', 'Insert; returns pair<iterator, bool> for set', 'O(log n)'],
+        ['s.erase(x)', 'Erase by value — multiset erases ALL copies', 'O(log n)'],
+        ['s.erase(s.find(x))', 'Erase exactly one copy (multiset)', 'O(log n)'],
+        ['s.find(x)  s.count(x)  s.contains(x)', 'Lookup (contains: C++20)', 'O(log n)'],
+        ['s.lower_bound(x)', 'First element ≥ x (or end())', 'O(log n)'],
+        ['s.upper_bound(x)', 'First element > x (or end())', 'O(log n)'],
+        ['*s.begin()  *s.rbegin()  *prev(s.end())', 'Minimum / maximum', 'O(1)'],
+        ['prev(s.lower_bound(x))', 'Largest element < x (check != begin first)', 'O(log n)'],
+        ['set<int, greater<int>> s;', 'Descending order', ''],
+        ['for (int x : s)', 'Iterates in sorted order', 'O(n)']
+      ],
+      code: R`set<int> s = {5, 1, 9, 3};
+s.insert(3);                           // duplicate ignored
+cout << s.size() << '\n';              // → 4
+cout << *s.begin() << ' ' << *s.rbegin() << '\n'; // → 1 9
+cout << *s.lower_bound(4) << ' ' << *s.upper_bound(5) << '\n'; // → 5 9
+auto lo = s.lower_bound(5);            // predecessor of 5
+if (lo != s.begin()) cout << *prev(lo) << '\n'; // → 3
+multiset<int> ms = {2, 2, 2, 7};
+ms.erase(ms.find(2));                  // remove ONE 2
+cout << ms.count(2) << '\n';           // → 2
+ms.erase(2);                           // removes ALL 2s
+cout << ms.size() << '\n';             // → 1`,
+      tips: ['Use the member `s.lower_bound(x)`; `std::lower_bound(s.begin(), s.end(), x)` is O(n) on sets.', 'Elements are const — to “update” one, erase it and insert the new value.', '`multiset::count` is O(log n + count).'] },
+    { id: 'map', t: 'map / multimap', icon: '🗺️', inc: '#include <map>', use: 'Sorted key → value — ordered iteration, floor/ceiling by key, intervals',
+      ops: [
+        ['m[k]', 'Access; INSERTS a default value if k is missing', 'O(log n)'],
+        ['m.at(k)', 'Access; throws out_of_range if missing', 'O(log n)'],
+        ['m.find(k)  m.count(k)  m.contains(k)', 'Lookup without inserting', 'O(log n)'],
+        ['m.insert({k, v})  m.emplace(k, v)', 'Insert only if k is absent', 'O(log n)'],
+        ['m.insert_or_assign(k, v)  m.try_emplace(k, v)', 'C++17 helpers', 'O(log n)'],
+        ['m.erase(k)  m.erase(it)', 'Remove by key / iterator', 'O(log n)'],
+        ['m.lower_bound(k)  m.upper_bound(k)', 'First key ≥ k / > k', 'O(log n)'],
+        ['m.begin()->first  m.rbegin()->first', 'Smallest / largest key', 'O(1)'],
+        ['for (auto& [k, v] : m)', 'Iterate in key order', 'O(n)']
+      ],
+      code: R`map<string, int> freq;
+for (string w : {"b", "a", "b", "c", "b"}) freq[w]++;
+for (auto& [word, c] : freq) cout << word << '=' << c << ' ';
+cout << '\n';                          // → a=1 b=3 c=1
+cout << freq.count("z") << ' ' << freq.size() << '\n'; // count doesn't insert → 0 3
+map<int, string> ev = {{10, "x"}, {20, "y"}, {30, "z"}};
+auto it = ev.upper_bound(25);          // first key > 25
+cout << it->first << ' ' << prev(it)->second << '\n'; // floor(25) is 20 → 30 y
+cout << ev.begin()->first << ' ' << ev.rbegin()->first << '\n'; // → 10 30`,
+      tips: ['`if (m[k])` silently inserts k — use `count` / `find` to test membership.', 'Iterating while erasing: `it = m.erase(it);`.'] }
+  ] },
+  { g: 'Hash containers', items: [
+    { id: 'umap', t: 'unordered_map / unordered_set', icon: '#️⃣', inc: '#include <unordered_map>', use: 'Average O(1) lookup — two-sum, frequency counts, visited sets',
+      ops: [
+        ['um[k]  um.at(k)', 'Access (operator[] inserts default)', 'O(1) avg'],
+        ['um.find(k)  um.count(k)  um.contains(k)', 'Lookup', 'O(1) avg'],
+        ['um.insert({k, v})  um.emplace(k, v)', 'Insert if absent', 'O(1) avg'],
+        ['um.erase(k)', 'Remove', 'O(1) avg'],
+        ['um.reserve(n)', 'Pre-size buckets — avoids rehashing', 'O(n)'],
+        ['unordered_set<int> us;  us.insert(x)', 'Hash set, same API without values', 'O(1) avg'],
+        ['unordered_map<K, V, MyHash>', 'Custom hash for pair / tuple keys', ''],
+        ['worst case', 'All keys in one bucket (adversarial input)', 'O(n)']
+      ],
+      code: R`vector<int> nums = {2, 7, 11, 15}; int target = 9;
+unordered_map<int, int> seen;          // value -> index
+for (int i = 0; i < (int)nums.size(); i++) {
+    auto it = seen.find(target - nums[i]);
+    if (it != seen.end()) { cout << it->second << ' ' << i << '\n'; break; } // → 0 1
+    seen[nums[i]] = i;
+}
+unordered_set<int> us = {1, 2, 3};
+us.insert(2); us.erase(1);
+cout << us.size() << ' ' << us.count(3) << '\n'; // → 2 1
+struct PairHash {
+    size_t operator()(const pair<int,int>& p) const { return hash<long long>()(((long long)p.first << 32) ^ (unsigned)p.second); }
+};
+unordered_set<pair<int,int>, PairHash> cells;
+cells.insert({1, 2}); cells.insert({1, 2});
+cout << cells.size() << '\n';          // → 1`,
+      tips: ['Iteration order is arbitrary — never rely on it.', '`pair` / `vector` keys need a custom hash; or use `map` / `set`, or encode as `r * COLS + c`.', 'Hackable on Codeforces-style judges (anti-hash tests) — use a randomised hash or an ordered map there.'] }
+  ] },
+  { g: 'Utilities', items: [
+    { id: 'pair', t: 'pair & tuple', icon: '👯', inc: '#include <utility> / <tuple>', use: 'Bundle values; compares lexicographically',
+      ops: [
+        ['pair<int,int> p = {a, b};  make_pair(a, b)', 'Create', 'O(1)'],
+        ['p.first  p.second', 'Members', 'O(1)'],
+        ['p1 < p2', 'Compare by first, then second', 'O(1)'],
+        ['tuple<int, string, double> t = {1, "a", 2.5};', 'Any number of fields', 'O(1)'],
+        ['get<0>(t)', 'Read field i (compile-time index)', 'O(1)'],
+        ['auto [a, b, c] = t;  tie(a, b) = p;', 'Unpack', 'O(1)']
+      ],
+      code: R`vector<pair<int,int>> iv = {{3, 1}, {1, 5}, {1, 2}};
+sort(iv.begin(), iv.end());            // by first, then second
+cout << iv[0].first << ',' << iv[0].second << '\n'; // → 1,2
+tuple<int, string, double> t = {1, "a", 2.5};
+cout << get<1>(t) << '\n';             // → a
+auto [id, name, score] = t;
+cout << id + score << '\n';            // → 3.5
+int x, y; tie(x, y) = make_pair(4, 6);
+cout << x * y << '\n';                 // → 24`,
+      tips: ['Sorting by second only? Pass a lambda comparator, or store as {second, first}.'] },
+    { id: 'bits', t: 'bitset & bit tricks', icon: '🧮', inc: '#include <bitset> / <bit>', use: 'Masks, subsets, counting set bits',
+      ops: [
+        ['bitset<N> b(x);  b[i]  b.test(i)', 'Fixed-size bit array', 'O(1)'],
+        ['b.set(i)  b.reset(i)  b.flip(i)', 'Modify a bit (no arg = all bits)', 'O(1)'],
+        ['b.count()  b.any()  b.none()  b.all()', 'Population count / tests', 'O(N/64)'],
+        ['b.to_string()  b.to_ulong()', 'Convert', 'O(N)'],
+        ['__builtin_popcount(x)  __builtin_popcountll(x)', 'Number of 1 bits (GCC/Clang)', 'O(1)'],
+        ['__builtin_ctz(x)  __builtin_clz(x)', 'Trailing / leading zeros — undefined for x = 0', 'O(1)'],
+        ['popcount(u)  countl_zero(u)  countr_zero(u)  bit_width(u)', 'C++20 <bit>, unsigned arguments', 'O(1)'],
+        ['x & (x - 1)', 'Clear lowest set bit; == 0 ⇒ power of two', 'O(1)'],
+        ['x & -x', 'Lowest set bit value', 'O(1)'],
+        ['(x >> i) & 1   x | (1 << i)   x & ~(1 << i)', 'Test / set / clear bit i', 'O(1)'],
+        ['for (int s = m; s; s = (s - 1) & m)', 'Enumerate sub-masks of m', 'O(2^k)']
+      ],
+      code: R`int x = 22;                            // 10110
+cout << bitset<8>(x) << '\n';          // → 00010110
+cout << __builtin_popcount(x) << ' ' << __builtin_ctz(x) << '\n'; // → 3 1
+cout << (x & -x) << ' ' << (x & (x - 1)) << '\n'; // → 2 20
+cout << ((x >> 2) & 1) << ' ' << (x | 1) << '\n'; // → 1 23
+cout << popcount(7u) << ' ' << bit_width(8u) << '\n'; // → 3 4
+int subsets = 0;
+for (int mask = 0; mask < (1 << 3); mask++) subsets++;
+cout << subsets << '\n';               // → 8`,
+      tips: ['Precedence trap: `x & 1 == 0` means `x & (1 == 0)` — always parenthesise.', 'Use `1LL << i` for i ≥ 31.'] }
+  ] },
+  { g: 'Algorithms (<algorithm>, <numeric>)', items: [
+    { id: 'sort', t: 'Sorting', icon: '📶', inc: '#include <algorithm>', use: 'sort, stable_sort, partial_sort, nth_element, custom order',
+      ops: [
+        ['sort(v.begin(), v.end())', 'Ascending (introsort, not stable)', 'O(n log n)'],
+        ['sort(v.rbegin(), v.rend())  sort(..., greater<>())', 'Descending', 'O(n log n)'],
+        ['sort(b, e, [](const T& a, const T& b) { return ...; })', 'Custom comparator (strict weak ordering)', 'O(n log n)'],
+        ['stable_sort(b, e, cmp)', 'Keeps the order of equal elements', 'O(n log n)'],
+        ['partial_sort(b, b + k, e)', 'Smallest k sorted at the front', 'O(n log k)'],
+        ['nth_element(b, b + k, e)', 'k-th smallest at position k, smaller before it', 'O(n) avg'],
+        ['is_sorted(b, e)', 'Check order', 'O(n)'],
+        ['iota(idx.begin(), idx.end(), 0) + sort by key', 'Sort indices by their values (argsort)', 'O(n log n)']
+      ],
+      code: R`vector<int> v = {5, 2, 9, 1, 7};
+sort(v.begin(), v.end(), greater<int>());
+cout << v[0] << ' ' << v[4] << '\n';   // → 9 1
+vector<string> ws = {"pear", "fig", "apple", "kiwi"};
+sort(ws.begin(), ws.end(), [](const string& a, const string& b) {
+    if (a.size() != b.size()) return a.size() < b.size(); // shorter first
+    return a < b;                                          // then alphabetical
+});
+cout << ws[0] << ' ' << ws[1] << ' ' << ws[3] << '\n'; // → fig kiwi apple
+vector<int> a = {9, 4, 7, 1, 8};
+nth_element(a.begin(), a.begin() + 2, a.end());        // 3rd smallest
+cout << a[2] << '\n';                  // → 7
+vector<int> val = {30, 10, 20}, idx(3);
+iota(idx.begin(), idx.end(), 0);
+sort(idx.begin(), idx.end(), [&](int i, int j) { return val[i] < val[j]; });
+cout << idx[0] << idx[1] << idx[2] << '\n'; // argsort → 120`,
+      tips: ['NEVER use `<=` in a comparator: it breaks strict weak ordering and can crash sort.', 'Capture big containers by reference in comparators (`[&]`) to avoid copies.'] },
+    { id: 'bsearch', t: 'Binary search', icon: '🎯', inc: '#include <algorithm>', use: 'On sorted ranges: lower_bound, upper_bound, equal_range',
+      ops: [
+        ['lower_bound(b, e, x)', 'First element ≥ x', 'O(log n)'],
+        ['upper_bound(b, e, x)', 'First element > x', 'O(log n)'],
+        ['binary_search(b, e, x)', 'true if x exists', 'O(log n)'],
+        ['equal_range(b, e, x)', 'pair {lower_bound, upper_bound}', 'O(log n)'],
+        ['it - v.begin()', 'Iterator → index', 'O(1)'],
+        ['upper_bound(...) - lower_bound(...)', 'Number of copies of x', 'O(log n)'],
+        ['lower_bound(b, e, x, greater<int>())', 'Search a DESCENDING range', 'O(log n)'],
+        ['partition_point(b, e, pred)', 'First element where pred becomes false', 'O(log n)']
+      ],
+      code: R`vector<int> v = {1, 3, 3, 3, 8, 10};
+int lo = lower_bound(v.begin(), v.end(), 3) - v.begin();
+int hi = upper_bound(v.begin(), v.end(), 3) - v.begin();
+cout << lo << ' ' << hi << ' ' << hi - lo << '\n'; // → 1 4 3
+cout << binary_search(v.begin(), v.end(), 8) << '\n'; // → 1
+cout << lower_bound(v.begin(), v.end(), 5) - v.begin() << '\n'; // insertion point → 4
+// binary search on the answer: smallest k with k*k >= 50
+long long l = 0, r = 50;
+while (l < r) { long long m = l + (r - l) / 2; if (m * m >= 50) r = m; else l = m + 1; }
+cout << l << '\n';                     // → 8`,
+      tips: ['The range must be sorted with the same comparator you search with.', 'Use `l + (r - l) / 2` to avoid overflow on large bounds.'] },
+    { id: 'algo', t: 'Everyday algorithms', icon: '🧰', inc: '#include <algorithm> / <numeric>', use: 'min/max, accumulate, unique, permutations, set ops…',
+      ops: [
+        ['*min_element(b, e)  *max_element(b, e)', 'Iterator to min / max', 'O(n)'],
+        ['minmax_element(b, e)', 'Both at once (pair of iterators)', 'O(n)'],
+        ['accumulate(b, e, 0LL)', 'Sum (<numeric>) — the init value sets the type!', 'O(n)'],
+        ['partial_sum(b, e, out)', 'Prefix sums', 'O(n)'],
+        ['iota(b, e, start)', 'Fill start, start+1, …', 'O(n)'],
+        ['count(b, e, x)  count_if(b, e, pred)', 'Count matches', 'O(n)'],
+        ['find(b, e, x)  find_if(b, e, pred)', 'First match or e', 'O(n)'],
+        ['all_of / any_of / none_of(b, e, pred)', 'Predicate tests', 'O(n)'],
+        ['reverse(b, e)  rotate(b, mid, e)', 'Reverse / rotate left so mid becomes first', 'O(n)'],
+        ['unique(b, e)', 'Removes ADJACENT duplicates, returns new end (sort first)', 'O(n)'],
+        ['next_permutation(b, e)  prev_permutation(b, e)', 'Next lexicographic order; false after the last', 'O(n)'],
+        ['fill(b, e, x)  transform(b, e, out, f)', 'Fill / map', 'O(n)'],
+        ['gcd(a, b)  lcm(a, b)', 'C++17 <numeric>', 'O(log n)'],
+        ['merge(b1, e1, b2, e2, out)', 'Merge two sorted ranges', 'O(n+m)'],
+        ['set_intersection / set_union / set_difference', 'On sorted ranges, write to an output iterator', 'O(n+m)'],
+        ['distance(a, b)  next(it, k)  prev(it)', 'Iterator helpers', 'O(1) / O(k)']
+      ],
+      code: R`vector<int> v = {4, 1, 4, 2, 1};
+cout << *max_element(v.begin(), v.end()) << ' ' << (min_element(v.begin(), v.end()) - v.begin()) << '\n'; // → 4 1
+cout << accumulate(v.begin(), v.end(), 0LL) << ' ' << count(v.begin(), v.end(), 4) << '\n'; // → 12 2
+sort(v.begin(), v.end());              // 1 1 2 4 4
+v.erase(unique(v.begin(), v.end()), v.end()); // dedupe: 1 2 4
+cout << v.size() << '\n';              // → 3
+vector<int> pre(v.size());
+partial_sum(v.begin(), v.end(), pre.begin());  // 1 3 7
+cout << pre.back() << '\n';            // → 7
+vector<int> r(4); iota(r.begin(), r.end(), 0); // 0 1 2 3
+rotate(r.begin(), r.begin() + 1, r.end());     // 1 2 3 0
+cout << r[0] << r[3] << '\n';          // → 10
+string p = "abc"; int perms = 0;
+do { perms++; } while (next_permutation(p.begin(), p.end()));
+cout << perms << ' ' << p << '\n';     // wraps back to sorted → 6 abc
+cout << gcd(12, 18) << ' ' << lcm(4, 6) << '\n'; // → 6 12
+vector<int> a = {1, 2, 3, 4}, b = {3, 4, 5}, both;
+set_intersection(a.begin(), a.end(), b.begin(), b.end(), back_inserter(both));
+cout << both.size() << ' ' << all_of(a.begin(), a.end(), [](int x) { return x > 0; }) << '\n'; // → 2 1`,
+      tips: ['`accumulate(v.begin(), v.end(), 0)` sums in int and overflows — use `0LL`.', 'next_permutation only lists ALL permutations if you start from sorted order.'] },
+    { id: 'math', t: 'Math & numbers', icon: '➗', inc: '#include <cmath>', use: 'Division rules, modular arithmetic, fast power',
+      ops: [
+        ['a / b', 'Truncates toward zero: -7 / 2 == -3', 'O(1)'],
+        ['a % b', 'Sign follows a: -7 % 2 == -1. Safe mod: `((a % m) + m) % m`', 'O(1)'],
+        ['(a + b - 1) / b', 'Ceiling division for positives', 'O(1)'],
+        ['abs(x)  llabs(x)', 'Absolute value', 'O(1)'],
+        ['pow(a, b)  sqrt(x)  cbrt(x)', 'Return double — don’t use pow for integers', 'O(1)'],
+        ['floor(x)  ceil(x)  round(x)  hypot(x, y)', 'Rounding / distance', 'O(1)'],
+        ['log2(x)  31 - __builtin_clz(x)  __lg(x)', 'Floor of log2 (__lg is GCC)', 'O(1)'],
+        ['const int MOD = 1e9 + 7;  (a * b) % MOD', 'Multiply in long long', 'O(1)'],
+        ['binary exponentiation', 'a^e mod m', 'O(log e)']
+      ],
+      code: R`cout << -7 / 2 << ' ' << -7 % 2 << '\n'; // → -3 -1
+int m = 5, a = -7;
+cout << ((a % m) + m) % m << '\n';     // → 3
+cout << (17 + 5 - 1) / 5 << '\n';      // ceil(17 / 5) → 4
+cout << (long long)sqrtl(1e12) << '\n'; // → 1000000
+auto power = [](long long b, long long e, long long mod) {
+    long long r = 1; b %= mod;
+    while (e > 0) { if (e & 1) r = r * b % mod; b = b * b % mod; e >>= 1; }
+    return r;
+};
+cout << power(2, 10, 1000000007) << '\n'; // → 1024
+cout << 31 - __builtin_clz(1000) << '\n'; // floor(log2(1000)) → 9`,
+      tips: ['`(int)pow(10, 2)` can give 99 on some compilers — write integer loops or fast power.', '`sqrt` of a big long long loses precision; adjust: `while (r * r > n) r--;`.'] },
+    { id: 'gotchas', t: 'Interview gotchas', icon: '⚠️', inc: 'checklist', use: 'Quick checks before you submit',
+      ops: [
+        ['size() is unsigned', '`for (int i = 0; i < v.size() - 1; i++)` breaks on empty v', ''],
+        ['map / unordered_map operator[]', 'Inserts missing keys — use count/find to test', ''],
+        ['Integer overflow', 'Use long long for sums, products and `mid = l + (r - l) / 2`', ''],
+        ['Comparator with <=', 'Undefined behaviour in sort / set', ''],
+        ['multiset::erase(value)', 'Deletes every copy', ''],
+        ['Iterator invalidation', 'vector push_back / erase invalidates; erase returns the next iterator', ''],
+        ['Copying containers', 'Pass by reference; `auto x = v` copies', ''],
+        ['pop() returns void', 'stack / queue / priority_queue: read top()/front() first', ''],
+        ['endl', 'Flushes — slow in loops; use \'\\n\'', '']
+      ] }
+  ] }
+  ]
+},
+/* ═════════════════════════════════════════ JAVA ═════════════════════════════════════════ */
+java: {
+  name: 'Java', full: 'Java Collections', hl: 'java', std: 'Java 17 / 21',
+  intro: 'java.util collections, Arrays / Collections helpers, String & StringBuilder, streams and math. Imports: java.util.*, java.util.stream.*.',
+  groups: [
+  { g: 'Essentials', items: [
+    { id: 'basics', t: 'Essentials & I/O', icon: '⚡', inc: 'import java.util.*;', use: 'Limits, overflow, wrapper types, fast input',
+      ops: [
+        ['Integer.MAX_VALUE  Integer.MIN_VALUE  Long.MAX_VALUE', 'Limits; int is 32-bit, long 64-bit', ''],
+        ['long x = 1L << 40;  (long) a * b', 'Promote BEFORE multiplying', 'O(1)'],
+        ['int  ↔  Integer (autoboxing)', 'Collections hold objects: List<Integer>, not List<int>', ''],
+        ['a.equals(b)', 'Compare objects (Integer, String) — not ==', 'O(1)'],
+        ['var list = new ArrayList<Integer>();', 'Local type inference (Java 10+)', ''],
+        ['BufferedReader br = new BufferedReader(new InputStreamReader(System.in));', 'Fast input; br.readLine() + StringTokenizer', 'O(n)'],
+        ['StringBuilder out; System.out.print(out);', 'Build output once — println in loops is slow', 'O(n)'],
+        ['String.format("%.2f", x)', 'Formatting', 'O(n)']
+      ],
+      code: R`int a = Integer.MAX_VALUE;
+System.out.println(a + 1);                       // overflow wraps → -2147483648
+System.out.println((long) a * 2);                // → 4294967294
+System.out.println(1L << 40);                    // → 1099511627776
+System.out.println(String.format("%.2f", Math.PI)); // → 3.14
+Integer x = 1000, y = 1000;
+System.out.println(x.equals(y) + " " + (x == y)); // == compares references → true false
+int[] counts = new int[3]; boolean[] flags = new boolean[1]; String[] names = new String[1];
+System.out.println(counts[2] + " " + flags[0] + " " + names[0]); // defaults → 0 false null`,
+      tips: ['`Integer == Integer` only “works” for −128…127 (cached) — always use `.equals` or unbox.', 'Unboxing `null` throws NullPointerException: `int v = map.get(k);` when k is missing.'] },
+    { id: 'string', t: 'String, StringBuilder & Character', icon: '🔤', inc: 'java.lang', use: 'Immutable String; mutable StringBuilder for building',
+      ops: [
+        ['s.length()  s.charAt(i)  s.isEmpty()', 'Length / char access', 'O(1)'],
+        ['s.substring(begin, end)', 'end is EXCLUSIVE; copies', 'O(n)'],
+        ['s.indexOf(t)  s.indexOf(t, from)  s.lastIndexOf(t)', 'Index or -1', 'O(n·m)'],
+        ['s.contains(t)  s.startsWith(p)  s.endsWith(p)', 'Tests', 'O(n·m)'],
+        ['s.equals(t)  s.equalsIgnoreCase(t)  s.compareTo(t)', 'Content comparison (never ==)', 'O(n)'],
+        ['s.toCharArray()  new String(chars)  String.valueOf(chars)', 'Convert to / from char[]', 'O(n)'],
+        ['s.split(regex)', 'Regex split; trailing empty strings are dropped', 'O(n)'],
+        ['s.trim()  s.strip()  s.toLowerCase()  s.toUpperCase()', 'New strings', 'O(n)'],
+        ['s.replace(a, b)  String.join(",", list)  s.repeat(k)', 'Replace / join / repeat (11+)', 'O(n)'],
+        ['Integer.parseInt(s)  Long.parseLong(s)  String.valueOf(x)', 'Parse / format numbers', 'O(n)'],
+        ['Character.isDigit / isLetter / isLetterOrDigit / isUpperCase', 'Classify a char', 'O(1)'],
+        ['Character.toLowerCase(c)  c - \'a\'  (char) (\'a\' + i)', 'Char arithmetic', 'O(1)'],
+        ['sb.append(x)  sb.insert(i, x)', 'StringBuilder build', 'O(1)* / O(n)'],
+        ['sb.charAt(i)  sb.setCharAt(i, c)  sb.deleteCharAt(i)', 'Edit in place', 'O(1) / O(n)'],
+        ['sb.reverse()  sb.length()  sb.setLength(0)  sb.toString()', 'Reverse / reset / finish', 'O(n)']
+      ],
+      code: R`String s = "hello world";
+System.out.println(s.substring(6) + " " + s.substring(0, 4)); // → world hell
+System.out.println(s.indexOf('o') + " " + s.indexOf("xyz")); // → 4 -1
+System.out.println("a,b,,c,,".split(",").length); // trailing empties dropped → 4
+System.out.println("1.5.2".split("\\.").length); // split takes a REGEX → 3
+char[] cs = "dcba".toCharArray();
+Arrays.sort(cs);
+System.out.println(new String(cs));              // → abcd
+StringBuilder sb = new StringBuilder("abc");
+sb.append('d').insert(0, "x").reverse();
+System.out.println(sb);                          // → dcbax
+sb.setCharAt(0, 'D'); sb.deleteCharAt(sb.length() - 1);
+System.out.println(sb.toString());               // → Dcba
+System.out.println(Integer.parseInt("-42") + 1); // → -41
+System.out.println(Character.isLetterOrDigit('_') + " " + (char) ('a' + 2)); // → false c
+System.out.println("ab".repeat(3) + " " + String.join("-", List.of("x", "y"))); // → ababab x-y`,
+      tips: ['`s1 == s2` compares references — use `equals`.', '`s += c` in a loop is O(n²): use StringBuilder.', '`split(".")` or `split("|")` are regex metacharacters — escape them: `"\\\\."`.', '`charAt` returns a char; `\'a\' + 1` is an int — cast back with `(char)`.'] }
+  ] },
+  { g: 'Arrays & lists', items: [
+    { id: 'arrays', t: 'Arrays (java.util.Arrays)', icon: '🧱', inc: 'import java.util.Arrays;', use: 'Fixed-size primitive arrays and their helpers',
+      ops: [
+        ['int[] a = new int[n];  int[][] g = new int[n][m];', 'Zero-filled', 'O(n)'],
+        ['Arrays.fill(a, v)', 'Fill (1-D only — loop for 2-D)', 'O(n)'],
+        ['Arrays.sort(a)  Arrays.sort(a, from, to)', 'Primitives: dual-pivot quicksort', 'O(n log n)'],
+        ['Arrays.sort(objs, comparator)', 'Objects / Integer[] / int[][]: stable TimSort', 'O(n log n)'],
+        ['Arrays.binarySearch(a, key)', 'Index, or -(insertionPoint) - 1 if absent', 'O(log n)'],
+        ['Arrays.copyOf(a, n)  Arrays.copyOfRange(a, from, to)', 'Copies (to exclusive)', 'O(n)'],
+        ['Arrays.equals(a, b)  Arrays.hashCode(a)', 'Content equality / hash', 'O(n)'],
+        ['Arrays.toString(a)  Arrays.deepToString(g)', 'Printable form', 'O(n)'],
+        ['Arrays.asList(1, 2, 3)', 'Fixed-size List view (set ok, add/remove throw)', 'O(1)'],
+        ['Arrays.stream(a).sum()  .max().getAsInt()', 'Quick aggregates', 'O(n)'],
+        ['a.clone()', 'Shallow copy', 'O(n)']
+      ],
+      code: R`int[] a = {5, 2, 9, 1};
+Arrays.sort(a);
+System.out.println(Arrays.toString(a));          // → [1, 2, 5, 9]
+System.out.println(Arrays.binarySearch(a, 5));   // → 2
+System.out.println(Arrays.binarySearch(a, 3));   // missing: -(insertion point) - 1 → -3
+int[][] iv = {{3, 4}, {1, 2}, {2, 6}};
+Arrays.sort(iv, (p, q) -> Integer.compare(p[0], q[0]));
+System.out.println(Arrays.deepToString(iv));     // → [[1, 2], [2, 6], [3, 4]]
+Integer[] boxed = {3, 1, 2};
+Arrays.sort(boxed, Collections.reverseOrder());  // comparators need Integer[], not int[]
+System.out.println(Arrays.toString(boxed));      // → [3, 2, 1]
+int[] dp = new int[5]; Arrays.fill(dp, -1);
+System.out.println(Arrays.stream(dp).sum() + " " + Arrays.toString(Arrays.copyOfRange(a, 1, 3))); // → -5 [2, 5]`,
+      tips: ['`(p, q) -> p[0] - q[0]` can overflow for large values — use `Integer.compare`.', 'No comparator for `int[]`: sort descending by sorting ascending and reading backwards (or use Integer[]).', '`Arrays.asList(intArray)` gives a `List<int[]>` with one element, not a list of ints.'] },
+    { id: 'list', t: 'ArrayList / List', icon: '📦', inc: 'import java.util.*;', use: 'Default dynamic array',
+      ops: [
+        ['list.add(x)', 'Append', 'O(1)*'],
+        ['list.add(i, x)', 'Insert at index', 'O(n)'],
+        ['list.get(i)  list.set(i, x)', 'Read / overwrite', 'O(1)'],
+        ['list.remove(int index)', 'Remove by INDEX', 'O(n)'],
+        ['list.remove(Integer.valueOf(x))', 'Remove by VALUE (first occurrence)', 'O(n)'],
+        ['list.size()  list.isEmpty()  list.clear()', 'Size helpers', 'O(1)'],
+        ['list.contains(x)  list.indexOf(x)', 'Linear search', 'O(n)'],
+        ['list.sort(null)  list.sort(cmp)', 'Sort in place (TimSort, stable)', 'O(n log n)'],
+        ['list.removeIf(x -> ...)', 'Safe bulk remove', 'O(n)'],
+        ['List.of(...)  new ArrayList<>(List.of(...))', 'Immutable list / mutable copy', 'O(n)'],
+        ['list.subList(from, to)', 'View (to exclusive)', 'O(1)'],
+        ['list.stream().mapToInt(Integer::intValue).toArray()', 'List<Integer> → int[]', 'O(n)'],
+        ['list.getFirst()  list.getLast()  list.reversed()', 'Java 21 SequencedCollection', 'O(1)']
+      ],
+      code: R`List<Integer> list = new ArrayList<>(List.of(5, 3, 8));
+list.add(1);                                     // [5, 3, 8, 1]
+list.add(1, 9);                                  // [5, 9, 3, 8, 1]
+list.remove(Integer.valueOf(8));                 // removes the VALUE 8
+list.remove(0);                                  // removes INDEX 0
+System.out.println(list);                        // → [9, 3, 1]
+Collections.sort(list);
+System.out.println(list + " " + list.get(0) + " " + list.contains(3)); // → [1, 3, 9] 1 true
+list.removeIf(x -> x > 5);
+System.out.println(list.size());                 // → 2
+List<List<Integer>> adj = new ArrayList<>();
+for (int i = 0; i < 3; i++) adj.add(new ArrayList<>());
+adj.get(0).add(2);
+System.out.println(adj);                         // → [[2], [], []]
+int[] arr = list.stream().mapToInt(Integer::intValue).toArray();
+System.out.println(arr.length + " " + list.getLast()); // → 2 3`,
+      tips: ['`list.remove(3)` on a List<Integer> removes INDEX 3, not the value 3.', 'Removing inside a for-each throws ConcurrentModificationException — use `removeIf` or an Iterator.', '`List.of` is immutable and rejects nulls.'] },
+    { id: 'collections', t: 'Collections utility class', icon: '🧰', inc: 'import java.util.Collections;', use: 'Static helpers for lists',
+      ops: [
+        ['Collections.sort(list)  Collections.sort(list, cmp)', 'Sort', 'O(n log n)'],
+        ['Collections.reverse(list)  Collections.shuffle(list)', 'Reorder', 'O(n)'],
+        ['Collections.max(c)  Collections.min(c, cmp)', 'Extremes', 'O(n)'],
+        ['Collections.frequency(c, x)', 'Count occurrences', 'O(n)'],
+        ['Collections.swap(list, i, j)', 'Swap two positions', 'O(1)'],
+        ['Collections.nCopies(n, x)', 'Immutable list of n copies', 'O(1)'],
+        ['Collections.binarySearch(list, key)', 'On a sorted list', 'O(log n)'],
+        ['Collections.reverseOrder()', 'Descending comparator', ''],
+        ['Collections.unmodifiableList(list)  emptyList()', 'Read-only views', 'O(1)']
+      ],
+      code: R`List<Integer> nums = new ArrayList<>(List.of(4, 1, 4, 2));
+Collections.reverse(nums);
+System.out.println(nums);                        // → [2, 4, 1, 4]
+System.out.println(Collections.max(nums) + " " + Collections.min(nums) + " " + Collections.frequency(nums, 4)); // → 4 1 2
+Collections.swap(nums, 0, 2);
+System.out.println(nums);                        // → [1, 4, 2, 4]
+nums.sort(Collections.reverseOrder());
+System.out.println(nums);                        // → [4, 4, 2, 1]
+List<Integer> zeros = new ArrayList<>(Collections.nCopies(3, 0));
+System.out.println(zeros);                       // → [0, 0, 0]`,
+      tips: ['Collections.max on an empty collection throws NoSuchElementException.'] }
+  ] },
+  { g: 'Stacks, queues & heaps', items: [
+    { id: 'deque', t: 'ArrayDeque (stack · queue · deque)', icon: '↔️', inc: 'import java.util.ArrayDeque;', use: 'The go-to stack AND queue',
+      ops: [
+        ['stack.push(x)  stack.pop()  stack.peek()', 'Stack at the head (pop throws if empty)', 'O(1)'],
+        ['q.offer(x)  q.poll()  q.peek()', 'Queue: add at tail, take from head (null if empty)', 'O(1)'],
+        ['offerFirst / offerLast / pollFirst / pollLast', 'Deque at both ends', 'O(1)'],
+        ['peekFirst()  peekLast()', 'Look without removing (null if empty)', 'O(1)'],
+        ['addFirst / removeFirst / getFirst …', 'Same, but THROW on empty instead of null', 'O(1)'],
+        ['size()  isEmpty()  clear()', 'Size helpers', 'O(1)'],
+        ['contains(x)  remove(x)', 'Linear', 'O(n)'],
+        ['Queue<Integer> q = new LinkedList<>();', 'Also fine; allows null', 'O(1)']
+      ],
+      code: R`Deque<Integer> stack = new ArrayDeque<>();
+stack.push(1); stack.push(2); stack.push(3);
+System.out.println(stack.peek() + " " + stack.pop() + " " + stack.size()); // → 3 3 2
+Queue<Integer> q = new ArrayDeque<>();
+q.offer(1); q.offer(2); q.offer(3);
+System.out.println(q.peek() + " " + q.poll() + " " + q); // → 1 1 [2, 3]
+Deque<Integer> dq = new ArrayDeque<>();
+dq.offerFirst(2); dq.offerLast(3); dq.offerFirst(1);
+System.out.println(dq.peekFirst() + " " + dq.peekLast() + " " + dq.pollLast()); // → 1 3 3
+System.out.println(q.poll() + " " + q.poll() + " " + q.poll()); // empty → null → 2 3 null`,
+      tips: ['Avoid the legacy `Stack` class (synchronized, extends Vector) — use ArrayDeque.', 'ArrayDeque does not allow null elements.', 'Printing an ArrayDeque used as a stack shows the TOP first.'] },
+    { id: 'pq', t: 'PriorityQueue', icon: '⛰️', inc: 'import java.util.PriorityQueue;', use: 'Binary heap — MIN-heap by default',
+      ops: [
+        ['new PriorityQueue<>()', 'Min-heap (natural order)', ''],
+        ['new PriorityQueue<>(Collections.reverseOrder())', 'Max-heap', ''],
+        ['new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]))', 'Custom order (int[] entries)', ''],
+        ['Comparator.comparingInt(x -> x[1]).thenComparingInt(x -> x[0])', 'Multi-key comparator', ''],
+        ['pq.offer(x)  pq.add(x)', 'Insert', 'O(log n)'],
+        ['pq.poll()', 'Remove & return head (null if empty)', 'O(log n)'],
+        ['pq.peek()', 'Head without removing', 'O(1)'],
+        ['pq.remove(obj)  pq.contains(obj)', 'Linear scan', 'O(n)'],
+        ['new PriorityQueue<>(collection)', 'Heapify', 'O(n)']
+      ],
+      code: R`PriorityQueue<Integer> minH = new PriorityQueue<>(List.of(3, 1, 4, 1, 5));
+System.out.println(minH.poll() + " " + minH.poll() + " " + minH.peek()); // → 1 1 3
+PriorityQueue<Integer> maxH = new PriorityQueue<>(Collections.reverseOrder());
+maxH.addAll(List.of(3, 1, 4));
+System.out.println(maxH.peek());                 // → 4
+PriorityQueue<int[]> pq = new PriorityQueue<>((p, r) -> Integer.compare(p[0], r[0])); // {dist, node}
+pq.offer(new int[]{5, 2}); pq.offer(new int[]{1, 7});
+System.out.println(pq.poll()[1]);                // → 7
+// highest count first, ties alphabetical
+PriorityQueue<Map.Entry<String, Integer>> byCount = new PriorityQueue<>((e1, e2) ->
+    !e1.getValue().equals(e2.getValue()) ? Integer.compare(e2.getValue(), e1.getValue()) : e1.getKey().compareTo(e2.getKey()));
+byCount.addAll(Map.of("b", 2, "a", 2, "c", 5).entrySet());
+System.out.println(byCount.poll().getKey() + byCount.poll().getKey()); // → ca`,
+      tips: ['`(a, b) -> b - a` overflows for extreme values — use `Integer.compare(b, a)`.', 'Iterating / printing a PriorityQueue is NOT sorted order — only poll() is.', 'Changing an object’s priority while it’s inside breaks the heap: remove, update, re-add (or push a new entry and skip stale ones).'] }
+  ] },
+  { g: 'Maps & sets', items: [
+    { id: 'hashmap', t: 'HashMap / HashSet', icon: '#️⃣', inc: 'import java.util.*;', use: 'Average O(1) lookup — counting, grouping, visited',
+      ops: [
+        ['map.put(k, v)  map.get(k)', 'get returns null when absent', 'O(1) avg'],
+        ['map.getOrDefault(k, d)', 'Safe read', 'O(1) avg'],
+        ['map.containsKey(k)  map.containsValue(v)', 'Key test / value scan', 'O(1) / O(n)'],
+        ['map.merge(k, 1, Integer::sum)', 'Counter increment', 'O(1) avg'],
+        ['map.computeIfAbsent(k, z -> new ArrayList<>()).add(v)', 'Multimap / grouping', 'O(1) avg'],
+        ['map.putIfAbsent(k, v)  map.compute(k, (key, old) -> ...)', 'Conditional updates', 'O(1) avg'],
+        ['map.remove(k)', 'Delete', 'O(1) avg'],
+        ['for (var e : map.entrySet()) e.getKey() / e.getValue()', 'Iterate entries', 'O(n)'],
+        ['map.keySet()  map.values()', 'Views', 'O(1)'],
+        ['set.add(x)', 'Returns false if already present', 'O(1) avg'],
+        ['set.contains(x)  set.remove(x)', 'Membership / delete', 'O(1) avg'],
+        ['set.retainAll(other)  set.addAll(other)', 'Intersection / union in place', 'O(n)']
+      ],
+      code: R`Map<String, Integer> freq = new HashMap<>();
+for (String w : "b a b c b".split(" ")) freq.merge(w, 1, Integer::sum);
+System.out.println(freq.get("b") + " " + freq.getOrDefault("z", 0) + " " + freq.get("z")); // → 3 0 null
+Map<Integer, List<String>> byLen = new HashMap<>();
+for (String w : List.of("hi", "yo", "hey")) byLen.computeIfAbsent(w.length(), k -> new ArrayList<>()).add(w);
+System.out.println(byLen.get(2));                // → [hi, yo]
+int total = 0;
+for (Map.Entry<String, Integer> e : freq.entrySet()) total += e.getValue();
+System.out.println(total);                       // → 5
+Set<Integer> seen = new HashSet<>();
+System.out.println(seen.add(4) + " " + seen.add(4) + " " + seen.contains(4)); // → true false true
+Map<String, List<String>> groups = new HashMap<>(); // group anagrams
+for (String w : new String[]{"eat", "tea", "tan"}) {
+    char[] c = w.toCharArray(); Arrays.sort(c);
+    groups.computeIfAbsent(new String(c), k -> new ArrayList<>()).add(w);
+}
+System.out.println(groups.get("aet"));           // → [eat, tea]`,
+      tips: ['`map.get(k) + 1` throws NullPointerException when k is missing — use getOrDefault / merge.', '`int[]` keys use identity hashing — use `List<Integer>`, a String or a record instead.', 'Iteration order of HashMap is unspecified (LinkedHashMap keeps insertion order).', 'Worst case per operation is O(log n) since Java 8 (buckets become trees).'] },
+    { id: 'linked', t: 'LinkedHashMap / LinkedHashSet', icon: '🔗', inc: 'import java.util.LinkedHashMap;', use: 'Predictable order — LRU cache in a few lines',
+      ops: [
+        ['new LinkedHashMap<>()', 'Iterates in insertion order', 'O(1) avg'],
+        ['new LinkedHashMap<>(16, 0.75f, true)', 'ACCESS order — get() moves a key to the end', 'O(1) avg'],
+        ['protected boolean removeEldestEntry(e)', 'Override → auto-evict the oldest', 'O(1)'],
+        ['new LinkedHashSet<>()', 'Set that keeps insertion order', 'O(1) avg'],
+        ['map.firstEntry()  map.pollFirstEntry()  map.putLast(k, v)', 'Java 21 SequencedMap', 'O(1)']
+      ],
+      code: R`class LRU<K, V> extends LinkedHashMap<K, V> {
+    private final int cap;
+    LRU(int cap) { super(16, 0.75f, true); this.cap = cap; }
+    @Override protected boolean removeEldestEntry(Map.Entry<K, V> eldest) { return size() > cap; }
+}
+LRU<Integer, String> cache = new LRU<>(2);
+cache.put(1, "a"); cache.put(2, "b");
+cache.get(1);                                    // 1 is now most recent
+cache.put(3, "c");                               // evicts 2
+System.out.println(cache.keySet());              // → [1, 3]
+Set<Character> order = new LinkedHashSet<>();
+for (char c : "banana".toCharArray()) order.add(c);
+System.out.println(order);                       // → [b, a, n]`,
+      tips: ['In an interview, mention that you could also build LRU from a HashMap + your own doubly linked list.'] },
+    { id: 'tree', t: 'TreeMap / TreeSet', icon: '🌳', inc: 'import java.util.*;', use: 'Sorted keys — floor/ceiling, ranges, ordered iteration',
+      ops: [
+        ['put / get / remove / containsKey', 'Red-black tree', 'O(log n)'],
+        ['firstKey()  lastKey()', 'Min / max key (throw if empty)', 'O(log n)'],
+        ['floorKey(k)  ceilingKey(k)', 'Largest ≤ k / smallest ≥ k (null if none)', 'O(log n)'],
+        ['lowerKey(k)  higherKey(k)', 'Strictly < k / strictly > k', 'O(log n)'],
+        ['firstEntry()  lastEntry()  pollFirstEntry()', 'Entries; poll removes', 'O(log n)'],
+        ['headMap(k)  tailMap(k)  subMap(a, b)', 'Views: < k, ≥ k, [a, b)', 'O(log n)'],
+        ['descendingMap()  descendingKeySet()', 'Reverse views', 'O(1)'],
+        ['TreeSet: first() last() floor() ceiling() lower() higher()', 'Same queries on a set', 'O(log n)'],
+        ['TreeSet: pollFirst()  pollLast()  headSet()  tailSet()', 'Remove extremes / ranges', 'O(log n)'],
+        ['new TreeMap<>(Comparator.reverseOrder())', 'Descending keys', '']
+      ],
+      code: R`TreeMap<Integer, String> tm = new TreeMap<>(Map.of(10, "x", 20, "y", 30, "z"));
+System.out.println(tm.floorKey(25) + " " + tm.ceilingKey(25) + " " + tm.higherKey(30)); // → 20 30 null
+System.out.println(tm.firstKey() + " " + tm.lastEntry().getValue()); // → 10 z
+System.out.println(tm.headMap(20) + " " + tm.tailMap(20).keySet()); // → {10=x} [20, 30]
+TreeSet<Integer> ts = new TreeSet<>(List.of(5, 1, 9, 3));
+System.out.println(ts.lower(5) + " " + ts.floor(4) + " " + ts.first() + " " + ts.pollLast()); // → 3 3 1 9
+System.out.println(ts.descendingSet());          // → [5, 3, 1]
+TreeMap<Integer, Integer> multiset = new TreeMap<>(); // value -> count
+for (int x : new int[]{2, 2, 7}) multiset.merge(x, 1, Integer::sum);
+multiset.merge(7, -1, (old, d) -> old + d == 0 ? null : old + d); // null result removes the key
+System.out.println(multiset);                    // → {2=2}`,
+      tips: ['`int k = tm.floorKey(x);` throws NPE when there is no floor — keep it as Integer and null-check.', 'TreeSet has no duplicates: use TreeMap<value, count> as a multiset.', 'A comparator that returns 0 makes elements “equal” — e.g. sorting int[] by [0] only would DROP ties from a TreeSet.'] }
+  ] },
+  { g: 'Utilities', items: [
+    { id: 'pair', t: 'Pairs, records & entries', icon: '👯', inc: 'java.lang / java.util', use: 'Java has no Pair class — pick one of these',
+      ops: [
+        ['new int[]{a, b}', 'Fastest; no equals/hashCode (bad as map key)', 'O(1)'],
+        ['record Point(int x, int y) {}', 'Java 16+: equals, hashCode, toString for free', 'O(1)'],
+        ['Map.entry(k, v)', 'Immutable pair (Java 9+)', 'O(1)'],
+        ['new AbstractMap.SimpleEntry<>(k, v)', 'Mutable pair (setValue)', 'O(1)'],
+        ['List.of(a, b)', 'Hashable list key (no nulls)', 'O(1)']
+      ],
+      code: R`record Point(int x, int y) {}
+Set<Point> pts = new HashSet<>();
+pts.add(new Point(1, 2)); pts.add(new Point(1, 2));
+System.out.println(pts.size() + " " + new Point(3, 4)); // → 1 Point[x=3, y=4]
+var e = Map.entry("k", 7);
+System.out.println(e.getKey() + e.getValue());   // → k7
+List<int[]> edges = new ArrayList<>();
+edges.add(new int[]{0, 1});
+System.out.println(edges.get(0)[1]);             // → 1`,
+      tips: ['A grid cell as a key: `r * cols + c` (int) is faster than any object.'] },
+    { id: 'streams', t: 'Streams (handy conversions)', icon: '🌊', inc: 'import java.util.stream.*;', use: 'One-liners — fine for setup, avoid in hot loops',
+      ops: [
+        ['Arrays.stream(a).boxed().collect(Collectors.toList())', 'int[] → List<Integer>', 'O(n)'],
+        ['list.stream().mapToInt(Integer::intValue).toArray()', 'List<Integer> → int[]', 'O(n)'],
+        ['IntStream.range(0, n)  IntStream.rangeClosed(1, n)', 'Index ranges', 'O(n)'],
+        ['.sum()  .max().getAsInt()  .average()', 'Aggregates on IntStream', 'O(n)'],
+        ['.filter(p)  .map(f)  .sorted()  .distinct()', 'Pipeline steps', 'O(n log n)'],
+        ['Collectors.groupingBy(f, Collectors.counting())', 'Frequency map', 'O(n)'],
+        ['Collectors.joining(",")', 'Join strings', 'O(n)'],
+        ['stream.toList()', 'Unmodifiable list (Java 16+)', 'O(n)']
+      ],
+      code: R`int[] a = {3, 1, 2, 3};
+List<Integer> boxed = Arrays.stream(a).boxed().collect(Collectors.toList());
+System.out.println(boxed);                       // → [3, 1, 2, 3]
+System.out.println(Arrays.stream(a).max().getAsInt() + " " + IntStream.rangeClosed(1, 4).sum()); // → 3 10
+Map<Integer, Long> counts = Arrays.stream(a).boxed()
+    .collect(Collectors.groupingBy(x -> x, TreeMap::new, Collectors.counting()));
+System.out.println(counts);                      // → {1=1, 2=1, 3=2}
+String joined = boxed.stream().distinct().sorted().map(String::valueOf).collect(Collectors.joining(","));
+System.out.println(joined);                      // → 1,2,3`,
+      tips: ['Streams are noticeably slower than loops in tight inner loops.'] },
+    { id: 'math', t: 'Math, Integer & bits', icon: '🧮', inc: 'java.lang.Math', use: 'Division rules, bit counting, big numbers',
+      ops: [
+        ['Math.max  Math.min  Math.abs', 'Basics (Math.abs(Integer.MIN_VALUE) is still negative)', 'O(1)'],
+        ['Math.floorDiv(a, b)  Math.floorMod(a, b)', 'Floor division / always-positive mod', 'O(1)'],
+        ['Math.pow(a, b)  Math.sqrt(x)  Math.ceil(x)', 'Return double', 'O(1)'],
+        ['Math.addExact  Math.multiplyExact', 'Throw on overflow', 'O(1)'],
+        ['Integer.bitCount(x)  Long.bitCount(x)', 'Set bits', 'O(1)'],
+        ['Integer.toBinaryString(x)  Integer.parseInt(s, 2)', 'Binary text', 'O(32)'],
+        ['Integer.numberOfTrailingZeros(x)  numberOfLeadingZeros(x)', 'Bit positions', 'O(1)'],
+        ['Integer.highestOneBit(x)  Integer.lowestOneBit(x)', 'Isolate a bit', 'O(1)'],
+        ['x >>> k', 'Unsigned right shift (>> keeps the sign)', 'O(1)'],
+        ['BigInteger.valueOf(x).multiply(..).mod(..)  .gcd(..)', 'Arbitrary precision', ''],
+        ['Character.getNumericValue(c)  c - \'0\'', 'Digit value', 'O(1)']
+      ],
+      code: R`System.out.println(-7 / 2 + " " + -7 % 2 + " " + Math.floorMod(-7, 5)); // → -3 -1 3
+System.out.println(Integer.bitCount(22) + " " + Integer.toBinaryString(22) + " " + Integer.numberOfTrailingZeros(22)); // → 3 10110 1
+System.out.println(Integer.parseInt("1011", 2) + " " + (22 & -22) + " " + (-8 >>> 28)); // → 11 2 15
+System.out.println((int) Math.sqrt(50) + " " + (long) Math.pow(2, 10)); // → 7 1024
+java.math.BigInteger f = java.math.BigInteger.ONE;
+for (int i = 2; i <= 25; i++) f = f.multiply(java.math.BigInteger.valueOf(i));
+System.out.println(f);                           // → 15511210043330985984000000
+System.out.println(Math.abs(Integer.MIN_VALUE)); // still negative! → -2147483648`,
+      tips: ['`-7 % 2` is -1 in Java; use Math.floorMod for a non-negative result.'] }
+  ] },
+  { g: 'Algorithms', items: [
+    { id: 'sorting', t: 'Sorting & comparators', icon: '📶', inc: 'import java.util.Comparator;', use: 'Arrays.sort, list.sort, Comparator chains',
+      ops: [
+        ['Arrays.sort(int[])', 'Primitives ascending', 'O(n log n)'],
+        ['list.sort(null)  Collections.sort(list)', 'Natural order, stable', 'O(n log n)'],
+        ['Comparator.comparingInt(f).thenComparing(g)', 'Multi-key ordering', ''],
+        ['.reversed()  Comparator.reverseOrder()', 'Descending', ''],
+        ['(a, b) -> Integer.compare(a[0], b[0])', 'Lambda comparator for int[]', ''],
+        ['class T implements Comparable<T> { compareTo(...) }', 'Natural order for your own class', '']
+      ],
+      code: R`List<String> ws = new ArrayList<>(List.of("pear", "fig", "apple", "kiwi"));
+ws.sort(Comparator.comparingInt(String::length).thenComparing(Comparator.naturalOrder()));
+System.out.println(ws);                          // → [fig, kiwi, pear, apple]
+ws.sort(Comparator.comparing(String::length).reversed());
+System.out.println(ws.get(0));                   // → apple
+int[][] people = {{7, 0}, {4, 4}, {7, 1}, {5, 0}};   // height desc, then k asc
+Arrays.sort(people, (p, q) -> p[0] != q[0] ? Integer.compare(q[0], p[0]) : Integer.compare(p[1], q[1]));
+System.out.println(Arrays.deepToString(people)); // → [[7, 0], [7, 1], [5, 0], [4, 4]]`,
+      tips: ['`.reversed()` on a lambda comparator often fails type inference — use a method reference or declare types.'] },
+    { id: 'search', t: 'Binary search & bounds', icon: '🎯', inc: 'java.util.Arrays / TreeSet', use: 'Java has no lower_bound — know these substitutes',
+      ops: [
+        ['Arrays.binarySearch(a, key)', 'ANY matching index, or -(insertion) - 1', 'O(log n)'],
+        ['Collections.binarySearch(list, key)', 'Same for sorted lists', 'O(log n)'],
+        ['hand-written lower bound', 'First index with a[i] >= x (handles duplicates)', 'O(log n)'],
+        ['TreeSet.ceiling(x) / floor(x)', 'Bounds on a dynamic sorted set', 'O(log n)'],
+        ['int mid = (lo + hi) >>> 1;', 'Overflow-safe midpoint', 'O(1)']
+      ],
+      code: R`int[] a = {1, 3, 3, 3, 8, 10};
+int x = 3, lo = 0, hi = a.length;                // lower bound: first a[i] >= x
+while (lo < hi) { int mid = (lo + hi) >>> 1; if (a[mid] >= x) hi = mid; else lo = mid + 1; }
+System.out.println(lo);                          // → 1
+System.out.println(Arrays.binarySearch(a, 8));   // → 4
+int ins = Arrays.binarySearch(a, 5);
+System.out.println(-(ins + 1));                  // insertion point → 4
+TreeSet<Integer> ts = new TreeSet<>(List.of(1, 3, 8, 10));
+System.out.println(ts.ceiling(4) + " " + ts.floor(4)); // → 8 3
+System.out.println(Collections.binarySearch(List.of(2, 4, 6), 6)); // → 2`,
+      tips: ['With duplicates, Arrays.binarySearch can return any of them — write lower/upper bound yourself.'] },
+    { id: 'gotchas', t: 'Interview gotchas', icon: '⚠️', inc: 'checklist', use: 'Quick checks before you submit',
+      ops: [
+        ['Integer == Integer', 'Reference comparison — use equals()', ''],
+        ['map.get(k) on a missing key', 'Returns null → NPE when unboxed', ''],
+        ['list.remove(int) vs remove(Object)', 'Index vs value with List<Integer>', ''],
+        ['String +=', 'O(n²) in loops — use StringBuilder', ''],
+        ['Comparator a - b', 'Overflow — use Integer.compare', ''],
+        ['Modifying during for-each', 'ConcurrentModificationException', ''],
+        ['Stack class', 'Legacy — use ArrayDeque', ''],
+        ['int overflow', 'Use long for sums/products; mid = (lo + hi) >>> 1', ''],
+        ['Recursion depth', 'Default stack ≈ 10⁴ frames for deep DFS — iterate or use an explicit stack', '']
+      ] }
+  ] }
+  ]
+},
+/* ═════════════════════════════════════════ PYTHON ═════════════════════════════════════════ */
+py: {
+  name: 'Python', full: 'Python standard library', hl: 'python', std: 'Python 3.9+',
+  intro: 'Built-ins, collections, heapq, bisect, itertools, functools and math — everything available on LeetCode without installing anything.',
+  groups: [
+  { g: 'Essentials', items: [
+    { id: 'basics', t: 'Essentials & built-ins', icon: '⚡', inc: 'built-in', use: 'Numbers, division rules, everyday built-ins',
+      ops: [
+        ['int', 'Arbitrary precision — no overflow', ''],
+        ['a // b   a % b   divmod(a, b)', 'Floor division (toward −∞); % has the sign of b', 'O(1)'],
+        ["float('inf')  math.inf", 'Infinity for min/max initialisation', ''],
+        ['a, b = b, a', 'Swap / multiple assignment', 'O(1)'],
+        ['x if cond else y', 'Ternary expression', ''],
+        ['enumerate(it, start=0)  zip(a, b)', 'Index + value / walk in parallel', 'O(1) each'],
+        ['range(start, stop, step)', 'Lazy integer sequence', 'O(1)'],
+        ['min / max(it, key=f, default=d)  sum(it)', 'Aggregates', 'O(n)'],
+        ['any(it)  all(it)', 'Short-circuit tests', 'O(n)'],
+        ['map(f, it)  filter(f, it)  reversed(seq)', 'Lazy transforms', 'O(n)'],
+        ['round(x)', 'Banker’s rounding: round(2.5) == 2', 'O(1)'],
+        ['input = sys.stdin.readline', 'Fast input for big data', ''],
+        ['print(*a, sep=" ", end="\\n")', 'Print a list space-separated', 'O(n)']
+      ],
+      code: R`print(-7 // 2, -7 % 2, divmod(17, 5))   # → -4 1 (3, 2)
+print(2 ** 100 % 1000)                  # → 376
+a, b = 1, 2
+a, b = b, a
+print(a, b, 1 < a <= 2)                 # → 2 1 True
+best = float("inf")
+best = min(best, 42)
+print(best, int(7.9), round(2.5), round(3.5))   # → 42 7 2 4
+print(list(enumerate(zip("ab", [10, 20]))))     # → [(0, ('a', 10)), (1, ('b', 20))]
+print(*[1, 2, 3], sep="-")              # → 1-2-3`,
+      tips: ['`-7 // 2` is -4 (floor) — C++/Java give -3. Use `int(a / b)` for truncation toward zero.', '`is` checks identity; use `==` for values (`x is None` is the exception).'] },
+    { id: 'str', t: 'str', icon: '🔤', inc: 'built-in · import string', use: 'Immutable text — slicing, split/join, char codes',
+      ops: [
+        ['len(s)  s[i]  s[-1]', 'Length / index (negative from the end)', 'O(1)'],
+        ['s[a:b]  s[::-1]', 'Slice (copy) / reversed copy', 'O(k)'],
+        ['s.split()  s.split(",")', 'Whitespace split drops empties; explicit sep keeps them', 'O(n)'],
+        ['",".join(list_of_str)', 'Join — the efficient way to build strings', 'O(n)'],
+        ['s.strip()  s.lstrip()  s.rstrip()', 'Trim whitespace (or given chars)', 'O(n)'],
+        ['s.lower()  s.upper()  s.swapcase()', 'Case', 'O(n)'],
+        ['s.isalpha()  s.isdigit()  s.isalnum()  s.isspace()', 'Classification', 'O(n)'],
+        ['s.find(t)  s.rfind(t)', 'Index or -1', 'O(n·m)'],
+        ['s.index(t)', 'Index or ValueError', 'O(n·m)'],
+        ['s.count(t)  s.replace(a, b)', 'Count / replace all', 'O(n)'],
+        ['s.startswith(p)  s.endswith(("a", "b"))', 'Accepts a tuple of options', 'O(m)'],
+        ['ord(c)  chr(n)', 'Char ↔ code point', 'O(1)'],
+        ['int(s)  int(s, 2)  str(x)  bin(x)  hex(x)', 'Conversions', 'O(n)'],
+        ['f"{x:.2f}"  f"{n:05d}"  f"{n:b}"', 'Formatting', 'O(n)'],
+        ['string.ascii_lowercase  string.digits', 'Handy constants', '']
+      ],
+      code: R`s = "hello world"
+print(s[6:], s[:4], s[-1], s[::-1])     # → world hell d dlrow olleh
+print(s.find("o"), s.find("xyz"), s.count("l"))  # → 4 -1 3
+print("a,b,,c".split(","), "  a  b ".split())    # → ['a', 'b', '', 'c'] ['a', 'b']
+print("-".join(["x", "y", "z"]), "".join(sorted("banana")))  # → x-y-z aaabnn
+print(ord("a"), chr(ord("a") + 2), int("101", 2), f"{5:03b}", f"{3.14159:.2f}")  # → 97 c 5 101 3.14
+print("Hello".lower().startswith(("he", "x")), "abc".isalpha(), "12a".isdigit())  # → True True False
+chars = list("cat")
+chars[0] = "b"                          # strings are immutable: edit a list
+print("".join(chars))                   # → bat`,
+      tips: ['`s[i] = "x"` raises TypeError — convert to a list, edit, then `"".join`.', 'Building with `s += c` in a loop can be O(n²); append to a list and join once.'] }
+  ] },
+  { g: 'Sequences', items: [
+    { id: 'list', t: 'list', icon: '📦', inc: 'built-in', use: 'Dynamic array — also your stack',
+      ops: [
+        ['a.append(x)  a.pop()', 'Push / pop at the end (stack)', 'O(1)*'],
+        ['a.extend(b)  a += b', 'Append many', 'O(k)'],
+        ['a.insert(i, x)  a.pop(i)  a.pop(0)', 'Middle / front — slow', 'O(n)'],
+        ['a.remove(x)', 'Remove first x (ValueError if missing)', 'O(n)'],
+        ['a.index(x)  a.count(x)  x in a', 'Linear search', 'O(n)'],
+        ['a.sort(key=f, reverse=True)', 'In place, stable (Timsort) — returns None', 'O(n log n)'],
+        ['sorted(it, key=f)', 'New sorted list', 'O(n log n)'],
+        ['a.reverse()  a[::-1]  reversed(a)', 'In place / copy / iterator', 'O(n)'],
+        ['a[i:j]  a[i:j] = [...]  del a[i]', 'Slice copy / slice assignment / delete', 'O(n)'],
+        ['[0] * n   [[0] * m for _ in range(n)]', '1-D / 2-D initialisation', 'O(n·m)'],
+        ['a.copy()  a[:]  copy.deepcopy(a)', 'Shallow / deep copy', 'O(n)'],
+        ['[f(x) for x in a if cond]', 'List comprehension', 'O(n)']
+      ],
+      code: R`a = [5, 3, 8]
+a.append(1); a.insert(1, 9)             # [5, 9, 3, 8, 1]
+a.remove(8)                             # removes the first 8
+last = a.pop()                          # 1
+print(a, last, a.index(9))              # → [5, 9, 3] 1 1
+print(sorted(a), a)                     # sorted() leaves a alone → [3, 5, 9] [5, 9, 3]
+a.sort(reverse=True)
+print(a, a[::-1], a[1:])                # → [9, 5, 3] [3, 5, 9] [5, 3]
+bad = [[0] * 2] * 2                     # 2 references to ONE row!
+bad[0][0] = 7
+good = [[0] * 2 for _ in range(2)]
+good[0][0] = 7
+print(bad, good)                        # → [[7, 0], [7, 0]] [[7, 0], [0, 0]]
+print([x * x for x in range(5) if x % 2 == 0])  # → [0, 4, 16]`,
+      tips: ['`a = a.sort()` sets a to None.', '`pop(0)` is O(n) — use collections.deque for queues.', 'Don’t add/remove while iterating over the same list — iterate over a copy.'] },
+    { id: 'tuple', t: 'tuple, unpacking & namedtuple', icon: '👯', inc: 'built-in · collections', use: 'Immutable, hashable records — dict keys, heap entries',
+      ops: [
+        ['t = (a, b)  t = a,', 'Create (a trailing comma makes a 1-tuple)', 'O(n)'],
+        ['x, y = t   first, *rest = seq', 'Unpacking / star-unpacking', 'O(n)'],
+        ['t1 < t2', 'Lexicographic comparison', 'O(n)'],
+        ['{(r, c), ...}', 'Hashable: use as set/dict keys', 'O(1)'],
+        ['namedtuple("P", "x y")', 'Tuple with field names', 'O(1)'],
+        ['@dataclass(frozen=True, order=True)', 'Class alternative (dataclasses module)', '']
+      ],
+      code: R`first, *rest = [1, 2, 3, 4]
+print(first, rest, (1, 2) < (1, 3))     # → 1 [2, 3, 4] True
+seen = {(0, 0), (1, 2)}                 # tuples are hashable
+print((1, 2) in seen)                   # → True
+from collections import namedtuple
+P = namedtuple("P", "x y")
+p = P(3, 4)
+print(p.x + p.y, p)                     # → 7 P(x=3, y=4)`,
+      tips: ['Lists are not hashable — convert with `tuple(lst)` before using them as keys.'] },
+    { id: 'deque', t: 'collections.deque', icon: '↔️', inc: 'from collections import deque', use: 'O(1) at both ends — queues, BFS, sliding windows',
+      ops: [
+        ['q.append(x)  q.appendleft(x)', 'Add right / left', 'O(1)'],
+        ['q.pop()  q.popleft()', 'Remove right / left (IndexError if empty)', 'O(1)'],
+        ['q[0]  q[-1]', 'Peek ends', 'O(1)'],
+        ['q[i]', 'Middle access', 'O(n)'],
+        ['q.extend(it)  q.extendleft(it)', 'Bulk add (extendleft reverses order)', 'O(k)'],
+        ['q.rotate(k)', 'Rotate right by k (negative = left)', 'O(k)'],
+        ['deque(maxlen=k)', 'Keeps only the last k items', 'O(1)'],
+        ['len(q)  q.clear()  x in q', 'Helpers (in is linear)', 'O(1) / O(n)']
+      ],
+      code: R`from collections import deque
+q = deque([1, 2, 3])
+q.appendleft(0); q.append(4)
+print(q.popleft(), q.pop(), q[0], q[-1])  # → 0 4 1 3
+q.rotate(1)
+print(list(q))                          # → [3, 1, 2]
+last3 = deque(maxlen=3)
+for x in range(6):
+    last3.append(x)
+print(list(last3))                      # → [3, 4, 5]
+graph = {0: [1, 2], 1: [3], 2: [3], 3: []}  # BFS shortest path
+dist = {0: 0}
+bfs = deque([0])
+while bfs:
+    u = bfs.popleft()
+    for v in graph[u]:
+        if v not in dist:
+            dist[v] = dist[u] + 1
+            bfs.append(v)
+print(dist[3])                          # → 2`,
+      tips: ['No slicing on deques: `list(q)[a:b]` if you really need it.'] }
+  ] },
+  { g: 'Hash maps & sets', items: [
+    { id: 'dict', t: 'dict', icon: '🗺️', inc: 'built-in', use: 'Hash map — insertion ordered since 3.7',
+      ops: [
+        ['d[k]', 'Read (KeyError if missing)', 'O(1) avg'],
+        ['d.get(k, default)', 'Safe read', 'O(1) avg'],
+        ['d[k] = v   k in d   del d[k]', 'Write / test / delete', 'O(1) avg'],
+        ['d.setdefault(k, []).append(v)', 'Insert default then use', 'O(1) avg'],
+        ['d.pop(k, default)  d.popitem()', 'Remove & return (popitem = last inserted)', 'O(1)'],
+        ['d.keys()  d.values()  d.items()', 'Live views', 'O(1)'],
+        ['{k: v for k, v in pairs}', 'Dict comprehension', 'O(n)'],
+        ['max(d, key=d.get)', 'Key with the largest value', 'O(n)'],
+        ['sorted(d.items(), key=lambda kv: kv[1])', 'Sort by value', 'O(n log n)'],
+        ['d | other   d |= other', 'Merge (3.9+)', 'O(n)']
+      ],
+      code: R`d = {"b": 2, "a": 1}
+d["c"] = 3
+print(d.get("z"), d.get("z", 0), "a" in d)   # → None 0 True
+print(list(d), max(d, key=d.get))       # insertion order kept → ['b', 'a', 'c'] c
+d.setdefault("lst", []).append(5)
+print(d.pop("lst"), d.pop("nope", -1))  # → [5] -1
+print(sorted(d.items(), key=lambda kv: (-kv[1], kv[0])))  # → [('c', 3), ('b', 2), ('a', 1)]
+inv = {v: k for k, v in d.items()}
+print(inv[1], d | {"a": 100})           # → a {'b': 2, 'a': 100, 'c': 3}`,
+      tips: ['Changing a dict’s size while iterating raises RuntimeError — iterate over `list(d)`.', 'Keys must be hashable (no lists / sets / dicts).'] },
+    { id: 'counter', t: 'defaultdict & Counter', icon: '🔢', inc: 'from collections import defaultdict, Counter', use: 'Grouping and frequency counting',
+      ops: [
+        ['defaultdict(list) / (int) / (set)', 'Missing key → default created on access', 'O(1) avg'],
+        ['defaultdict(lambda: [0, 0])', 'Any default factory', 'O(1) avg'],
+        ['Counter(iterable)', 'Count elements', 'O(n)'],
+        ['c[x]', 'Missing → 0 (does NOT insert)', 'O(1)'],
+        ['c.most_common(k)', 'Top k (count desc, ties by first seen)', 'O(n log k)'],
+        ['c.update(it)  c.subtract(it)', 'Add / subtract counts', 'O(k)'],
+        ['c1 + c2  c1 - c2  c1 & c2  c1 | c2', 'Arithmetic (results drop counts ≤ 0)', 'O(n)'],
+        ['c.elements()  sum(c.values())', 'Expand / total', 'O(n)'],
+        ['Counter(a) == Counter(b)', 'Anagram check', 'O(n)']
+      ],
+      code: R`from collections import defaultdict, Counter
+graph = defaultdict(list)
+for u, v in [(1, 2), (1, 3), (2, 3)]:
+    graph[u].append(v)
+print(dict(graph), graph[9])            # reading graph[9] creates [] → {1: [2, 3], 2: [3]} []
+c = Counter("abracadabra")
+print(c["a"], c["z"], c.most_common(2)) # → 5 0 [('a', 5), ('b', 2)]
+print(Counter("listen") == Counter("silent"))  # → True
+print(Counter("aab") - Counter("ab"))   # → Counter({'a': 1})`,
+      tips: ['Just reading `dd[k]` on a defaultdict inserts k — use `k in dd` to test.'] },
+    { id: 'ordered', t: 'OrderedDict (LRU)', icon: '🔗', inc: 'from collections import OrderedDict', use: 'Move-to-end and pop-oldest in O(1)',
+      ops: [
+        ['od.move_to_end(k)  od.move_to_end(k, last=False)', 'Mark most / least recent', 'O(1)'],
+        ['od.popitem(last=False)', 'Pop the OLDEST item (FIFO)', 'O(1)'],
+        ['od.popitem()', 'Pop the newest (LIFO)', 'O(1)']
+      ],
+      code: R`from collections import OrderedDict
+class LRU:
+    def __init__(self, cap):
+        self.cap, self.d = cap, OrderedDict()
+    def get(self, k):
+        if k not in self.d:
+            return -1
+        self.d.move_to_end(k)
+        return self.d[k]
+    def put(self, k, v):
+        self.d[k] = v
+        self.d.move_to_end(k)
+        if len(self.d) > self.cap:
+            self.d.popitem(last=False)  # evict least recent
+cache = LRU(2)
+cache.put(1, "a"); cache.put(2, "b"); cache.get(1); cache.put(3, "c")
+print(list(cache.d), cache.get(2))      # → [1, 3] -1`,
+      tips: ['Interviewers may ask for the hand-made version: dict + doubly linked list.'] },
+    { id: 'set', t: 'set & frozenset', icon: '🫧', inc: 'built-in', use: 'Hash set — membership and set algebra',
+      ops: [
+        ['s.add(x)  x in s', 'Insert / test', 'O(1) avg'],
+        ['s.remove(x)  s.discard(x)', 'remove raises KeyError; discard doesn’t', 'O(1) avg'],
+        ['s.pop()', 'Remove an ARBITRARY element', 'O(1)'],
+        ['a | b   a & b   a - b   a ^ b', 'Union / intersection / difference / symmetric', 'O(n)'],
+        ['a <= b  a >= b  a.isdisjoint(b)', 'Subset / superset / no overlap', 'O(n)'],
+        ['frozenset(it)', 'Immutable, hashable set', 'O(n)'],
+        ['{x for x in it}', 'Set comprehension (`{}` alone is an empty DICT)', 'O(n)']
+      ],
+      code: R`a, b = {1, 2, 3}, {2, 3, 4}
+print(a | b, a & b, a - b, a ^ b)       # → {1, 2, 3, 4} {2, 3} {1} {1, 4}
+a.add(9); a.discard(42)                 # discard: no error if missing
+print(2 in a, {2, 3} <= b, len(a))      # → True True 4
+key = frozenset({"x", "y"})             # hashable, so usable as a dict key
+print({key: 1}[frozenset({"y", "x"})])  # → 1
+print(type({}).__name__, type(set()).__name__)  # → dict set`,
+      tips: ['Sets are unordered — never index them; `sorted(s)` when order matters.'] }
+  ] },
+  { g: 'Heaps & sorted data', items: [
+    { id: 'heapq', t: 'heapq', icon: '⛰️', inc: 'import heapq', use: 'MIN-heap on a plain list — top-k, Dijkstra, merge k lists',
+      ops: [
+        ['heapq.heapify(a)', 'Turn a list into a heap in place', 'O(n)'],
+        ['heapq.heappush(h, x)', 'Insert', 'O(log n)'],
+        ['heapq.heappop(h)', 'Remove & return the smallest', 'O(log n)'],
+        ['h[0]', 'Peek the smallest', 'O(1)'],
+        ['heapq.heappushpop(h, x)', 'Push then pop (faster than both)', 'O(log n)'],
+        ['heapq.heapreplace(h, x)', 'Pop then push', 'O(log n)'],
+        ['heapq.nlargest(k, it, key=f)  nsmallest(k, it)', 'Top k without a manual heap', 'O(n log k)'],
+        ['heapq.merge(*sorted_iters)', 'Lazy k-way merge', 'O(n log k)'],
+        ['push -x  /  -heappop(h)', 'MAX-heap by negating', 'O(log n)'],
+        ['heappush_max / heappop_max / heapify_max', 'Python 3.14+ only — most judges: negate', 'O(log n)']
+      ],
+      code: R`import heapq
+h = [5, 1, 8, 3]
+heapq.heapify(h)                        # min-heap in place, O(n)
+heapq.heappush(h, 0)
+print(heapq.heappop(h), heapq.heappop(h), h[0])  # → 0 1 3
+mx = []
+for x in [5, 1, 8]:
+    heapq.heappush(mx, -x)              # max-heap: store negatives
+print(-mx[0])                           # → 8
+print(heapq.nlargest(2, [4, 9, 1, 7]), heapq.nsmallest(2, [4, 9, 1, 7]))  # → [9, 7] [1, 4]
+pq = [(5, "b"), (1, "c"), (1, "a")]     # (priority, item)
+heapq.heapify(pq)
+print(heapq.heappop(pq))                # ties compare the 2nd field → (1, 'a')
+k, top = 2, []                          # keep the k largest with a size-k min-heap
+for x in [4, 9, 1, 7, 8]:
+    heapq.heappush(top, x)
+    if len(top) > k:
+        heapq.heappop(top)
+print(sorted(top))                      # → [8, 9]`,
+      tips: ['If items aren’t comparable (dicts, nodes) add a tiebreaker: `(priority, counter, item)`.', 'No decrease-key: push the new priority and skip stale entries when popped.'] },
+    { id: 'bisect', t: 'bisect (binary search)', icon: '🎯', inc: 'from bisect import bisect_left, bisect_right, insort', use: 'Search / insert into a sorted list',
+      ops: [
+        ['bisect_left(a, x)', 'First index with a[i] >= x (lower bound)', 'O(log n)'],
+        ['bisect_right(a, x)  bisect(a, x)', 'First index with a[i] > x (upper bound)', 'O(log n)'],
+        ['bisect_right(a, x) - bisect_left(a, x)', 'Count of x', 'O(log n)'],
+        ['insort(a, x)', 'Insert keeping order (list shift is O(n))', 'O(n)'],
+        ['bisect_left(a, x, lo, hi)  key=f (3.10+)', 'Search a sub-range / by key', 'O(log n)'],
+        ['SortedList (sortedcontainers)', 'NOT stdlib, but preinstalled on LeetCode: O(log n) add/remove/index', 'O(log n)']
+      ],
+      code: R`from bisect import bisect_left, bisect_right, insort
+a = [1, 3, 3, 3, 8, 10]
+lo, hi = bisect_left(a, 3), bisect_right(a, 3)
+print(lo, hi, hi - lo, bisect_left(a, 5))   # → 1 4 3 4
+insort(a, 4)
+print(a)                                # → [1, 3, 3, 3, 4, 8, 10]
+i = bisect_right(a, 7) - 1              # floor: largest value <= 7
+print(a[i] if i >= 0 else None)         # → 4
+lo, hi = 0, 50                          # smallest k with k*k >= 50
+while lo < hi:
+    mid = (lo + hi) // 2
+    if mid * mid >= 50:
+        hi = mid
+    else:
+        lo = mid + 1
+print(lo)                               # → 8`,
+      tips: ['Python has no built-in balanced tree (TreeMap / std::set). Options: bisect on a list, heaps with lazy deletion, or SortedList where allowed.'] }
+  ] },
+  { g: 'Algorithms & tools', items: [
+    { id: 'sorting', t: 'Sorting with keys', icon: '📶', inc: 'built-in · operator · functools', use: 'key=, multi-key sorts, custom comparison',
+      ops: [
+        ['sorted(it, key=f, reverse=False)', 'New list, stable', 'O(n log n)'],
+        ['a.sort(key=f)', 'In place, returns None', 'O(n log n)'],
+        ['key=lambda x: (-x[1], x[0])', 'Multi-key: desc by [1], then asc by [0]', ''],
+        ['key=len  key=str.lower', 'Built-in functions as keys', ''],
+        ['operator.itemgetter(1)  attrgetter("x")', 'Fast key functions', ''],
+        ['functools.cmp_to_key(cmp)', 'Old-style comparator (-1 / 0 / 1)', ''],
+        ['min / max(it, key=f, default=None)', 'Key works here too', 'O(n)']
+      ],
+      code: R`words = ["pear", "fig", "apple", "kiwi"]
+print(sorted(words, key=lambda w: (len(w), w)))   # → ['fig', 'kiwi', 'pear', 'apple']
+print(sorted(words, key=len, reverse=True)[0])    # → apple
+people = [("ann", 30), ("bob", 25), ("cy", 30)]
+print(sorted(people, key=lambda p: (-p[1], p[0])))  # → [('ann', 30), ('cy', 30), ('bob', 25)]
+from operator import itemgetter
+print(max(people, key=itemgetter(1)), min([], default=None))  # first max wins → ('ann', 30) None`,
+      tips: ['Negation only works for numbers; for “string descending” use `reverse=True` or `cmp_to_key`.'] },
+    { id: 'itertools', t: 'itertools', icon: '🔁', inc: 'import itertools', use: 'Permutations, combinations, prefix sums, grouping',
+      ops: [
+        ['permutations(it, r)', 'Ordered arrangements', 'O(n!)'],
+        ['combinations(it, r)', 'Subsets of size r, in order', 'O(C(n,r))'],
+        ['combinations_with_replacement(it, r)', 'With repetition', ''],
+        ['product(a, b)  product(it, repeat=k)', 'Cartesian product / nested loops', 'O(∏)'],
+        ['accumulate(it, func, initial=0)', 'Running totals (prefix sums), any binary func', 'O(n)'],
+        ['groupby(it, key=f)', 'Groups CONSECUTIVE equal keys (sort first)', 'O(n)'],
+        ['chain(a, b)  chain.from_iterable(lists)', 'Concatenate / flatten', 'O(n)'],
+        ['islice(it, start, stop)  zip_longest(a, b)', 'Slice an iterator / zip to the longer', 'O(n)'],
+        ['pairwise(it)', 'Consecutive pairs (3.10+)', 'O(n)'],
+        ['count(start)  cycle(it)  repeat(x, n)', 'Infinite / repeated iterators', '']
+      ],
+      code: R`from itertools import permutations, combinations, product, accumulate, groupby, chain
+print(list(permutations([1, 2, 3], 2))[:3])    # → [(1, 2), (1, 3), (2, 1)]
+print(list(combinations("abc", 2)))     # → [('a', 'b'), ('a', 'c'), ('b', 'c')]
+print(len(list(product([0, 1], repeat=3))))    # → 8
+print(list(accumulate([1, 2, 3, 4])), list(accumulate([1, 2, 3], initial=0)))  # → [1, 3, 6, 10] [0, 1, 3, 6]
+print([(k, len(list(g))) for k, g in groupby("aaabcc")])  # run-length → [('a', 3), ('b', 1), ('c', 2)]
+print(list(chain([1, 2], [3])), list(accumulate([3, 1, 4], max)))  # → [1, 2, 3] [3, 3, 4]`,
+      tips: ['These return lazy iterators — wrap in `list()` to reuse or print them.'] },
+    { id: 'functools', t: 'functools & recursion', icon: '🧠', inc: 'import functools, sys', use: 'Memoisation, custom comparators, reduce',
+      ops: [
+        ['@functools.cache  (3.9+)', 'Unbounded memoisation', 'O(1) lookup'],
+        ['@functools.lru_cache(maxsize=None)', 'Same, works on older versions', 'O(1) lookup'],
+        ['f.cache_clear()', 'Reset between test cases', ''],
+        ['functools.cmp_to_key(cmp)', 'Comparator → key', ''],
+        ['functools.reduce(f, it, init)', 'Fold', 'O(n)'],
+        ['sys.setrecursionlimit(10**6)', 'Default limit ≈ 1000 frames', ''],
+        ['nonlocal x', 'Assign to an outer function variable from a nested function', '']
+      ],
+      code: R`from functools import lru_cache, cmp_to_key, reduce
+import sys
+sys.setrecursionlimit(10000)            # default is about 1000
+@lru_cache(maxsize=None)                # or @cache (3.9+)
+def ways(n):                            # climbing stairs, 1 or 2 steps
+    return 1 if n <= 1 else ways(n - 1) + ways(n - 2)
+print(ways(50))                         # → 20365011074
+def cmp(a, b):                          # largest number from pieces
+    return -1 if a + b > b + a else (1 if a + b < b + a else 0)
+print("".join(sorted(map(str, [3, 30, 34, 5, 9]), key=cmp_to_key(cmp))))  # → 9534330
+print(reduce(lambda x, y: x * y, [1, 2, 3, 4], 1))  # → 24`,
+      tips: ['Arguments of a cached function must be hashable (pass tuples, not lists).', 'Very deep recursion can still crash the interpreter even with a higher limit — prefer iteration for 10⁵+ depth.'] },
+    { id: 'math', t: 'math & bits', icon: '🧮', inc: 'import math', use: 'gcd, isqrt, combinatorics, modular power, bit tricks',
+      ops: [
+        ['math.gcd(a, b)  math.lcm(a, b)', 'GCD / LCM (lcm 3.9+, both accept many args 3.9+)', 'O(log n)'],
+        ['math.isqrt(n)', 'Exact integer square root (3.8+)', 'O(log n)'],
+        ['math.comb(n, k)  math.perm(n, k)  math.factorial(n)', 'Combinatorics (3.8+)', ''],
+        ['math.prod(it)  math.inf  math.isclose(a, b)', 'Product / infinity / float compare', ''],
+        ['math.ceil  math.floor  math.log2  math.sqrt', 'Float helpers', 'O(1)'],
+        ['pow(b, e, mod)', 'Fast modular exponentiation', 'O(log e)'],
+        ['pow(a, -1, m)', 'Modular inverse (3.8+)', 'O(log m)'],
+        ['-(-a // b)', 'Ceiling division with integers', 'O(1)'],
+        ['bin(x)  bin(x).count("1")  x.bit_count()', 'Binary text / popcount (bit_count 3.10+)', 'O(log x)'],
+        ['x.bit_length()', 'Number of bits needed', 'O(1)'],
+        ['x & -x   x & (x - 1)   x >> i & 1', 'Lowest bit / clear lowest / test bit i', 'O(1)']
+      ],
+      code: R`import math
+print(math.gcd(12, 18), math.lcm(4, 6), math.isqrt(50), math.comb(5, 2))  # → 6 12 7 10
+print(pow(2, 10, 1000), pow(3, -1, 7), -(-17 // 5))   # → 24 5 4
+x = 22
+print(bin(x), bin(x).count("1"), x.bit_length(), x & -x, x & (x - 1))  # → 0b10110 3 5 2 20
+print(math.inf > 10**18, 0.1 + 0.2 == 0.3, math.isclose(0.1 + 0.2, 0.3))  # → True False True`,
+      tips: ['`int(math.sqrt(n))` can be off by one for big n — use `math.isqrt`.', 'Negative numbers have infinitely many leading 1 bits: mask with `x & 0xFFFFFFFF` to emulate 32-bit.'] },
+    { id: 'gotchas', t: 'Interview gotchas', icon: '⚠️', inc: 'checklist', use: 'Quick checks before you submit',
+      ops: [
+        ['[[0] * m] * n', 'Rows are the SAME list — use a comprehension', ''],
+        ['def f(a, memo={})', 'Mutable default argument is shared between calls', ''],
+        ['list.pop(0)', 'O(n) — use deque.popleft()', ''],
+        ['a = a.sort()', 'sort() returns None', ''],
+        ['-7 // 2 == -4', 'Floor division; int(a / b) truncates', ''],
+        ['Recursion limit', '≈1000 by default — sys.setrecursionlimit or iterate', ''],
+        ['is vs ==', 'Use == for values (is for None)', ''],
+        ['Modifying while iterating', 'Iterate over a copy: for k in list(d)', ''],
+        ['round(2.5) == 2', 'Banker’s rounding', ''],
+        ['Shallow copies', 'a[:] / copy() copy only the outer list — deepcopy for nested', '']
+      ] }
+  ] }
+  ]
+}
+};
+
+/* Complexity at a glance per topic: [label, cost]. "Space" = memory of the structure (or extra memory of the algorithm). */
+const CX = {
+  cpp: {
+    io: [['Fast I/O setup', 'O(1)'], ['Read / print n values', 'O(n)'], ['Space', 'O(1)']],
+    lambda: [['Call overhead', 'O(1)'], ['std::function call', 'O(1) (+ indirection)'], ['Recursion space', 'O(depth)']],
+    string: [['Space', 'O(n)'], ['Access', 'O(1)'], ['Append', 'O(1)*'], ['find', 'O(n·m)'], ['substr / insert / erase', 'O(n)'], ['Compare', 'O(n)']],
+    vector: [['Space', 'O(n) (capacity ≤ ~2n)'], ['Access', 'O(1)'], ['push_back / pop_back', 'O(1)*'], ['Insert / erase middle', 'O(n)'], ['Search', 'O(n)']],
+    array: [['Space', 'O(N), fixed'], ['Access', 'O(1)'], ['Search', 'O(N)']],
+    deque: [['Space', 'O(n) (chunked blocks)'], ['Access', 'O(1)'], ['Push / pop both ends', 'O(1)'], ['Insert / erase middle', 'O(n)']],
+    list: [['Space', 'O(n) + 2 pointers / node'], ['Access i-th', 'O(n)'], ['Insert / erase at iterator', 'O(1)'], ['splice', 'O(1)'], ['Search', 'O(n)']],
+    stack: [['Space', 'O(n)'], ['push / pop / top', 'O(1)'], ['Search', 'not supported']],
+    queue: [['Space', 'O(n)'], ['push / pop / front', 'O(1)'], ['BFS total', 'O(V + E)']],
+    pq: [['Space', 'O(n)'], ['push / pop', 'O(log n)'], ['top', 'O(1)'], ['Build from range', 'O(n)'], ['Search', 'not supported']],
+    set: [['Space', 'O(n) (~3 pointers / node)'], ['insert / erase / find', 'O(log n)'], ['lower / upper_bound', 'O(log n)'], ['min / max', 'O(1)'], ['Full iteration', 'O(n)']],
+    map: [['Space', 'O(n)'], ['[] / insert / erase / find', 'O(log n)'], ['lower / upper_bound', 'O(log n)'], ['Full iteration', 'O(n)']],
+    umap: [['Space', 'O(n) + buckets'], ['insert / find / erase', 'O(1) avg · O(n) worst'], ['Rehash', 'O(n)'], ['Iteration', 'O(n + buckets)']],
+    pair: [['Space', 'O(1) (sum of fields)'], ['Create / access', 'O(1)'], ['Compare', 'O(1) per field']],
+    bits: [['Space', 'O(N/64) words'], ['set / test / flip', 'O(1)'], ['count / shifts', 'O(N/64)'], ['Builtins', 'O(1)']],
+    sort: [['sort', 'T O(n log n) · S O(log n)'], ['stable_sort', 'T O(n log n) · S O(n)'], ['partial_sort', 'T O(n log k) · S O(1)'], ['nth_element', 'T O(n) avg · S O(1)']],
+    bsearch: [['Time', 'O(log n)'], ['Space', 'O(1)'], ['Needs', 'sorted, random access (else O(n) steps)']],
+    algo: [['Most scans', 'T O(n) · S O(1)'], ['next_permutation', 'T O(n) · S O(1)'], ['merge / set_*', 'T O(n + m) · S O(n + m) output'], ['gcd', 'O(log min(a, b))']],
+    math: [['Arithmetic', 'O(1)'], ['Fast power', 'T O(log e) · S O(1)'], ['Space', 'O(1)']]
+  },
+  java: {
+    basics: [['int / long', '4 B / 8 B'], ['Boxed Integer', '≈16 B + reference'], ['Fast input', 'O(n)']],
+    string: [['Space', 'O(n)'], ['charAt / length', 'O(1)'], ['substring / concat', 'O(n) (copies)'], ['indexOf / contains', 'O(n·m)'], ['StringBuilder append', 'O(1)*']],
+    arrays: [['Space', 'O(n)'], ['Access', 'O(1)'], ['sort primitives', 'T O(n log n) · S O(log n)'], ['sort objects', 'T O(n log n) · S O(n)'], ['binarySearch', 'O(log n)']],
+    list: [['Space', 'O(n)'], ['get / set', 'O(1)'], ['add at end', 'O(1)*'], ['add / remove at index', 'O(n)'], ['contains / indexOf', 'O(n)']],
+    collections: [['sort', 'T O(n log n) · S O(n)'], ['reverse / shuffle / max / frequency', 'T O(n) · S O(1)'], ['binarySearch', 'O(log n)']],
+    deque: [['Space', 'O(n)'], ['Both ends', 'O(1)*'], ['contains / remove(x)', 'O(n)']],
+    pq: [['Space', 'O(n)'], ['offer / poll', 'O(log n)'], ['peek', 'O(1)'], ['remove(obj) / contains', 'O(n)'], ['Build from collection', 'O(n)']],
+    hashmap: [['Space', 'O(n) + table'], ['put / get / remove', 'O(1) avg'], ['Worst case', 'O(log n) treeified bins'], ['Iteration', 'O(n + capacity)']],
+    linked: [['Space', 'O(n) + 2 links / entry'], ['put / get / remove', 'O(1) avg'], ['Iteration', 'O(n)']],
+    tree: [['Space', 'O(n)'], ['put / get / remove', 'O(log n)'], ['floor / ceiling / first / last', 'O(log n)'], ['Iteration', 'O(n)']],
+    pair: [['Space', 'O(1)'], ['equals / hashCode', 'O(fields)'], ['int[] as key', '✗ identity hash']],
+    streams: [['One pass', 'O(n)'], ['sorted()', 'T O(n log n) · S O(n)'], ['collect', 'S O(n)']],
+    math: [['Math / bit ops', 'O(1)'], ['BigInteger add', 'O(d) digits'], ['BigInteger multiply', '≈O(d²), faster for huge d']],
+    sorting: [['Arrays.sort(int[])', 'T O(n log n) · S O(log n)'], ['Object / list sort (TimSort)', 'T O(n log n) · S O(n)']],
+    search: [['Time', 'O(log n)'], ['Space', 'O(1)']]
+  },
+  py: {
+    basics: [['Small int ops', 'O(1)'], ['Big int multiply', '≈O(d^1.58) (Karatsuba)'], ['range()', 'S O(1), lazy']],
+    str: [['Space', 'O(n)'], ['Index / len', 'O(1)'], ['Slice', 'O(k)'], ['Concatenate', 'O(n + m)'], ['in / find', 'O(n·m) worst'], ['join', 'O(total length)']],
+    list: [['Space', 'O(n) (over-allocated)'], ['Index / len', 'O(1)'], ['append / pop()', 'O(1)*'], ['insert / pop(0) / remove', 'O(n)'], ['x in list', 'O(n)'], ['sort', 'T O(n log n) · S O(n)']],
+    tuple: [['Space', 'O(n)'], ['Index', 'O(1)'], ['Hash / compare', 'O(n)']],
+    deque: [['Space', 'O(n) (blocks of 64)'], ['Both ends', 'O(1)'], ['Middle index', 'O(n)'], ['rotate(k)', 'O(k)']],
+    dict: [['Space', 'O(n)'], ['get / set / del / in', 'O(1) avg · O(n) worst'], ['Iteration', 'O(n)'], ['Copy', 'O(n)']],
+    counter: [['Space', 'O(distinct keys)'], ['Build', 'O(n)'], ['Lookup', 'O(1)'], ['most_common(k)', 'O(n log k)']],
+    ordered: [['Space', 'O(n) (+ linked list)'], ['move_to_end / popitem', 'O(1)'], ['get / set', 'O(1) avg']],
+    set: [['Space', 'O(n)'], ['add / remove / in', 'O(1) avg · O(n) worst'], ['a | b', 'O(n + m)'], ['a & b', 'O(min(n, m))'], ['a - b', 'O(n)']],
+    heapq: [['Space', 'O(n) list, O(1) extra'], ['push / pop', 'O(log n)'], ['peek h[0]', 'O(1)'], ['heapify', 'O(n)'], ['nlargest(k)', 'T O(n log k) · S O(k)']],
+    bisect: [['bisect_*', 'T O(log n) · S O(1)'], ['insort', 'O(n) (list shift)']],
+    sorting: [['sorted / sort (Timsort)', 'T O(n log n) · S O(n)'], ['Already sorted input', 'O(n)'], ['min / max with key', 'O(n)']],
+    itertools: [['Iterators', 'lazy: S O(1) to O(n)'], ['permutations(n, r)', 'n!/(n−r)! items'], ['combinations(n, r)', 'C(n, r) items'], ['accumulate / groupby / chain', 'T O(n) · S O(1)']],
+    functools: [['Cached call', 'O(1) lookup'], ['Cache space', 'O(distinct args)'], ['Recursion space', 'O(depth)']],
+    math: [['gcd', 'O(log min(a, b))'], ['pow(b, e, m)', 'O(log e)'], ['isqrt / bit ops', 'O(1) for machine-size ints'], ['comb / factorial', 'O(n) big-int multiplies']]
+  }
+};
+/* Extra space of individual operations (when it isn't O(1)), keyed by the exact signature. */
+const SPACE = {
+  cpp: {
+    sort: { 'sort(v.begin(), v.end())': 'O(log n)', 'sort(v.rbegin(), v.rend())  sort(..., greater<>())': 'O(log n)', 'sort(b, e, [](const T& a, const T& b) { return ...; })': 'O(log n)', 'stable_sort(b, e, cmp)': 'O(n)', 'partial_sort(b, b + k, e)': 'O(1)', 'nth_element(b, b + k, e)': 'O(1)', 'is_sorted(b, e)': 'O(1)', 'iota(idx.begin(), idx.end(), 0) + sort by key': 'O(n)' },
+    bsearch: { 'lower_bound(b, e, x)': 'O(1)', 'upper_bound(b, e, x)': 'O(1)', 'binary_search(b, e, x)': 'O(1)', 'equal_range(b, e, x)': 'O(1)', 'partition_point(b, e, pred)': 'O(1)' },
+    algo: { 'accumulate(b, e, 0LL)': 'O(1)', 'partial_sum(b, e, out)': 'O(n) out', 'unique(b, e)': 'O(1)', 'next_permutation(b, e)  prev_permutation(b, e)': 'O(1)', 'reverse(b, e)  rotate(b, mid, e)': 'O(1)', 'merge(b1, e1, b2, e2, out)': 'O(n+m) out', 'set_intersection / set_union / set_difference': 'O(n+m) out' },
+    string: { 's.substr(pos, len)': 'O(len)', 'sort(s.begin(), s.end())': 'O(log n)', 'stringstream ss(s); while (ss >> w)': 'O(n)' },
+    vector: { 'vector<int> v(n, val);': 'O(n)', 'vector<vector<int>> g(n, vector<int>(m, 0));': 'O(n·m)', 'vector<int> w(v.begin() + l, v.begin() + r);': 'O(r−l)' },
+    pq: { 'priority_queue<int> pq(v.begin(), v.end());': 'O(n)' },
+    math: { 'binary exponentiation': 'O(1)' }
+  },
+  java: {
+    arrays: { 'Arrays.sort(a)  Arrays.sort(a, from, to)': 'O(log n)', 'Arrays.sort(objs, comparator)': 'O(n)', 'Arrays.binarySearch(a, key)': 'O(1)', 'Arrays.copyOf(a, n)  Arrays.copyOfRange(a, from, to)': 'O(n)' },
+    list: { 'list.sort(null)  list.sort(cmp)': 'O(n)', 'list.stream().mapToInt(Integer::intValue).toArray()': 'O(n)' },
+    collections: { 'Collections.sort(list)  Collections.sort(list, cmp)': 'O(n)', 'Collections.binarySearch(list, key)': 'O(1)' },
+    string: { 's.substring(begin, end)': 'O(n)', 's.toCharArray()  new String(chars)  String.valueOf(chars)': 'O(n)', 's.split(regex)': 'O(n)' },
+    streams: { '.filter(p)  .map(f)  .sorted()  .distinct()': 'O(n)', 'Collectors.groupingBy(f, Collectors.counting())': 'O(k)' },
+    sorting: { 'Arrays.sort(int[])': 'O(log n)', 'list.sort(null)  Collections.sort(list)': 'O(n)' },
+    search: { 'Arrays.binarySearch(a, key)': 'O(1)', 'Collections.binarySearch(list, key)': 'O(1)', 'hand-written lower bound': 'O(1)' }
+  },
+  py: {
+    list: { 'a.sort(key=f, reverse=True)': 'O(n)', 'sorted(it, key=f)': 'O(n)', 'a[i:j]  a[i:j] = [...]  del a[i]': 'O(k)', 'a.copy()  a[:]  copy.deepcopy(a)': 'O(n)' },
+    str: { 's[a:b]  s[::-1]': 'O(k)', 's.split()  s.split(",")': 'O(n)' },
+    heapq: { 'heapq.heapify(a)': 'O(1)', 'heapq.nlargest(k, it, key=f)  nsmallest(k, it)': 'O(k)', 'heapq.merge(*sorted_iters)': 'O(k)' },
+    bisect: { 'bisect_left(a, x)': 'O(1)', 'bisect_right(a, x)  bisect(a, x)': 'O(1)' },
+    sorting: { 'sorted(it, key=f, reverse=False)': 'O(n)', 'a.sort(key=f)': 'O(n)' },
+    itertools: { 'permutations(it, r)': 'O(n)', 'combinations(it, r)': 'O(n)', 'product(a, b)  product(it, repeat=k)': 'O(input)', 'accumulate(it, func, initial=0)': 'O(1)', 'groupby(it, key=f)': 'O(1)', 'chain(a, b)  chain.from_iterable(lists)': 'O(1)' },
+    functools: { '@functools.cache  (3.9+)': 'O(distinct args)', '@functools.lru_cache(maxsize=None)': 'O(distinct args)' },
+    counter: { 'Counter(iterable)': 'O(k)' }
+  }
+};
+
+/* Cross-language map: [concept, C++, Java, Python] */
+const MAP = [
+  ['Dynamic array', 'vector<T>', 'ArrayList<T>', 'list'],
+  ['Fixed array', 'array<T, N> / T a[N]', 'T[]', '[0] * n'],
+  ['Build a string', 'string s; s += c', 'StringBuilder', "''.join(parts)"],
+  ['Stack', 'stack<T> (or vector)', 'ArrayDeque push / pop', 'list append / pop'],
+  ['Queue', 'queue<T>', 'ArrayDeque offer / poll', 'deque append / popleft'],
+  ['Deque', 'deque<T>', 'ArrayDeque', 'collections.deque'],
+  ['Min-heap', 'priority_queue<T, vector<T>, greater<T>>', 'PriorityQueue<T>', 'heapq'],
+  ['Max-heap', 'priority_queue<T>', 'PriorityQueue<>(reverseOrder())', 'heapq with -x'],
+  ['Hash map', 'unordered_map<K, V>', 'HashMap<K, V>', 'dict'],
+  ['Hash set', 'unordered_set<T>', 'HashSet<T>', 'set'],
+  ['Ordered map', 'map<K, V>', 'TreeMap<K, V>', '— (sorted keys + bisect)'],
+  ['Ordered set', 'set<T>', 'TreeSet<T>', '— (bisect / SortedList*)'],
+  ['Multiset', 'multiset<T>', 'TreeMap<T, count>', 'Counter (+ SortedList*)'],
+  ['Counting', 'cnt[x]++', 'map.merge(x, 1, Integer::sum)', 'Counter(it) / d[x] += 1'],
+  ['Map with default', 'm[k] (auto default)', 'getOrDefault / computeIfAbsent', 'defaultdict'],
+  ['Insertion-ordered map', '—', 'LinkedHashMap', 'dict'],
+  ['LRU cache', 'list + unordered_map', 'LinkedHashMap(access order)', 'OrderedDict'],
+  ['Pair / tuple', 'pair, tuple', 'int[] / record / Map.entry', 'tuple'],
+  ['Sort', 'sort(b, e)', 'Arrays.sort / list.sort', 'sorted() / list.sort()'],
+  ['Custom order', 'lambda comparator', 'Comparator', 'key=…'],
+  ['Lower bound (≥ x)', 'lower_bound', 'manual loop / TreeSet.ceiling', 'bisect_left'],
+  ['Upper bound (> x)', 'upper_bound', 'manual loop / TreeSet.higher', 'bisect_right'],
+  ['Floor in ordered set', 'prev(s.upper_bound(x))', 'TreeSet.floor(x)', 'a[bisect_right(a, x) - 1]'],
+  ['Next permutation', 'next_permutation', '— (write it)', 'itertools.permutations'],
+  ['Prefix sums', 'partial_sum', 'loop', 'itertools.accumulate'],
+  ['GCD', 'gcd (C++17)', 'BigInteger.gcd / Euclid', 'math.gcd'],
+  ['Popcount', '__builtin_popcount / popcount', 'Integer.bitCount', 'bin(x).count("1")'],
+  ['Big integers', '—', 'BigInteger', 'int (built in)'],
+  ['Memoisation', 'vector / unordered_map', 'arrays / HashMap', '@cache'],
+  ['Infinity', 'INT_MAX / LLONG_MAX', 'Integer.MAX_VALUE', "float('inf')"]
+];
+</script>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const store = { get(k, d) { try { const v = localStorage.getItem('lr-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('lr-' + k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } } };
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fallback */ }
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); return ok;
+  }
+
+  /* ── tiny syntax highlighter (no dependencies) ── */
+  const KW = {
+    cpp: 'auto bool break case char const continue decltype default do double else for if int long return short signed sizeof static struct switch true false unsigned using void while nullptr operator size_t template typename class public private',
+    java: 'abstract boolean break byte case char class continue default do double else extends final float for if implements import int interface long new null private protected public record return short static super switch this throw true false try var void while',
+    py: 'and as assert break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield'
+  };
+  const TYPES = /^(vector|string|map|set|multiset|multimap|unordered_map|unordered_set|deque|list|stack|queue|priority_queue|pair|tuple|array|bitset|function|greater|less|stringstream|List|ArrayList|Map|HashMap|Set|HashSet|TreeMap|TreeSet|Deque|ArrayDeque|Queue|PriorityQueue|Integer|Long|String|StringBuilder|Character|Arrays|Collections|Comparator|Math|System|LinkedHashMap|LinkedHashSet|IntStream|Collectors|Point|LRU|Counter|defaultdict|OrderedDict|namedtuple|heapq|math|sys)$/;
+  function highlight(code, lang) {
+    const kw = new Set(KW[lang].split(' '));
+    const com = lang === 'py' ? '#[^\\n]*' : '\\/\\/[^\\n]*';
+    const re = new RegExp(com + '|"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|\\b\\d[\\d\']*(?:\\.\\d+)?(?:e\\d+)?[uLl]*\\b|#include\\b|[A-Za-z_]\\w*', 'g');
+    let out = '', last = 0, m;
+    while ((m = re.exec(code))) {
+      out += esc(code.slice(last, m.index)); last = re.lastIndex;
+      const t = m[0], c = t[0];
+      if ((lang === 'py' && c === '#') || (lang !== 'py' && t.startsWith('//'))) {
+        const i = t.indexOf('→ ');
+        out += i >= 0 ? '<span class="tk-com">' + esc(t.slice(0, i)) + '</span><span class="tk-out">' + esc(t.slice(i)) + '</span>' : '<span class="tk-com">' + esc(t) + '</span>';
+      } else if (c === '"' || c === "'") out += '<span class="tk-str">' + esc(t) + '</span>';
+      else if (/\d/.test(c)) out += '<span class="tk-num">' + esc(t) + '</span>';
+      else if (t === '#include') out += '<span class="tk-kw">' + t + '</span>';
+      else if (kw.has(t)) out += '<span class="tk-kw">' + t + '</span>';
+      else if (TYPES.test(t)) out += '<span class="tk-type">' + t + '</span>';
+      else if (code[re.lastIndex] === '(') out += '<span class="tk-fn">' + t + '</span>';
+      else out += esc(t);
+    }
+    return out + esc(code.slice(last));
+  }
+
+  const costClass = c => !c ? '' : /n\s*log|n²|n!|n·m|2\^|C\(|∏|n\+m/.test(c) && !/^O\(log/.test(c) ? 'cnlog' : /^O\(1\)/.test(c) ? 'c1' : /^O\(log/.test(c) ? 'clog' : 'cn';
+
+  /* ── state ── */
+  const LANGS = ['cpp', 'java', 'py'];
+  const qsLang = new URLSearchParams(location.search).get('lang');
+  let lang = LANGS.includes(qsLang) ? qsLang : store.get('lang', 'cpp');
+  if (!LANGS.includes(lang)) lang = 'cpp';
+  let showCode = store.get('code', true), closed = store.get('closed', {}), done = store.get('done', {}), query = '';
+  const OPS_PREVIEW = 9;
+
+  function items(l) { return DATA[l].groups.flatMap(g => g.items); }
+
+  function render() {
+    const L = DATA[lang];
+    document.documentElement.setAttribute('data-lang', lang);
+    $$('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+    const all = items(lang), nOps = all.reduce((a, i) => a + i.ops.length, 0), d = done[lang] || {};
+    const nDone = all.filter(i => d[i.id]).length;
+    document.title = 'Library Recall — ' + L.full;
+
+    $('#side').innerHTML = `<div class="prog-box"><div class="row"><b>${esc(L.full)}</b><span>${nDone}/${all.length}</span></div><div class="bar"><i style="width:${all.length ? nDone / all.length * 100 : 0}%"></i></div><div class="row"><span>revised</span>${nDone ? '<button class="link-btn" data-act="reset">reset</button>' : ''}</div></div>
+      <a href="#map" data-nav="map"><span class="e">🧭</span>Cross-language map</a>` +
+      L.groups.map(g => `<div class="g">${esc(g.g)}</div>` + g.items.map(i => `<a href="#${lang}-${i.id}" data-nav="${i.id}"><span class="e">${i.icon}</span>${esc(i.t)}${d[i.id] ? '<span class="d">✓</span>' : ''}</a>`).join('')).join('');
+
+    const hero = `<section class="hero"><h1>${esc(L.full)} — revise in minutes</h1><p>${rich(L.intro)}</p>
+      <div class="stats"><span class="stat">📚 ${all.length} topics</span><span class="stat">🔧 ${nOps} methods & tricks</span><span class="stat">⏱ time & 💾 space for every topic</span><span class="stat">✅ every snippet compiled & run</span><span class="stat">🏷️ ${esc(L.std)}</span></div>
+      <div class="tools"><button class="chip-btn ${showCode ? 'on' : ''}" data-act="code">${showCode ? '✓ ' : ''}Show code</button><button class="chip-btn" data-act="expand">Expand all</button><button class="chip-btn" data-act="collapse">Collapse all</button></div>
+      <div class="legend">Complexity: <span class="big c1">O(1)</span><span class="big clog">O(log n)</span><span class="big cn">O(n)</span><span class="big cnlog">O(n log n)+</span> <span class="big spc">S: O(n)</span> <span>· S = extra space · * = amortised · avg = average case · n = size, k = result size</span></div></section>`;
+
+    const map = `<div class="grp-h" id="map"><h2>Cross-language map</h2><span></span></div>
+      <div class="card" data-card="map"><div class="card-b map" style="padding:0"><table><thead><tr><th>Concept</th>${LANGS.map(l => `<th class="${l === lang ? 'cur' : ''}">${esc(DATA[l].name)}</th>`).join('')}</tr></thead><tbody>
+      ${MAP.map(r => `<tr data-text="${esc(r.join(' ').toLowerCase())}"><td>${esc(r[0])}</td>${r.slice(1).map((c, i) => `<td class="${LANGS[i] === lang ? 'cur' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}
+      </tbody></table><div style="padding:8px 14px;font-size:12px;color:var(--muted)">* SortedList comes from <code>sortedcontainers</code> — not standard library, but available on LeetCode.</div></div></div>`;
+
+    const groups = L.groups.map(g => `<div class="grp-h"><h2>${esc(g.g)}</h2><span></span></div>` + g.items.map(card).join('')).join('');
+    $('#main').innerHTML = hero + map + groups + '<div class="empty" id="empty" hidden>No matches. Try another word — or switch language above.</div>';
+    $('#main').classList.toggle('nocode', !showCode);
+    if (query) applySearch();
+  }
+
+  function card(i) {
+    const key = lang + '-' + i.id, isDone = !!(done[lang] || {})[i.id], isClosed = !!closed[key];
+    const many = i.ops.length > OPS_PREVIEW + 2, sp = (SPACE[lang] || {})[i.id] || {}, cx = (CX[lang] || {})[i.id] || [];
+    const ops = i.ops.map((o, n) => `<div class="op${many && n >= OPS_PREVIEW ? ' extra hide' : ''}" data-text="${esc((o[0] + ' ' + o[1]).toLowerCase())}"><div class="sig">${esc(o[0])}</div><div class="desc">${rich(o[1])}</div><div class="cost">${o[2] ? `<span class="big ${costClass(o[2])}" title="time">${esc(o[2])}</span>` : ''}${sp[o[0]] ? `<span class="big spc" title="extra space">S: ${esc(sp[o[0]])}</span>` : ''}</div></div>`).join('');
+    const text = [i.t, i.inc, i.use, ...i.ops.flat(), ...cx.flat(), ...(i.tips || []), i.code || ''].join(' ').toLowerCase();
+    return `<article class="card${isDone ? ' done' : ''}${isClosed ? ' closed' : ''}" id="${key}" data-id="${i.id}" data-text="${esc(text)}">
+      <div class="card-h" data-act="toggle"><div class="em">${i.icon}</div><div style="min-width:0"><h3>${esc(i.t)}</h3><div class="use">${rich(i.use)}</div></div>${isDone ? '<span class="ok">✓ revised</span>' : ''}<span class="chev">▾</span></div>
+      <div class="card-b">
+        <div class="meta">${i.inc && i.inc !== 'checklist' ? `<button class="inc" data-copy="${esc(i.inc)}" title="Copy">${esc(i.inc)}</button>` : ''}<span class="cx">${i.ops.length} entries</span></div>
+        ${cx.length ? `<div class="cxs"><span class="h">Complexity · time &amp; space</span>${cx.map(c => `<span class="cxc${/space/i.test(c[0]) ? ' space' : ''}">${/space/i.test(c[0]) ? '💾' : '⏱'} ${esc(c[0])} <b>${esc(c[1])}</b></span>`).join('')}</div>` : ''}
+        <div class="ops">${ops}${many ? `<button class="more-ops" data-act="more">Show all ${i.ops.length} ▾</button>` : ''}</div>
+        ${i.code ? `<div class="code"><div class="code-h"><span>${esc(DATA[lang].name)} example</span><span class="v">✓ verified output</span><button data-act="copy-code">Copy</button></div><pre><code>${highlight(i.code, lang)}</code></pre></div>` : ''}
+        ${i.tips && i.tips.length ? `<div class="tips"><b>⚠️ Watch out</b><ul>${i.tips.map(t => `<li>${rich(t)}</li>`).join('')}</ul></div>` : ''}
+        <div class="card-f"><button class="done-btn" data-act="done">${isDone ? '✓ Revised' : 'Mark as revised'}</button><a class="to-top" href="#top">↑ top</a></div>
+      </div></article>`;
+  }
+
+  function applySearch() {
+    const q = query.trim().toLowerCase(), terms = q.split(/\s+/).filter(Boolean);
+    const hit = t => terms.every(w => t.includes(w));
+    let shown = 0;
+    $$('.card[data-id]').forEach(c => {
+      const ok = !terms.length || hit(c.dataset.text);
+      c.hidden = !ok; if (ok) shown++;
+      const rows = $$('.op', c);
+      if (!terms.length) { rows.forEach(r => r.classList.toggle('hide', r.classList.contains('extra') && !c.classList.contains('all'))); $$('.sig, .desc', c).forEach(unmark); }
+      else if (ok) {
+        c.classList.remove('closed');
+        const titleHit = hit((c.querySelector('h3').textContent + ' ' + (c.querySelector('.inc') || { textContent: '' }).textContent).toLowerCase());
+        rows.forEach(r => { const m = titleHit || hit(r.dataset.text); r.classList.toggle('hide', !m); });
+        $$('.sig, .desc', c).forEach(el => markEl(el, terms));
+      }
+      const more = $('.more-ops', c); if (more) more.hidden = !!terms.length;
+    });
+    $$('.map tbody tr').forEach(r => r.classList.toggle('hide', !!terms.length && !hit(r.dataset.text)));
+    $$('.side a[data-nav]').forEach(a => { const c = a.dataset.nav === 'map' ? null : document.getElementById(lang + '-' + a.dataset.nav); a.classList.toggle('hide', !!c && c.hidden); });
+    $('#empty').hidden = !terms.length || shown > 0 || $$('.map tbody tr:not(.hide)').length > 0;
+    $$('.hero, #map, [data-card="map"]').forEach(el => { if (el.matches('.hero')) el.hidden = !!terms.length; });
+    $$('.grp-h').forEach(h => { if (h.id === 'map') { h.hidden = !!terms.length && !$$('.map tbody tr:not(.hide)').length; $('[data-card="map"]').hidden = h.hidden; return; } let n = h.nextElementSibling, any = false; while (n && n.classList.contains('card')) { if (!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
+  }
+  function unmark(el) { if (el.dataset.orig != null) { el.innerHTML = el.dataset.orig; delete el.dataset.orig; } }
+  function markEl(el, terms) {
+    unmark(el); el.dataset.orig = el.innerHTML;
+    const re = new RegExp('(' + terms.map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+    el.innerHTML = el.innerHTML.split(/(<[^>]+>)/).map(part => part.startsWith('<') ? part : part.replace(re, '<mark>$1</mark>')).join('');
+  }
+
+  /* ── events ── */
+  document.addEventListener('click', async e => {
+    const lb = e.target.closest('#langs button'); if (lb) { setLang(lb.dataset.l); return; }
+    const cp = e.target.closest('[data-copy]'); if (cp) { await copy(cp.dataset.copy); toast('Copied'); return; }
+    const nav = e.target.closest('.side a'); if (nav) { document.body.classList.remove('nav-open'); const c = document.getElementById(lang + '-' + nav.dataset.nav); if (c) { c.classList.remove('closed'); delete closed[c.id]; } }
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const c = el.closest('.card'), act = el.dataset.act;
+    if (act === 'toggle') { c.classList.toggle('closed'); if (c.classList.contains('closed')) closed[c.id] = 1; else delete closed[c.id]; store.set('closed', closed); }
+    else if (act === 'more') { c.classList.add('all'); $$('.op.extra', c).forEach(r => r.classList.remove('hide')); el.remove(); }
+    else if (act === 'copy-code') { const it = items(lang).find(i => i.id === c.dataset.id); toast(await copy(it.code) ? 'Code copied' : 'Copy failed'); }
+    else if (act === 'done') { const d = done[lang] = done[lang] || {}; if (d[c.dataset.id]) delete d[c.dataset.id]; else d[c.dataset.id] = 1; store.set('done', done); const y = window.scrollY; render(); window.scrollTo(0, y); }
+    else if (act === 'reset') { if (confirm('Reset your revised marks for ' + DATA[lang].full + '?')) { done[lang] = {}; store.set('done', done); render(); } }
+    else if (act === 'code') { showCode = !showCode; store.set('code', showCode); render(); }
+    else if (act === 'expand' || act === 'collapse') { $$('.card[data-id]').forEach(k => { k.classList.toggle('closed', act === 'collapse'); if (act === 'collapse') closed[k.id] = 1; else delete closed[k.id]; }); store.set('closed', closed); }
+  });
+  function setLang(l) {
+    if (!LANGS.includes(l) || l === lang) return;
+    lang = l; store.set('lang', l);
+    const u = new URL(location.href); u.searchParams.set('lang', l); u.hash = ''; history.replaceState(null, '', u);
+    render(); window.scrollTo({ top: 0 });
+  }
+  let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; applySearch(); if (query) window.scrollTo({ top: 0 }); }, 120); });
+  document.addEventListener('keydown', e => {
+    const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+    if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); }
+    else if (e.key === 'Escape') { if (typing) { $('#q').value = ''; query = ''; applySearch(); $('#q').blur(); } document.body.classList.remove('nav-open'); }
+    else if (!typing && !e.metaKey && !e.ctrlKey && ['1', '2', '3'].includes(e.key)) setLang(LANGS[Number(e.key) - 1]);
+  });
+  $('#menu').onclick = () => document.body.classList.add('nav-open');
+  $('#scrim').onclick = () => document.body.classList.remove('nav-open');
+  $('#totop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#top"]')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+
+  /* scroll spy + back-to-top */
+  let spyT;
+  window.addEventListener('scroll', () => {
+    $('#totop').classList.toggle('on', window.scrollY > 900);
+    clearTimeout(spyT); spyT = setTimeout(() => {
+      const cards = $$('.card[data-id]:not([hidden])'); let cur = null;
+      for (const c of cards) { if (c.getBoundingClientRect().top < 140) cur = c.dataset.id; else break; }
+      $$('.side a[data-nav]').forEach(a => a.classList.toggle('cur', a.dataset.nav === cur));
+    }, 60);
+  }, { passive: true });
+
+  /* theme */
+  const applyTheme = t => { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; $('#theme').textContent = dark ? '☀️' : '🌙'; };
+  applyTheme(store.get('theme', null));
+  $('#theme').onclick = () => { const t = $('#theme').textContent === '☀️' ? 'light' : 'dark'; store.set('theme', t); applyTheme(t); };
+
+  render();
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+})();
+</script>
+</body>
+</html>
