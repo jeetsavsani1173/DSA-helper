@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up DSA Helper — AI-assisted DSA interview prep in your Google account</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Menlo,Consolas,monospace' font-size='32' font-weight='700' fill='white' text-anchor='middle'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="Free, private DSA interview prep that runs in your own Google account: NeetCode 75 / 150 / 250, spaced revision, a smart planner and an AI coach. Set it up in about 10 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f5fb; --bg-2: #eceef8; --surface: #fff; --surface-2: #f7f8fd; --line: #e3e6f1; --line-2: #cdd2e4;
+  --text: #0f1222; --text-2: #343b57; --muted: #636b87; --faint: #9ba2bb;
+  --accent: #5b4ff5; --accent-soft: #eeedff; --ok: #059669; --ok-soft: #e3f7ef; --warn: #c56a03; --warn-soft: #fff2db; --err: #e11d48; --err-soft: #ffe8ed;
+  --grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #d946ef 100%);
+  --grad-soft: linear-gradient(135deg, rgba(99, 102, 241, .10), rgba(139, 92, 246, .08) 55%, rgba(217, 70, 239, .08));
+  --shadow: 0 1px 2px rgba(15, 18, 34, .04), 0 2px 8px rgba(15, 18, 34, .05); --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16181f; --bg-2: #1b1e26; --surface: #20232c; --surface-2: #262a34; --line: #30343f; --line-2: #3d4250; --text: #e3e5ec; --text-2: #bcc1cd; --muted: #9097a6; --faint: #6a7080; --accent: #9a9cf2; --accent-soft: #2b2d45; --ok: #6cc9a1; --ok-soft: #1f3129; --warn: #dcb46a; --warn-soft: #352d1d; --err: #e3919f; --err-soft: #3a2429; --grad: linear-gradient(135deg, #6c6fdc, #8a72d8 60%, #a777cf); --grad-soft: linear-gradient(135deg, rgba(108, 111, 220, .12), rgba(167, 119, 207, .06)); --shadow: 0 1px 2px rgba(0, 0, 0, .25); color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #16181f; --bg-2: #1b1e26; --surface: #20232c; --surface-2: #262a34; --line: #30343f; --line-2: #3d4250; --text: #e3e5ec; --text-2: #bcc1cd; --muted: #9097a6; --faint: #6a7080; --accent: #9a9cf2; --accent-soft: #2b2d45; --ok: #6cc9a1; --ok-soft: #1f3129; --warn: #dcb46a; --warn-soft: #352d1d; --err: #e3919f; --err-soft: #3a2429; --grad: linear-gradient(135deg, #6c6fdc, #8a72d8 60%, #a777cf); --grad-soft: linear-gradient(135deg, rgba(108, 111, 220, .12), rgba(167, 119, 207, .06)); --shadow: 0 1px 2px rgba(0, 0, 0, .25); color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); font-weight: 600; text-decoration: none; } a:hover { text-decoration: underline; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+h1, h2, h3, h4, p { margin: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+.logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--grad); color: #fff; font-family: var(--mono); font-weight: 700; flex: none; }
+.brand b { display: block; font-size: 16px; line-height: 1.1; } .brand span { font-size: 12px; color: var(--muted); }
+.sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font: inherit; font-weight: 650; font-size: 14px; cursor: pointer; text-decoration: none !important; white-space: nowrap; }
+.btn:hover { border-color: var(--faint); } .btn.primary { background: var(--grad); border-color: transparent; color: #fff; } .btn:disabled { opacity: .45; cursor: not-allowed; } .btn.sm { height: 32px; padding: 0 11px; font-size: 13px; border-radius: 9px; }
+.hero { padding: 54px 0 34px; } .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
+.hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: 17px; color: var(--muted); margin-top: 14px; max-width: 700px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; } .chip { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text-2); }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); } .feat .i { font-size: 22px; } .feat b { display: block; margin-top: 6px; } .feat span { font-size: 13.5px; color: var(--muted); }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 26px; padding: 10px 0 60px; align-items: start; }
+.toc { position: sticky; top: 80px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: var(--shadow); }
+.toc .h { font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 4px 8px 8px; }
+.toc a { display: flex; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 10px; color: var(--text-2); font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.toc a:hover { background: var(--surface-2); } .toc a .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; background: var(--surface-2); border: 1px solid var(--line); flex: none; }
+.toc a.done .n { background: var(--ok); color: #fff; border-color: transparent; } .toc .prog { margin: 10px 8px 4px; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; } .toc .prog i { display: block; height: 100%; background: var(--grad); }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 80px; }
+.step-h { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.step-h .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 800; flex: none; }
+.step-h h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; } .step-h p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.step-h label.done { margin-left: auto; display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.step ol, .step ul { margin: 8px 0; padding-left: 22px; } .step li { margin: 6px 0; color: var(--text-2); } .step li b { color: var(--text); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 650; color: var(--text-2); } label.f small { font-weight: 500; color: var(--muted); }
+.input, select.input { width: 100%; height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.wt { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .wt label { text-align: center; font-size: 12px; font-weight: 650; color: var(--muted); } .wt .input { text-align: center; padding: 0 4px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; } .seg button { border: 1px solid var(--line-2); background: var(--surface); color: var(--text-2); border-radius: 10px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.seg button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.props { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 12px; }
+.props .r { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; } .props .r + .r { border-top: 1px solid var(--line); }
+.props .k { font-family: var(--mono); font-size: 12.5px; font-weight: 600; } .props .v { font-family: var(--mono); font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; } .props .v.opt { color: var(--faint); }
+.props .hd { background: var(--surface-2); font-size: 11.5px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.note { padding: 12px 16px; border-radius: 14px; font-size: 14px; margin-top: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.note.info { background: var(--accent-soft); border-color: transparent; } .note.ok { background: var(--ok-soft); border-color: transparent; } .note.warn { background: var(--warn-soft); border-color: transparent; }
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.file { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--surface-2); } .file b { font-family: var(--mono); font-size: 14px; } .file .meta { font-size: 12.5px; color: var(--muted); margin: 2px 0 10px; }
+.shot { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; background: var(--surface-2); margin: 8px 0; }
+.kv { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; margin: 8px 0; } .kv b { color: var(--text); }
+details { border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; background: var(--surface); margin-top: 10px; } details summary { cursor: pointer; font-weight: 650; }
+details p, details li { font-size: 14px; color: var(--text-2); margin-top: 6px; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; } .toast.on { opacity: 1; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+@media (max-width: 880px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { position: static; } .features, .grid2, .files { grid-template-columns: minmax(0, 1fr); } .props .r { grid-template-columns: minmax(0, 1fr) auto; } .props .r .v { grid-column: 1 / -1; grid-row: 2; } .props .hd { display: none; } .kv { grid-template-columns: minmax(0, 1fr); } .step { padding: 18px; } .step-h label.done span { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="logo">{ }</div><div class="brand"><b>DSA Helper</b><span>AI-assisted DSA interview prep</span></div><span class="sp"></span>
+  <a class="btn sm" href="#start">Start setup</a><button class="btn sm" id="theme" aria-label="Switch theme">🌙</button></div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Your personal <em>DSA interview coach</em>,<br>running in your own Google account.</h1>
+    <p class="lead">NeetCode 75 / 150 / 250 with a smart planner, spaced revision, 2-minute recall cards, mock interviews and an AI coach — free, private and yours. Your progress lives in your Google Sheet; nobody else can see it.</p>
+    <div class="chips"><span class="chip">⏱ ~10 minutes to set up</span><span class="chip">🆓 Free — no API key needed</span><span class="chip">🔒 Your data stays in your Google Drive</span><span class="chip">📱 Works on desktop & mobile</span></div>
+    <div class="features">
+      <div class="feat"><span class="i">🧭</span><b>Planner that thinks for you</b><span>Balanced Easy/Medium/Hard mix per day, plans the whole list, drag & drop week board.</span></div>
+      <div class="feat"><span class="i">🧠</span><b>2-minute recall</b><span>Pattern, key insight, complexity and your own code on one card — perfect right before an interview.</span></div>
+      <div class="feat"><span class="i">🔁</span><b>Spaced revision</b><span>Solved problems come back at the right time; ones you couldn’t solve return after a few days.</span></div>
+      <div class="feat"><span class="i">🤖</span><b>AI coach</b><span>Progressive hints, approach analysis, code review — with any free AI chat or your own OpenAI key.</span></div>
+      <div class="feat"><span class="i">🎤</span><b>Mock interviews</b><span>Practise explaining your solution and get scored on communication, correctness and optimisation.</span></div>
+      <div class="feat"><span class="i">📊</span><b>Readiness & weak areas</b><span>See which topics you really know — not just how many problems you ticked.</span></div>
+    </div>
+  </section>
+
+  <div class="layout" id="start">
+    <nav class="toc" aria-label="Setup steps"><div class="h">Setup steps</div><div id="toc"></div><div class="prog"><i id="prog" style="width:0"></i></div><div class="h" id="prog-t" style="padding-top:4px">0 of 7 done</div></nav>
+    <div>
+
+      <section class="step" id="s1" data-step="1"><div class="step-h"><div class="n">1</div><div><h2>Personalise</h2><p>Answer a few questions — the page turns them into your settings in step 4.</p></div><label class="done"><input type="checkbox"> <span>Done</span></label></div>
+        <div class="grid2">
+          <label class="f">Your Google email <small>The account that will own the app.</small><input class="input" id="email" type="email" placeholder="you@gmail.com" autocomplete="email"></label>
+          <label class="f">App name <small>Shown in the app (optional).</small><input class="input" id="appname" placeholder="DSA Helper" maxlength="40"></label>
+        </div>
+        <div class="mt" style="margin-top:16px"><div class="f" style="font-size:13px;font-weight:650;color:var(--text-2);margin-bottom:6px">Which list do you want to follow?</div>
+          <div class="seg" id="set"><button data-v="n75">NeetCode 75 · fastest</button><button data-v="n150" class="on">NeetCode 150 · recommended</button><button data-v="n250">NeetCode 250 · beginner friendly</button></div></div>
+        <div style="margin-top:16px"><div style="font-size:13px;font-weight:650;color:var(--text-2);margin-bottom:6px">How many problems per day?</div>
+          <div class="seg" id="preset"></div>
+          <div class="wt" id="wt" style="margin-top:10px"></div><div style="font-size:12.5px;color:var(--muted);margin-top:6px" id="wt-sum"></div></div>
+        <div class="grid2" style="margin-top:16px">
+          <label class="f">Planning strategy<select class="input" id="strategy"><option value="balanced">⚖️ Balanced mix — Easy + Medium + Hard each day</option><option value="roadmap">🗺️ Roadmap order — NeetCode order</option><option value="weak">🎯 Weak topics first</option><option value="easyfirst">🌱 Easy first</option></select></label>
+          <label class="f">Goal date <small>Optional — the planner tells you if you’re on track.</small><input class="input" id="goal" type="date"></label>
+          <label class="f">Retry problems you couldn’t solve after<select class="input" id="retry"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="5">5 days</option><option value="7">7 days</option></select></label>
+          <label class="f">Revisions per day<select class="input" id="reviews"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
+        </div>
+        <details style="margin-top:14px"><summary>Share with friends or a mentor (optional)</summary>
+          <div class="grid2" style="margin-top:10px"><label class="f">Can view <small>Comma-separated emails.</small><input class="input" id="viewers" placeholder="mentor@gmail.com"></label>
+            <label class="f">Can edit <small>Comma-separated emails.</small><input class="input" id="editors" placeholder="study-buddy@gmail.com"></label></div>
+          <p>People you add also need access to your Google Sheet (Share button in Sheets), and the deployment must use “Who has access: Anyone with a Google account” (step 5).</p></details>
+      </section>
+
+      <section class="step" id="s2" data-step="2"><div class="step-h"><div class="n">2</div><div><h2>Create your Google Sheet</h2><p>This is your database. It stays in your Google Drive.</p></div><label class="done"><input type="checkbox"> <span>Done</span></label></div>
+        <ol><li>Open <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new ↗</a> (signed in as <b id="email-echo">your account</b>) and name it, e.g. <b>DSA Helper</b>.</li>
+          <li>In that sheet open <b>Extensions → Apps Script</b>. A script editor opens that is already connected to this sheet — no sheet ID needed.</li>
+          <li>At the top left, click <b>Untitled project</b> and rename it <b>DSA Helper</b> — that’s the name Google shows when you authorise it in step 5.</li></ol>
+        <div class="note info">💡 You don’t need to import anything yet — the app downloads the problem list for you on first run (step 6).</div>
+        <details><summary>Prefer a standalone script (script.google.com)? Paste your sheet’s address here</summary>
+          <label class="f" style="margin-top:10px">Google Sheet URL<input class="input" id="sheeturl" placeholder="https://docs.google.com/spreadsheets/d/…/edit"></label>
+          <p>Its ID is added as <code>SPREADSHEET_ID</code> in step 4. Not needed when you used Extensions → Apps Script.</p></details>
+      </section>
+
+      <section class="step" id="s3" data-step="3"><div class="step-h"><div class="n">3</div><div><h2>Add the two files</h2><p>The whole app is one script file and one page.</p></div><label class="done"><input type="checkbox"> <span>Done</span></label></div>
+        <ol><li>In the Apps Script editor, open <b>Code.gs</b>, select everything and replace it with the copied <b>Code.gs</b>.</li>
+          <li>Click <b>＋ → HTML</b>, name it exactly <code>Index</code> (Apps Script adds <code>.html</code>), and replace its content with the copied <b>Index.html</b>.</li>
+          <li>Press <b>💾 Save</b> (<kbd>⌘/Ctrl</kbd> + <kbd>S</kbd>).</li></ol>
+        <div class="files">
+          <div class="file"><b>Code.gs</b><div class="meta" id="m-gs">server · loading…</div><button class="btn sm primary" data-copy="src/Code.gs">📋 Copy Code.gs</button> <a class="btn sm" href="src/Code.gs" download>Download</a></div>
+          <div class="file"><b>Index.html</b><div class="meta" id="m-html">page · loading…</div><button class="btn sm primary" data-copy="src/Index.html">📋 Copy Index.html</button> <a class="btn sm" href="src/Index.html" target="_blank" rel="noopener" download>Download</a></div>
+        </div>
+        <div class="note warn" id="file-warn" hidden>The files couldn’t be loaded automatically (this page must be opened from GitHub Pages, not from your computer). Open them on GitHub and copy the raw content instead.</div>
+      </section>
+
+      <section class="step" id="s4" data-step="4"><div class="step-h"><div class="n">4</div><div><h2>Add your settings</h2><p>In Apps Script: <b>⚙️ Project Settings</b> (left sidebar) → scroll to <b>Script Properties</b> → <b>Edit script properties</b> → <b>Add script property</b> for each row below → <b>Save script properties</b>.</p></div><label class="done"><input type="checkbox"> <span>Done</span></label></div>
+        <div class="note warn">🕒 <b>Time zone first:</b> on the same Project Settings page, under <b>General settings → Time zone</b>, pick <b id="tz">your time zone</b>. New projects often start on New York time, which would make “today” and your streak roll over at the wrong hour.</div>
+        <div class="props" id="props"></div>
+        <div class="note">🔐 Never put secrets in the code. An OpenAI key (optional) is added later inside the app, in ⚙️ Settings → AI assistant — it is stored only in these Script Properties.</div>
+      </section>
+
+      <section class="step" id="s5" data-step="5"><div class="step-h"><div class="n">5</div><div><h2>Deploy the web app</h2><p>This gives you a private link to your app.</p></div><label class="done"><input type="checkbox"> <span>Done</span></label></div>
+        <ol><li>Click <b>Deploy → New deployment</b>, then the ⚙️ next to “Select type” → <b>Web app</b>.</li>
+          <li>Set:<div class="kv"><b>Description</b><span>DSA Helper</span><b>Execute as</b><span id="exec-as">Me</span><b>Who has access</b><span id="access">Only myself</span></div></li>
+          <li>Click <b>Deploy</b> → <b>Authorize access</b> → choose your account.</li>
+          <li>Google shows <i>“Google hasn’t verified this app”</i> because it’s your own script: click <b>Advanced → Go to DSA Helper (unsafe)</b> → <b>Allow</b>. It asks for access to your sheets and to fetch problem statements / AI answers.</li>
+          <li>Copy the <b>Web app URL</b> (ends in <code>/exec</code>) and bookmark it — that’s your app.</li></ol>
+      </section>
+
+      <section class="step" id="s6" data-step="6"><div class="step-h"><div class="n">6</div><div><h2>First run: import the problems</h2><p>Open your Web app URL.</p></div><label class="done"><input type="checkbox"> <span>Done</span></label></div>
+        <ol><li>You’ll see <b>Welcome to DSA Helper</b>. The address of the problem list is already filled in:<div class="shot"><code id="csv-url">…/dsa-problems.csv</code> <button class="btn sm" data-copy-text="csv">📋 Copy</button></div></li>
+          <li>Click <b>📥 Import 250 problems</b>. Done — the app opens on <b>Today</b> with your first problem.</li></ol>
+        <details><summary>Or import the CSV by hand</summary><ol><li>Download <a href="dsa-problems.csv" download>dsa-problems.csv</a>.</li><li>In your sheet: <b>File → Import → Upload</b> → the file → <b>Insert new sheet(s)</b> → <b>Import data</b>.</li><li>Rename the new tab to <b>Problems</b> and press ⟳ in the app.</li></ol></details>
+      </section>
+
+      <section class="step" id="s7" data-step="7"><div class="step-h"><div class="n">7</div><div><h2>Make it yours</h2><p>Two minutes inside the app.</p></div><label class="done"><input type="checkbox"> <span>Done</span></label></div>
+        <ul><li>Press <b>❔</b> (top right) for the built-in guide — every feature is explained there.</li>
+          <li>Open <b>🗓️ Planner</b> → <b>🧭 Plan builder</b> → <b>Whole list</b> → <b>👀 Preview</b> → <b>✓ Apply</b>. Drag problems between days any time.</li>
+          <li><b>AI without a key:</b> every AI button has <b>📋 Copy prompt</b> — paste it into ChatGPT, Gemini, Claude or Copilot and paste the answer back.</li>
+          <li><b>AI with a key (optional):</b> ⚙️ Settings → AI assistant → paste an OpenAI API key for one-click answers.</li></ul>
+        <div class="note ok">🎉 That’s it. Solve, revise with the 2-minute recall cards, and watch your readiness grow.</div>
+      </section>
+
+      <section class="step" id="faq"><div class="step-h"><div class="n">?</div><div><h2>Updating & troubleshooting</h2></div></div>
+        <details open><summary>How do I update to a new version?</summary><ol><li>Copy the new <b>Code.gs</b> and <b>Index.html</b> (step 3) into the editor — <b>both</b> files.</li><li><b>Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy</b>. Your link stays the same and your data is untouched.</li></ol><p>If only one file was updated, the app shows “⚠️ Update needed” and tells you what to do.</p></details>
+        <details><summary>“No Google Sheet is connected”</summary><p>The script wasn’t created from the sheet. Either create it via <b>Extensions → Apps Script</b> in your sheet, or add the <code>SPREADSHEET_ID</code> property (step 2 → standalone script).</p></details>
+        <details><summary>“Today” or my streak changes at the wrong hour</summary><p>The script’s time zone is wrong. <b>⚙️ Project Settings → General settings → Time zone</b> → choose yours (step 4). No redeploy needed.</p></details>
+        <details><summary>“Access restricted” / “not on the access list”</summary><p>Set <code>OWNER_EMAIL</code> to the exact Google account you use (step 4). Friends must be in <code>ALLOWED_EMAILS</code> or <code>EDITOR_EMAILS</code> and have access to the sheet.</p></details>
+        <details><summary>A tab says it couldn’t load / the problem statement doesn’t load</summary><p>Press <b>↻ Try again</b>. Statements come from LeetCode (and NeetCode for the 7 Premium problems); if LeetCode is busy, use the LeetCode ↗ button — everything else keeps working.</p></details>
+        <details><summary>Is my data private?</summary><p>Yes. Everything is stored in your Google Sheet and your script’s properties in your own Google account. Nothing is sent anywhere except: LeetCode/NeetCode (to read public problem statements) and OpenAI (only if you add your own key and press an AI button).</p></details>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">DSA Helper · open source · runs on Google Apps Script. Problem list from NeetCode (75 / 150 / 250) with links to LeetCode. Not affiliated with NeetCode or LeetCode.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get(k, d) { try { const v = localStorage.getItem('dsah-setup-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('dsah-setup-' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fallback below */ }
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); return ok;
+  }
+
+  /* theme */
+  const applyTheme = t => { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; $('#theme').textContent = dark ? '☀️' : '🌙'; };
+  applyTheme(store.get('theme', null));
+  $('#theme').onclick = () => { const dark = $('#theme').textContent === '☀️'; const t = dark ? 'light' : 'dark'; store.set('theme', t); applyTheme(t); };
+
+  /* personalisation form */
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const PRESETS = [['🌿 Light · 1/day', [1, 1, 1, 1, 1, 1, 1]], ['🚶 Steady · 2 + 3 weekends', [2, 2, 2, 2, 2, 3, 3]], ['🏃 Intense · 3/day', [3, 3, 3, 3, 3, 3, 3]], ['🏖️ Weekend warrior', [1, 1, 1, 1, 1, 4, 4]], ['💼 Weekdays only', [2, 2, 2, 2, 2, 0, 0]]];
+  const state = Object.assign({ email: '', appname: '', set: 'n150', wt: [2, 2, 2, 2, 2, 3, 3], strategy: 'balanced', goal: '', retry: '3', reviews: '5', viewers: '', editors: '', sheeturl: '' }, store.get('form', {}));
+  $('#preset').innerHTML = PRESETS.map((p, i) => `<button data-p="${i}">${p[0]}</button>`).join('');
+  $('#wt').innerHTML = DAYS.map((d, i) => `<label>${d}<input class="input" type="number" min="0" max="20" data-wt="${i}"></label>`).join('');
+  const fields = ['email', 'appname', 'strategy', 'goal', 'retry', 'reviews', 'viewers', 'editors', 'sheeturl'];
+  fields.forEach(f => { const el = $('#' + f); el.value = state[f] || el.value; el.addEventListener('input', () => { state[f] = el.value.trim(); render(); }); el.addEventListener('change', () => { state[f] = el.value.trim(); render(); }); });
+  $$('#set button').forEach(b => b.onclick = () => { state.set = b.dataset.v; render(); });
+  $$('#preset button').forEach(b => b.onclick = () => { state.wt = PRESETS[Number(b.dataset.p)][1].slice(); render(); });
+  $$('[data-wt]').forEach(i => i.addEventListener('input', () => { state.wt[Number(i.dataset.wt)] = Math.max(0, Math.min(20, Math.round(Number(i.value) || 0))); render(true); }));
+
+  try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; const o = -new Date().getTimezoneOffset(), hh = String(Math.floor(Math.abs(o) / 60)).padStart(2, '0'), mm = String(Math.abs(o) % 60).padStart(2, '0'); if (tz) $('#tz').textContent = `(GMT${o < 0 ? '-' : '+'}${hh}:${mm}) ${tz.split('/').pop().replace(/_/g, ' ')}`; } catch (e) { /* keep default */ }
+  const csvUrl = new URL('dsa-problems.csv', location.href).href;
+  const sheetId = u => { const m = String(u || '').match(/\/d\/([A-Za-z0-9_-]{20,})/); return m ? m[1] : /^[A-Za-z0-9_-]{20,}$/.test(String(u || '').trim()) ? String(u).trim() : ''; };
+  function props() {
+    const settings = { activeSet: state.set, weekdayTargets: state.wt, reviewsPerDay: Number(state.reviews) || 5, retryDays: Number(state.retry) || 3, planStrategy: state.strategy, targetDate: state.goal || '' };
+    const list = [
+      ['OWNER_EMAIL', state.email.toLowerCase(), 'Your Google email — makes you the owner.', !state.email],
+      ['SETTINGS', JSON.stringify(settings), 'Your list, daily targets and planning preferences (editable later in the app).'],
+      ['PROBLEMS_CSV_URL', csvUrl.indexOf('https:') === 0 ? csvUrl : '', 'Pre-fills the one-click problem import.', csvUrl.indexOf('https:') !== 0]
+    ];
+    if (state.appname) list.push(['APP_NAME', state.appname, 'The name shown in the app.']);
+    if (sheetId(state.sheeturl)) list.push(['SPREADSHEET_ID', sheetId(state.sheeturl), 'Only for a standalone script.']);
+    if (state.viewers) list.push(['ALLOWED_EMAILS', state.viewers.replace(/\s+/g, ''), 'Who may view.']);
+    if (state.editors) list.push(['EDITOR_EMAILS', state.editors.replace(/\s+/g, ''), 'Who may edit.']);
+    return list;
+  }
+  function render(skipInputs) {
+    store.set('form', state);
+    $$('#set button').forEach(b => b.classList.toggle('on', b.dataset.v === state.set));
+    $$('#preset button').forEach((b, i) => b.classList.toggle('on', PRESETS[i][1].join() === state.wt.join()));
+    if (!skipInputs) $$('[data-wt]').forEach(i => { i.value = state.wt[Number(i.dataset.wt)]; });
+    const total = state.wt.reduce((a, b) => a + b, 0), size = { n75: 75, n150: 150, n250: 250 }[state.set];
+    $('#wt-sum').textContent = total ? `${total} problems a week → ${size} problems in about ${Math.ceil(size / total)} weeks (plus revision).` : 'Set at least one problem per week.';
+    $('#email-echo').textContent = state.email || 'your account';
+    const shared = !!(state.viewers || state.editors);
+    $('#exec-as').innerHTML = shared ? '<b>User accessing the web app</b>' : '<b>Me</b> (' + esc(state.email || 'your account') + ')';
+    $('#access').innerHTML = shared ? '<b>Anyone with a Google account</b> — and share the sheet with them' : '<b>Only myself</b>';
+    $('#csv-url').textContent = csvUrl;
+    $('#props').innerHTML = '<div class="r hd"><span>Property</span><span>Value</span><span></span></div>' + props().map((p, i) => `<div class="r"><div><div class="k">${p[0]}</div><div style="font-size:12px;color:var(--muted)">${esc(p[2])}</div></div>
+      <div class="v ${p[3] ? 'opt' : ''}">${p[3] ? (p[0] === 'OWNER_EMAIL' ? 'Enter your email in step 1' : 'Available once this page is on GitHub Pages') : esc(p[1])}</div>
+      <div style="display:flex;gap:6px"><button class="btn sm" data-copy-k="${i}" title="Copy the property name">Name</button><button class="btn sm primary" data-copy-v="${i}" ${p[3] ? 'disabled' : ''} title="Copy the value">Value</button></div></div>`).join('');
+    $$('[data-copy-k]').forEach(b => b.onclick = async () => { await copy(props()[Number(b.dataset.copyK)][0]); toast('Property name copied'); });
+    $$('[data-copy-v]').forEach(b => b.onclick = async () => { await copy(props()[Number(b.dataset.copyV)][1]); toast('Value copied'); });
+  }
+  render();
+
+  /* file copy (same-origin on GitHub Pages) */
+  const cache = {};
+  async function load(path) { if (cache[path]) return cache[path]; const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); cache[path] = await r.text(); return cache[path]; }
+  const ver = t => { const m = t.match(/(APP_VERSION|CLIENT_VERSION) = '([^']+)'/); return m ? m[2] : ''; };
+  [['src/Code.gs', '#m-gs', 'server'], ['src/Index.html', '#m-html', 'page']].forEach(([p, sel, kind]) => load(p).then(t => { $(sel).textContent = `${kind} · ${Math.round(t.length / 1024)} KB · version ${ver(t) || '?'}`; }).catch(() => { $(sel).textContent = kind + ' · open on GitHub'; $('#file-warn').hidden = false; }));
+  $$('[data-copy]').forEach(b => b.onclick = async () => { try { const ok = await copy(await load(b.dataset.copy)); toast(ok ? b.dataset.copy.split('/').pop() + ' copied — paste it in Apps Script' : 'Copy failed — use View and copy manually'); } catch (e) { $('#file-warn').hidden = false; toast('Couldn’t load the file — see the note below'); } });
+  $$('[data-copy-text="csv"]').forEach(b => b.onclick = async () => { await copy(csvUrl); toast('Address copied'); });
+
+  /* progress checklist */
+  const done = store.get('done', {});
+  $('#toc').innerHTML = $$('.step[data-step]').map(s => `<a href="#${s.id}" data-s="${s.dataset.step}"><span class="n">${s.dataset.step}</span>${esc($('h2', s).textContent)}</a>`).join('') + '<a href="#faq"><span class="n">?</span>Updating & help</a>';
+  function prog() {
+    const steps = $$('.step[data-step]'), n = steps.filter(s => done[s.dataset.step]).length;
+    $$('#toc a[data-s]').forEach(a => a.classList.toggle('done', !!done[a.dataset.s]));
+    $('#prog').style.width = (n / steps.length * 100) + '%';
+    $('#prog-t').textContent = `${n} of ${steps.length} done`;
+  }
+  $$('.step[data-step]').forEach(s => { const cb = $('label.done input', s); cb.checked = !!done[s.dataset.step]; cb.onchange = () => { done[s.dataset.step] = cb.checked; store.set('done', done); prog(); }; });
+  prog();
+})();
+</script>
+</body>
+</html>

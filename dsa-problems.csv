@@ -1,0 +1,251 @@
+Problem Name,LeetCode URL,Topic,Difficulty,NeetCode 250,NeetCode 150,NeetCode 75
+Concatenation of Array,https://leetcode.com/problems/concatenation-of-array/,Arrays & Hashing,Easy,TRUE,FALSE,FALSE
+Contains Duplicate,https://leetcode.com/problems/contains-duplicate/,Arrays & Hashing,Easy,TRUE,TRUE,TRUE
+Valid Anagram,https://leetcode.com/problems/valid-anagram/,Arrays & Hashing,Easy,TRUE,TRUE,TRUE
+Two Sum,https://leetcode.com/problems/two-sum/,Arrays & Hashing,Easy,TRUE,TRUE,TRUE
+Longest Common Prefix,https://leetcode.com/problems/longest-common-prefix/,Arrays & Hashing,Easy,TRUE,FALSE,FALSE
+Group Anagrams,https://leetcode.com/problems/group-anagrams/,Arrays & Hashing,Medium,TRUE,TRUE,TRUE
+Remove Element,https://leetcode.com/problems/remove-element/,Arrays & Hashing,Easy,TRUE,FALSE,FALSE
+Majority Element,https://leetcode.com/problems/majority-element/,Arrays & Hashing,Easy,TRUE,FALSE,FALSE
+Design HashSet,https://leetcode.com/problems/design-hashset/,Arrays & Hashing,Easy,TRUE,FALSE,FALSE
+Design HashMap,https://leetcode.com/problems/design-hashmap/,Arrays & Hashing,Easy,TRUE,FALSE,FALSE
+Sort an Array,https://leetcode.com/problems/sort-an-array/,Arrays & Hashing,Medium,TRUE,FALSE,FALSE
+Sort Colors,https://leetcode.com/problems/sort-colors/,Arrays & Hashing,Medium,TRUE,FALSE,FALSE
+Top K Frequent Elements,https://leetcode.com/problems/top-k-frequent-elements/,Arrays & Hashing,Medium,TRUE,TRUE,TRUE
+Encode and Decode Strings,https://leetcode.com/problems/encode-and-decode-strings/,Arrays & Hashing,Medium,TRUE,TRUE,TRUE
+Range Sum Query 2D Immutable,https://leetcode.com/problems/range-sum-query-2d-immutable/,Arrays & Hashing,Medium,TRUE,FALSE,FALSE
+Product of Array Except Self,https://leetcode.com/problems/product-of-array-except-self/,Arrays & Hashing,Medium,TRUE,TRUE,TRUE
+Valid Sudoku,https://leetcode.com/problems/valid-sudoku/,Arrays & Hashing,Medium,TRUE,TRUE,FALSE
+Longest Consecutive Sequence,https://leetcode.com/problems/longest-consecutive-sequence/,Arrays & Hashing,Medium,TRUE,TRUE,TRUE
+Best Time to Buy And Sell Stock II,https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/,Arrays & Hashing,Medium,TRUE,FALSE,FALSE
+Majority Element II,https://leetcode.com/problems/majority-element-ii/,Arrays & Hashing,Medium,TRUE,FALSE,FALSE
+Subarray Sum Equals K,https://leetcode.com/problems/subarray-sum-equals-k/,Arrays & Hashing,Medium,TRUE,FALSE,FALSE
+First Missing Positive,https://leetcode.com/problems/first-missing-positive/,Arrays & Hashing,Hard,TRUE,FALSE,FALSE
+Reverse String,https://leetcode.com/problems/reverse-string/,Two Pointers,Easy,TRUE,FALSE,FALSE
+Valid Palindrome,https://leetcode.com/problems/valid-palindrome/,Two Pointers,Easy,TRUE,TRUE,TRUE
+Valid Palindrome II,https://leetcode.com/problems/valid-palindrome-ii/,Two Pointers,Easy,TRUE,FALSE,FALSE
+Merge Strings Alternately,https://leetcode.com/problems/merge-strings-alternately/,Two Pointers,Easy,TRUE,FALSE,FALSE
+Merge Sorted Array,https://leetcode.com/problems/merge-sorted-array/,Two Pointers,Easy,TRUE,FALSE,FALSE
+Remove Duplicates From Sorted Array,https://leetcode.com/problems/remove-duplicates-from-sorted-array/,Two Pointers,Easy,TRUE,FALSE,FALSE
+Two Sum II Input Array Is Sorted,https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/,Two Pointers,Medium,TRUE,TRUE,FALSE
+3Sum,https://leetcode.com/problems/3sum/,Two Pointers,Medium,TRUE,TRUE,TRUE
+4Sum,https://leetcode.com/problems/4sum/,Two Pointers,Medium,TRUE,FALSE,FALSE
+Rotate Array,https://leetcode.com/problems/rotate-array/,Two Pointers,Medium,TRUE,FALSE,FALSE
+Container With Most Water,https://leetcode.com/problems/container-with-most-water/,Two Pointers,Medium,TRUE,TRUE,TRUE
+Boats to Save People,https://leetcode.com/problems/boats-to-save-people/,Two Pointers,Medium,TRUE,FALSE,FALSE
+Trapping Rain Water,https://leetcode.com/problems/trapping-rain-water/,Two Pointers,Hard,TRUE,TRUE,FALSE
+Contains Duplicate II,https://leetcode.com/problems/contains-duplicate-ii/,Sliding Window,Easy,TRUE,FALSE,FALSE
+Best Time to Buy And Sell Stock,https://leetcode.com/problems/best-time-to-buy-and-sell-stock/,Sliding Window,Easy,TRUE,TRUE,TRUE
+Longest Substring Without Repeating Characters,https://leetcode.com/problems/longest-substring-without-repeating-characters/,Sliding Window,Medium,TRUE,TRUE,TRUE
+Longest Repeating Character Replacement,https://leetcode.com/problems/longest-repeating-character-replacement/,Sliding Window,Medium,TRUE,TRUE,TRUE
+Permutation In String,https://leetcode.com/problems/permutation-in-string/,Sliding Window,Medium,TRUE,TRUE,FALSE
+Minimum Size Subarray Sum,https://leetcode.com/problems/minimum-size-subarray-sum/,Sliding Window,Medium,TRUE,FALSE,FALSE
+Find K Closest Elements,https://leetcode.com/problems/find-k-closest-elements/,Sliding Window,Medium,TRUE,FALSE,FALSE
+Minimum Window Substring,https://leetcode.com/problems/minimum-window-substring/,Sliding Window,Hard,TRUE,TRUE,TRUE
+Sliding Window Maximum,https://leetcode.com/problems/sliding-window-maximum/,Sliding Window,Hard,TRUE,TRUE,FALSE
+Binary Search,https://leetcode.com/problems/binary-search/,Binary Search,Easy,TRUE,TRUE,FALSE
+Search Insert Position,https://leetcode.com/problems/search-insert-position/,Binary Search,Easy,TRUE,FALSE,FALSE
+Guess Number Higher Or Lower,https://leetcode.com/problems/guess-number-higher-or-lower/,Binary Search,Easy,TRUE,FALSE,FALSE
+Sqrt(x),https://leetcode.com/problems/sqrtx/,Binary Search,Easy,TRUE,FALSE,FALSE
+Search a 2D Matrix,https://leetcode.com/problems/search-a-2d-matrix/,Binary Search,Medium,TRUE,TRUE,FALSE
+Koko Eating Bananas,https://leetcode.com/problems/koko-eating-bananas/,Binary Search,Medium,TRUE,TRUE,FALSE
+Capacity to Ship Packages Within D Days,https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/,Binary Search,Medium,TRUE,FALSE,FALSE
+Find Minimum In Rotated Sorted Array,https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/,Binary Search,Medium,TRUE,TRUE,TRUE
+Search In Rotated Sorted Array,https://leetcode.com/problems/search-in-rotated-sorted-array/,Binary Search,Medium,TRUE,TRUE,TRUE
+Search In Rotated Sorted Array II,https://leetcode.com/problems/search-in-rotated-sorted-array-ii/,Binary Search,Medium,TRUE,FALSE,FALSE
+Time Based Key Value Store,https://leetcode.com/problems/time-based-key-value-store/,Binary Search,Medium,TRUE,TRUE,FALSE
+Split Array Largest Sum,https://leetcode.com/problems/split-array-largest-sum/,Binary Search,Hard,TRUE,FALSE,FALSE
+Median of Two Sorted Arrays,https://leetcode.com/problems/median-of-two-sorted-arrays/,Binary Search,Hard,TRUE,TRUE,FALSE
+Find in Mountain Array,https://leetcode.com/problems/find-in-mountain-array/,Binary Search,Hard,TRUE,FALSE,FALSE
+Reverse Linked List,https://leetcode.com/problems/reverse-linked-list/,Linked List,Easy,TRUE,TRUE,TRUE
+Merge Two Sorted Lists,https://leetcode.com/problems/merge-two-sorted-lists/,Linked List,Easy,TRUE,TRUE,TRUE
+Linked List Cycle,https://leetcode.com/problems/linked-list-cycle/,Linked List,Easy,TRUE,TRUE,TRUE
+Reorder List,https://leetcode.com/problems/reorder-list/,Linked List,Medium,TRUE,TRUE,TRUE
+Remove Nth Node From End of List,https://leetcode.com/problems/remove-nth-node-from-end-of-list/,Linked List,Medium,TRUE,TRUE,TRUE
+Copy List With Random Pointer,https://leetcode.com/problems/copy-list-with-random-pointer/,Linked List,Medium,TRUE,TRUE,FALSE
+Add Two Numbers,https://leetcode.com/problems/add-two-numbers/,Linked List,Medium,TRUE,TRUE,FALSE
+Find The Duplicate Number,https://leetcode.com/problems/find-the-duplicate-number/,Linked List,Medium,TRUE,TRUE,FALSE
+Reverse Linked List II,https://leetcode.com/problems/reverse-linked-list-ii/,Linked List,Medium,TRUE,FALSE,FALSE
+Design Circular Queue,https://leetcode.com/problems/design-circular-queue/,Linked List,Medium,TRUE,FALSE,FALSE
+LRU Cache,https://leetcode.com/problems/lru-cache/,Linked List,Medium,TRUE,TRUE,FALSE
+LFU Cache,https://leetcode.com/problems/lfu-cache/,Linked List,Hard,TRUE,FALSE,FALSE
+Merge K Sorted Lists,https://leetcode.com/problems/merge-k-sorted-lists/,Linked List,Hard,TRUE,TRUE,TRUE
+Reverse Nodes In K Group,https://leetcode.com/problems/reverse-nodes-in-k-group/,Linked List,Hard,TRUE,TRUE,FALSE
+Baseball Game,https://leetcode.com/problems/baseball-game/,Stack,Easy,TRUE,FALSE,FALSE
+Valid Parentheses,https://leetcode.com/problems/valid-parentheses/,Stack,Easy,TRUE,TRUE,TRUE
+Implement Stack Using Queues,https://leetcode.com/problems/implement-stack-using-queues/,Stack,Easy,TRUE,FALSE,FALSE
+Implement Queue using Stacks,https://leetcode.com/problems/implement-queue-using-stacks/,Stack,Easy,TRUE,FALSE,FALSE
+Min Stack,https://leetcode.com/problems/min-stack/,Stack,Medium,TRUE,TRUE,FALSE
+Evaluate Reverse Polish Notation,https://leetcode.com/problems/evaluate-reverse-polish-notation/,Stack,Medium,TRUE,TRUE,FALSE
+Asteroid Collision,https://leetcode.com/problems/asteroid-collision/,Stack,Medium,TRUE,FALSE,FALSE
+Daily Temperatures,https://leetcode.com/problems/daily-temperatures/,Stack,Medium,TRUE,TRUE,FALSE
+Online Stock Span,https://leetcode.com/problems/online-stock-span/,Stack,Medium,TRUE,FALSE,FALSE
+Car Fleet,https://leetcode.com/problems/car-fleet/,Stack,Medium,TRUE,TRUE,FALSE
+Simplify Path,https://leetcode.com/problems/simplify-path/,Stack,Medium,TRUE,FALSE,FALSE
+Decode String,https://leetcode.com/problems/decode-string/,Stack,Medium,TRUE,FALSE,FALSE
+Maximum Frequency Stack,https://leetcode.com/problems/maximum-frequency-stack/,Stack,Hard,TRUE,FALSE,FALSE
+Largest Rectangle In Histogram,https://leetcode.com/problems/largest-rectangle-in-histogram/,Stack,Hard,TRUE,TRUE,FALSE
+Binary Tree Inorder Traversal,https://leetcode.com/problems/binary-tree-inorder-traversal/,Trees,Easy,TRUE,FALSE,FALSE
+Binary Tree Preorder Traversal,https://leetcode.com/problems/binary-tree-preorder-traversal/,Trees,Easy,TRUE,FALSE,FALSE
+Binary Tree Postorder Traversal,https://leetcode.com/problems/binary-tree-postorder-traversal/,Trees,Easy,TRUE,FALSE,FALSE
+Invert Binary Tree,https://leetcode.com/problems/invert-binary-tree/,Trees,Easy,TRUE,TRUE,TRUE
+Maximum Depth of Binary Tree,https://leetcode.com/problems/maximum-depth-of-binary-tree/,Trees,Easy,TRUE,TRUE,TRUE
+Diameter of Binary Tree,https://leetcode.com/problems/diameter-of-binary-tree/,Trees,Easy,TRUE,TRUE,FALSE
+Balanced Binary Tree,https://leetcode.com/problems/balanced-binary-tree/,Trees,Easy,TRUE,TRUE,FALSE
+Same Tree,https://leetcode.com/problems/same-tree/,Trees,Easy,TRUE,TRUE,TRUE
+Subtree of Another Tree,https://leetcode.com/problems/subtree-of-another-tree/,Trees,Easy,TRUE,TRUE,TRUE
+Lowest Common Ancestor of a Binary Search Tree,https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/,Trees,Medium,TRUE,TRUE,TRUE
+Insert into a Binary Search Tree,https://leetcode.com/problems/insert-into-a-binary-search-tree/,Trees,Medium,TRUE,FALSE,FALSE
+Delete Node in a BST,https://leetcode.com/problems/delete-node-in-a-bst/,Trees,Medium,TRUE,FALSE,FALSE
+Binary Tree Level Order Traversal,https://leetcode.com/problems/binary-tree-level-order-traversal/,Trees,Medium,TRUE,TRUE,TRUE
+Binary Tree Right Side View,https://leetcode.com/problems/binary-tree-right-side-view/,Trees,Medium,TRUE,TRUE,FALSE
+Construct Quad Tree,https://leetcode.com/problems/construct-quad-tree/,Trees,Medium,TRUE,FALSE,FALSE
+Count Good Nodes In Binary Tree,https://leetcode.com/problems/count-good-nodes-in-binary-tree/,Trees,Medium,TRUE,TRUE,FALSE
+Validate Binary Search Tree,https://leetcode.com/problems/validate-binary-search-tree/,Trees,Medium,TRUE,TRUE,TRUE
+Kth Smallest Element In a Bst,https://leetcode.com/problems/kth-smallest-element-in-a-bst/,Trees,Medium,TRUE,TRUE,TRUE
+Construct Binary Tree From Preorder And Inorder Traversal,https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/,Trees,Medium,TRUE,TRUE,TRUE
+House Robber III,https://leetcode.com/problems/house-robber-iii/,Trees,Medium,TRUE,FALSE,FALSE
+Delete Leaves With a Given Value,https://leetcode.com/problems/delete-leaves-with-a-given-value/,Trees,Medium,TRUE,FALSE,FALSE
+Binary Tree Maximum Path Sum,https://leetcode.com/problems/binary-tree-maximum-path-sum/,Trees,Hard,TRUE,TRUE,TRUE
+Serialize And Deserialize Binary Tree,https://leetcode.com/problems/serialize-and-deserialize-binary-tree/,Trees,Hard,TRUE,TRUE,TRUE
+Implement Trie Prefix Tree,https://leetcode.com/problems/implement-trie-prefix-tree/,Tries,Medium,TRUE,TRUE,TRUE
+Design Add And Search Words Data Structure,https://leetcode.com/problems/design-add-and-search-words-data-structure/,Tries,Medium,TRUE,TRUE,TRUE
+Extra Characters in a String,https://leetcode.com/problems/extra-characters-in-a-string/,Tries,Medium,TRUE,FALSE,FALSE
+Word Search II,https://leetcode.com/problems/word-search-ii/,Tries,Hard,TRUE,TRUE,TRUE
+Sum of All Subsets XOR Total,https://leetcode.com/problems/sum-of-all-subset-xor-totals/,Backtracking,Easy,TRUE,FALSE,FALSE
+Subsets,https://leetcode.com/problems/subsets/,Backtracking,Medium,TRUE,TRUE,FALSE
+Combination Sum,https://leetcode.com/problems/combination-sum/,Backtracking,Medium,TRUE,TRUE,TRUE
+Combination Sum II,https://leetcode.com/problems/combination-sum-ii/,Backtracking,Medium,TRUE,TRUE,FALSE
+Combinations,https://leetcode.com/problems/combinations/,Backtracking,Medium,TRUE,FALSE,FALSE
+Permutations,https://leetcode.com/problems/permutations/,Backtracking,Medium,TRUE,TRUE,FALSE
+Subsets II,https://leetcode.com/problems/subsets-ii/,Backtracking,Medium,TRUE,TRUE,FALSE
+Permutations II,https://leetcode.com/problems/permutations-ii/,Backtracking,Medium,TRUE,FALSE,FALSE
+Generate Parentheses,https://leetcode.com/problems/generate-parentheses/,Backtracking,Medium,TRUE,TRUE,FALSE
+Word Search,https://leetcode.com/problems/word-search/,Backtracking,Medium,TRUE,TRUE,TRUE
+Palindrome Partitioning,https://leetcode.com/problems/palindrome-partitioning/,Backtracking,Medium,TRUE,TRUE,FALSE
+Letter Combinations of a Phone Number,https://leetcode.com/problems/letter-combinations-of-a-phone-number/,Backtracking,Medium,TRUE,TRUE,FALSE
+Matchsticks to Square,https://leetcode.com/problems/matchsticks-to-square/,Backtracking,Medium,TRUE,FALSE,FALSE
+Partition to K Equal Sum Subsets,https://leetcode.com/problems/partition-to-k-equal-sum-subsets/,Backtracking,Medium,TRUE,FALSE,FALSE
+N Queens,https://leetcode.com/problems/n-queens/,Backtracking,Hard,TRUE,TRUE,FALSE
+N Queens II,https://leetcode.com/problems/n-queens-ii/,Backtracking,Hard,TRUE,FALSE,FALSE
+Word Break II,https://leetcode.com/problems/word-break-ii/,Backtracking,Hard,TRUE,FALSE,FALSE
+Kth Largest Element In a Stream,https://leetcode.com/problems/kth-largest-element-in-a-stream/,Heap / Priority Queue,Easy,TRUE,TRUE,FALSE
+Last Stone Weight,https://leetcode.com/problems/last-stone-weight/,Heap / Priority Queue,Easy,TRUE,TRUE,FALSE
+K Closest Points to Origin,https://leetcode.com/problems/k-closest-points-to-origin/,Heap / Priority Queue,Medium,TRUE,TRUE,FALSE
+Kth Largest Element In An Array,https://leetcode.com/problems/kth-largest-element-in-an-array/,Heap / Priority Queue,Medium,TRUE,TRUE,FALSE
+Task Scheduler,https://leetcode.com/problems/task-scheduler/,Heap / Priority Queue,Medium,TRUE,TRUE,FALSE
+Design Twitter,https://leetcode.com/problems/design-twitter/,Heap / Priority Queue,Medium,TRUE,TRUE,FALSE
+Single Threaded CPU,https://leetcode.com/problems/single-threaded-cpu/,Heap / Priority Queue,Medium,TRUE,FALSE,FALSE
+Reorganize String,https://leetcode.com/problems/reorganize-string/,Heap / Priority Queue,Medium,TRUE,FALSE,FALSE
+Longest Happy String,https://leetcode.com/problems/longest-happy-string/,Heap / Priority Queue,Medium,TRUE,FALSE,FALSE
+Car Pooling,https://leetcode.com/problems/car-pooling/,Heap / Priority Queue,Medium,TRUE,FALSE,FALSE
+Find Median From Data Stream,https://leetcode.com/problems/find-median-from-data-stream/,Heap / Priority Queue,Hard,TRUE,TRUE,TRUE
+IPO,https://leetcode.com/problems/ipo/,Heap / Priority Queue,Hard,TRUE,FALSE,FALSE
+Island Perimeter,https://leetcode.com/problems/island-perimeter/,Graphs,Easy,TRUE,FALSE,FALSE
+Verifying An Alien Dictionary,https://leetcode.com/problems/verifying-an-alien-dictionary/,Graphs,Easy,TRUE,FALSE,FALSE
+Find the Town Judge,https://leetcode.com/problems/find-the-town-judge/,Graphs,Easy,TRUE,FALSE,FALSE
+Number of Islands,https://leetcode.com/problems/number-of-islands/,Graphs,Medium,TRUE,TRUE,TRUE
+Max Area of Island,https://leetcode.com/problems/max-area-of-island/,Graphs,Medium,TRUE,TRUE,FALSE
+Clone Graph,https://leetcode.com/problems/clone-graph/,Graphs,Medium,TRUE,TRUE,TRUE
+Walls And Gates,https://leetcode.com/problems/walls-and-gates/,Graphs,Medium,TRUE,TRUE,FALSE
+Rotting Oranges,https://leetcode.com/problems/rotting-oranges/,Graphs,Medium,TRUE,TRUE,FALSE
+Pacific Atlantic Water Flow,https://leetcode.com/problems/pacific-atlantic-water-flow/,Graphs,Medium,TRUE,TRUE,TRUE
+Surrounded Regions,https://leetcode.com/problems/surrounded-regions/,Graphs,Medium,TRUE,TRUE,FALSE
+Open The Lock,https://leetcode.com/problems/open-the-lock/,Graphs,Medium,TRUE,FALSE,FALSE
+Course Schedule,https://leetcode.com/problems/course-schedule/,Graphs,Medium,TRUE,TRUE,TRUE
+Course Schedule II,https://leetcode.com/problems/course-schedule-ii/,Graphs,Medium,TRUE,TRUE,FALSE
+Graph Valid Tree,https://leetcode.com/problems/graph-valid-tree/,Graphs,Medium,TRUE,TRUE,TRUE
+Course Schedule IV,https://leetcode.com/problems/course-schedule-iv/,Graphs,Medium,TRUE,FALSE,FALSE
+Number of Connected Components In An Undirected Graph,https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/,Graphs,Medium,TRUE,TRUE,TRUE
+Redundant Connection,https://leetcode.com/problems/redundant-connection/,Graphs,Medium,TRUE,TRUE,FALSE
+Accounts Merge,https://leetcode.com/problems/accounts-merge/,Graphs,Medium,TRUE,FALSE,FALSE
+Evaluate Division,https://leetcode.com/problems/evaluate-division/,Graphs,Medium,TRUE,FALSE,FALSE
+Minimum Height Trees,https://leetcode.com/problems/minimum-height-trees/,Graphs,Medium,TRUE,FALSE,FALSE
+Word Ladder,https://leetcode.com/problems/word-ladder/,Graphs,Hard,TRUE,TRUE,FALSE
+Path with Minimum Effort,https://leetcode.com/problems/path-with-minimum-effort/,Advanced Graphs,Medium,TRUE,FALSE,FALSE
+Network Delay Time,https://leetcode.com/problems/network-delay-time/,Advanced Graphs,Medium,TRUE,TRUE,FALSE
+Reconstruct Itinerary,https://leetcode.com/problems/reconstruct-itinerary/,Advanced Graphs,Hard,TRUE,TRUE,FALSE
+Min Cost to Connect All Points,https://leetcode.com/problems/min-cost-to-connect-all-points/,Advanced Graphs,Medium,TRUE,TRUE,FALSE
+Swim In Rising Water,https://leetcode.com/problems/swim-in-rising-water/,Advanced Graphs,Hard,TRUE,TRUE,FALSE
+Alien Dictionary,https://leetcode.com/problems/alien-dictionary/,Advanced Graphs,Hard,TRUE,TRUE,TRUE
+Cheapest Flights Within K Stops,https://leetcode.com/problems/cheapest-flights-within-k-stops/,Advanced Graphs,Medium,TRUE,TRUE,FALSE
+Find Critical and Pseudo Critical Edges in Minimum Spanning Tree,https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/,Advanced Graphs,Hard,TRUE,FALSE,FALSE
+Build a Matrix With Conditions,https://leetcode.com/problems/build-a-matrix-with-conditions/,Advanced Graphs,Hard,TRUE,FALSE,FALSE
+Greatest Common Divisor Traversal,https://leetcode.com/problems/greatest-common-divisor-traversal/,Advanced Graphs,Hard,TRUE,FALSE,FALSE
+Climbing Stairs,https://leetcode.com/problems/climbing-stairs/,1-D Dynamic Programming,Easy,TRUE,TRUE,TRUE
+Min Cost Climbing Stairs,https://leetcode.com/problems/min-cost-climbing-stairs/,1-D Dynamic Programming,Easy,TRUE,TRUE,FALSE
+N-th Tribonacci Number,https://leetcode.com/problems/n-th-tribonacci-number/,1-D Dynamic Programming,Easy,TRUE,FALSE,FALSE
+House Robber,https://leetcode.com/problems/house-robber/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+House Robber II,https://leetcode.com/problems/house-robber-ii/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Longest Palindromic Substring,https://leetcode.com/problems/longest-palindromic-substring/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Palindromic Substrings,https://leetcode.com/problems/palindromic-substrings/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Decode Ways,https://leetcode.com/problems/decode-ways/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Coin Change,https://leetcode.com/problems/coin-change/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Maximum Product Subarray,https://leetcode.com/problems/maximum-product-subarray/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Word Break,https://leetcode.com/problems/word-break/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Longest Increasing Subsequence,https://leetcode.com/problems/longest-increasing-subsequence/,1-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Partition Equal Subset Sum,https://leetcode.com/problems/partition-equal-subset-sum/,1-D Dynamic Programming,Medium,TRUE,TRUE,FALSE
+Combination Sum IV,https://leetcode.com/problems/combination-sum-iv/,1-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Perfect Squares,https://leetcode.com/problems/perfect-squares/,1-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Integer Break,https://leetcode.com/problems/integer-break/,1-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Stone Game III,https://leetcode.com/problems/stone-game-iii/,1-D Dynamic Programming,Hard,TRUE,FALSE,FALSE
+Unique Paths,https://leetcode.com/problems/unique-paths/,2-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Unique Paths II,https://leetcode.com/problems/unique-paths-ii/,2-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Minimum Path Sum,https://leetcode.com/problems/minimum-path-sum/,2-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Longest Common Subsequence,https://leetcode.com/problems/longest-common-subsequence/,2-D Dynamic Programming,Medium,TRUE,TRUE,TRUE
+Last Stone Weight II,https://leetcode.com/problems/last-stone-weight-ii/,2-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Best Time to Buy And Sell Stock With Cooldown,https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/,2-D Dynamic Programming,Medium,TRUE,TRUE,FALSE
+Coin Change II,https://leetcode.com/problems/coin-change-ii/,2-D Dynamic Programming,Medium,TRUE,TRUE,FALSE
+Target Sum,https://leetcode.com/problems/target-sum/,2-D Dynamic Programming,Medium,TRUE,TRUE,FALSE
+Interleaving String,https://leetcode.com/problems/interleaving-string/,2-D Dynamic Programming,Medium,TRUE,TRUE,FALSE
+Stone Game,https://leetcode.com/problems/stone-game/,2-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Stone Game II,https://leetcode.com/problems/stone-game-ii/,2-D Dynamic Programming,Medium,TRUE,FALSE,FALSE
+Longest Increasing Path In a Matrix,https://leetcode.com/problems/longest-increasing-path-in-a-matrix/,2-D Dynamic Programming,Hard,TRUE,TRUE,FALSE
+Distinct Subsequences,https://leetcode.com/problems/distinct-subsequences/,2-D Dynamic Programming,Hard,TRUE,TRUE,FALSE
+Edit Distance,https://leetcode.com/problems/edit-distance/,2-D Dynamic Programming,Medium,TRUE,TRUE,FALSE
+Burst Balloons,https://leetcode.com/problems/burst-balloons/,2-D Dynamic Programming,Hard,TRUE,TRUE,FALSE
+Regular Expression Matching,https://leetcode.com/problems/regular-expression-matching/,2-D Dynamic Programming,Hard,TRUE,TRUE,FALSE
+Lemonade Change,https://leetcode.com/problems/lemonade-change/,Greedy,Easy,TRUE,FALSE,FALSE
+Maximum Subarray,https://leetcode.com/problems/maximum-subarray/,Greedy,Medium,TRUE,TRUE,TRUE
+Maximum Sum Circular Subarray,https://leetcode.com/problems/maximum-sum-circular-subarray/,Greedy,Medium,TRUE,FALSE,FALSE
+Longest Turbulent Subarray,https://leetcode.com/problems/longest-turbulent-subarray/,Greedy,Medium,TRUE,FALSE,FALSE
+Jump Game,https://leetcode.com/problems/jump-game/,Greedy,Medium,TRUE,TRUE,TRUE
+Jump Game II,https://leetcode.com/problems/jump-game-ii/,Greedy,Medium,TRUE,TRUE,FALSE
+Jump Game VII,https://leetcode.com/problems/jump-game-vii/,Greedy,Medium,TRUE,FALSE,FALSE
+Gas Station,https://leetcode.com/problems/gas-station/,Greedy,Medium,TRUE,TRUE,FALSE
+Hand of Straights,https://leetcode.com/problems/hand-of-straights/,Greedy,Medium,TRUE,TRUE,FALSE
+Dota2 Senate,https://leetcode.com/problems/dota2-senate/,Greedy,Medium,TRUE,FALSE,FALSE
+Merge Triplets to Form Target Triplet,https://leetcode.com/problems/merge-triplets-to-form-target-triplet/,Greedy,Medium,TRUE,TRUE,FALSE
+Partition Labels,https://leetcode.com/problems/partition-labels/,Greedy,Medium,TRUE,TRUE,FALSE
+Valid Parenthesis String,https://leetcode.com/problems/valid-parenthesis-string/,Greedy,Medium,TRUE,TRUE,FALSE
+Candy,https://leetcode.com/problems/candy/,Greedy,Hard,TRUE,FALSE,FALSE
+Insert Interval,https://leetcode.com/problems/insert-interval/,Intervals,Medium,TRUE,TRUE,TRUE
+Merge Intervals,https://leetcode.com/problems/merge-intervals/,Intervals,Medium,TRUE,TRUE,TRUE
+Non Overlapping Intervals,https://leetcode.com/problems/non-overlapping-intervals/,Intervals,Medium,TRUE,TRUE,TRUE
+Meeting Rooms,https://leetcode.com/problems/meeting-rooms/,Intervals,Easy,TRUE,TRUE,TRUE
+Meeting Rooms II,https://leetcode.com/problems/meeting-rooms-ii/,Intervals,Medium,TRUE,TRUE,TRUE
+Meeting Rooms III,https://leetcode.com/problems/meeting-rooms-iii/,Intervals,Hard,TRUE,FALSE,FALSE
+Minimum Interval to Include Each Query,https://leetcode.com/problems/minimum-interval-to-include-each-query/,Intervals,Hard,TRUE,TRUE,FALSE
+Single Number,https://leetcode.com/problems/single-number/,Bit Manipulation,Easy,TRUE,TRUE,FALSE
+Number of 1 Bits,https://leetcode.com/problems/number-of-1-bits/,Bit Manipulation,Easy,TRUE,TRUE,TRUE
+Counting Bits,https://leetcode.com/problems/counting-bits/,Bit Manipulation,Easy,TRUE,TRUE,TRUE
+Add Binary,https://leetcode.com/problems/add-binary/,Bit Manipulation,Easy,TRUE,FALSE,FALSE
+Reverse Bits,https://leetcode.com/problems/reverse-bits/,Bit Manipulation,Easy,TRUE,TRUE,TRUE
+Missing Number,https://leetcode.com/problems/missing-number/,Bit Manipulation,Easy,TRUE,TRUE,TRUE
+Sum of Two Integers,https://leetcode.com/problems/sum-of-two-integers/,Bit Manipulation,Medium,TRUE,TRUE,TRUE
+Reverse Integer,https://leetcode.com/problems/reverse-integer/,Bit Manipulation,Medium,TRUE,TRUE,FALSE
+Bitwise AND of Numbers Range,https://leetcode.com/problems/bitwise-and-of-numbers-range/,Bit Manipulation,Medium,TRUE,FALSE,FALSE
+Minimum Array End,https://leetcode.com/problems/minimum-array-end/,Bit Manipulation,Medium,TRUE,FALSE,FALSE
+Excel Sheet Column Title,https://leetcode.com/problems/excel-sheet-column-title/,Math & Geometry,Easy,TRUE,FALSE,FALSE
+Greatest Common Divisor of Strings,https://leetcode.com/problems/greatest-common-divisor-of-strings/,Math & Geometry,Easy,TRUE,FALSE,FALSE
+Insert Greatest Common Divisors in Linked List,https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/,Math & Geometry,Medium,TRUE,FALSE,FALSE
+Transpose Matrix,https://leetcode.com/problems/transpose-matrix/,Math & Geometry,Easy,TRUE,FALSE,FALSE
+Rotate Image,https://leetcode.com/problems/rotate-image/,Math & Geometry,Medium,TRUE,TRUE,TRUE
+Spiral Matrix,https://leetcode.com/problems/spiral-matrix/,Math & Geometry,Medium,TRUE,TRUE,TRUE
+Set Matrix Zeroes,https://leetcode.com/problems/set-matrix-zeroes/,Math & Geometry,Medium,TRUE,TRUE,TRUE
+Happy Number,https://leetcode.com/problems/happy-number/,Math & Geometry,Easy,TRUE,TRUE,FALSE
+Plus One,https://leetcode.com/problems/plus-one/,Math & Geometry,Easy,TRUE,TRUE,FALSE
+Roman to Integer,https://leetcode.com/problems/roman-to-integer/,Math & Geometry,Easy,TRUE,FALSE,FALSE
+"Pow(x, n)",https://leetcode.com/problems/powx-n/,Math & Geometry,Medium,TRUE,TRUE,FALSE
+Multiply Strings,https://leetcode.com/problems/multiply-strings/,Math & Geometry,Medium,TRUE,TRUE,FALSE
+Detect Squares,https://leetcode.com/problems/detect-squares/,Math & Geometry,Medium,TRUE,TRUE,FALSE
