@@ -134,6 +134,29 @@ main { min-width: 0; padding: 22px 0 40px; }
 .cxs .h { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); width: 100%; }
 .cxc { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 3px 9px; color: var(--text-2); }
 .cxc b { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 700; } .cxc.space { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.about { margin-bottom: 12px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); border-left: 4px solid var(--accent); }
+.about p { font-size: 14.5px; color: var(--text); line-height: 1.5; } .about p b { color: var(--accent); }
+.kinds { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--text-2); }
+.kinds code { background: var(--surface); justify-self: start; }
+.hood-btn { flex: none; border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--text-2); white-space: nowrap; }
+.hood-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.card-h .hood-btn { margin-left: auto; } .card-h .hood-btn + .chev { margin-left: 4px; }
+.modal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: rgba(10, 12, 20, .55); backdrop-filter: blur(3px); }
+.modal[hidden] { display: none; }
+.sheet { width: min(760px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+.sheet-h { position: sticky; top: 0; background: var(--surface); display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); z-index: 1; }
+.sheet-h .em { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 20px; flex: none; }
+.sheet-h h3 { font-family: var(--mono); font-size: 18px; } .sheet-h .impl { font-size: 13.5px; color: var(--accent); font-weight: 700; margin-top: 2px; }
+.sheet-h .x { margin-left: auto; }
+.sheet-b { padding: 16px 20px 22px; }
+.sheet-b .opt { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+.sheet-b h4 { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
+.sheet-b pre.diagram { margin: 0; padding: 12px 14px; background: var(--code-bg); border: 1px solid var(--code-line); border-radius: 12px; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; overflow-x: auto; color: var(--text); }
+.sheet-b ul.pts { margin: 0; padding-left: 20px; } .sheet-b ul.pts li { margin: 7px 0; font-size: 14px; color: var(--text-2); }
+.sheet-b details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 8px; background: var(--surface-2); }
+.sheet-b details summary { cursor: pointer; font-weight: 650; font-size: 14px; } .sheet-b details p { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+body.modal-open { overflow: hidden; }
+@media (max-width: 860px) { .modal { padding: 0; place-items: end stretch; } .sheet { max-height: 92vh; border-radius: 20px 20px 0 0; } .hood-btn span { display: none; } .kinds { grid-template-columns: minmax(0, 1fr); gap: 2px; } .kinds span { margin-bottom: 4px; } }
 .more-ops { display: block; width: 100%; border: 0; border-top: 1px solid var(--line); background: var(--surface-2); padding: 8px; font-size: 12.5px; font-weight: 650; color: var(--muted); cursor: pointer; }
 
 .code { margin-top: 14px; border: 1px solid var(--code-line); border-radius: 14px; background: var(--code-bg); overflow: hidden; }
@@ -227,6 +250,7 @@ footer { border-top: 1px solid var(--line); margin-top: 20px; }
   <div>Snippets compiled &amp; run (C++20 · Java 21 · Python 3.9+) · Part of <a href="./">DSA Helper</a></div>
 </div></footer>
 <div class="toast" id="toast"></div>
+<div class="modal" id="hood" hidden role="dialog" aria-modal="true" aria-labelledby="hood-t"><div class="sheet" id="hood-sheet"></div></div>
 
 <script id="data">
 /* Content. Every snippet is runnable as-is (C++ inside main(), Java inside main(), Python as a script);
@@ -1638,6 +1662,418 @@ const SPACE = {
   }
 };
 
+/* What each topic is, in plain words. kinds = the variants covered by the card. */
+const ABOUT = {
+  cpp: {
+    io: { what: "The settings and idioms almost every C++ solution starts with: fast input/output, integer limits and modern syntax." },
+    lambda: { what: "Lambdas are small unnamed functions written inline — mostly used as comparators and as recursive helpers (DFS) inside a function." },
+    string: { what: "std::string is a mutable, contiguous sequence of characters that owns its memory — like vector<char> with text helpers." },
+    vector: { what: "A dynamic array: elements sit next to each other in memory and the array grows automatically when you push at the end. Your default container." },
+    array: { what: "A fixed-size array whose length is part of its type (array<int, 26>). No heap allocation — ideal for counters and small tables.", kinds: [["array<T, N>", "fixed size, can be copied and compared"], ["T a[N]", "plain C array, decays to a pointer"]] },
+    deque: { what: "A double-ended queue: O(1) push and pop at BOTH the front and the back, plus O(1) indexing. Used for sliding windows and 0-1 BFS." },
+    list: { what: "A doubly linked list: every element is its own node pointing to its neighbours. Insert/erase anywhere is O(1) if you hold an iterator — but there is no indexing.", kinds: [["list", "doubly linked"], ["forward_list", "singly linked, even lighter"]] },
+    stack: { what: "A LIFO (last in, first out) wrapper: you can only see and remove the most recently added element." },
+    queue: { what: "A FIFO (first in, first out) wrapper: push at the back, take from the front — the backbone of BFS." },
+    pq: { what: "A heap: always gives you the largest element (or the smallest, with greater<>) in O(1) and removes it in O(log n). The rest is NOT kept in sorted order." },
+    set: { what: "set keeps UNIQUE keys in sorted order; multiset keeps sorted keys and ALLOWS duplicates. Both answer “smallest ≥ x / largest ≤ x” in O(log n).", kinds: [["set<T>", "unique keys, sorted"], ["multiset<T>", "duplicates allowed, sorted"], ["unordered_set<T>", "unique, NOT sorted, average O(1) — see Hash containers"]] },
+    map: { what: "map stores key → value pairs sorted by key, each key once; multimap allows the same key several times.", kinds: [["map<K, V>", "unique keys, sorted by key"], ["multimap<K, V>", "repeated keys allowed"], ["unordered_map<K, V>", "not sorted, average O(1) — see Hash containers"]] },
+    umap: { what: "Hash tables: no order at all, but average O(1) insert, lookup and erase. unordered_map stores key → value, unordered_set stores just keys.", kinds: [["unordered_map<K, V>", "key → value"], ["unordered_set<T>", "keys only"], ["unordered_multimap / multiset", "repeated keys allowed"]] },
+    pair: { what: "pair bundles exactly two values (first, second); tuple bundles any fixed number. Both compare lexicographically — handy for sorting and heaps.", kinds: [["pair<A, B>", "two values"], ["tuple<A, B, C…>", "any fixed number of values"]] },
+    bits: { what: "bitset is a fixed-length array of bits with fast whole-array operations; the builtins count and locate bits in plain integers." },
+    sort: { what: "The sorting algorithms in <algorithm>: full sort, stable sort, partial sort (top k) and selection of the k-th element." },
+    bsearch: { what: "Binary search on any SORTED range: find the first element ≥ x, the first > x, or whether x exists — in O(log n)." },
+    algo: { what: "Ready-made one-liners over iterator ranges — min/max, sums, counting, dedupe, rotate, permutations, gcd, set operations." },
+    math: { what: "How integer division and modulo behave in C++, plus <cmath> functions and fast modular exponentiation." }
+  },
+  java: {
+    basics: { what: "Java’s two worlds — primitives (int, long) and objects (Integer, Long) — plus limits, overflow and fast I/O." },
+    string: { what: "String is immutable text; StringBuilder is a mutable buffer for building strings efficiently; Character has the per-char helpers.", kinds: [["String", "immutable, safe to share"], ["StringBuilder", "mutable, fast appends (not thread-safe)"], ["StringBuffer", "synchronized StringBuilder — rarely needed"]] },
+    arrays: { what: "Fixed-length arrays (int[], int[][]) and the java.util.Arrays helpers to sort, search, fill, copy and print them." },
+    list: { what: "ArrayList is Java’s resizable array (like C++ vector): O(1) access by index, amortised O(1) add at the end.", kinds: [["ArrayList<T>", "resizable array — the default"], ["LinkedList<T>", "doubly linked; O(1) at the ends, O(n) by index"], ["List.of(…)", "immutable list"]] },
+    collections: { what: "java.util.Collections: static helpers that work on any List or Collection — sort, reverse, max/min, frequency, swap, read-only views." },
+    deque: { what: "ArrayDeque is a resizable circular array that works as a stack (push/pop), a queue (offer/poll) or a double-ended queue — faster than Stack and LinkedList." },
+    pq: { what: "PriorityQueue is a binary heap that always hands you the SMALLEST element (by natural order or your Comparator). Other elements are not sorted." },
+    hashmap: { what: "HashMap maps keys to values with average O(1) operations; HashSet stores unique elements (it is a HashMap underneath). No order.", kinds: [["HashMap<K, V>", "key → value, no order"], ["HashSet<T>", "unique elements, no order"]] },
+    linked: { what: "LinkedHashMap / LinkedHashSet are hash tables that also remember order — insertion order, or access order (perfect for an LRU cache).", kinds: [["LinkedHashMap<K, V>", "map with predictable order"], ["LinkedHashSet<T>", "set with insertion order"]] },
+    tree: { what: "TreeMap keeps keys sorted (key → value); TreeSet keeps unique elements sorted. Both answer floor / ceiling / first / last in O(log n).", kinds: [["TreeMap<K, V>", "sorted map — floorKey, ceilingKey, headMap"], ["TreeSet<T>", "sorted unique set — floor, ceiling, first, last"]] },
+    pair: { what: "Java has no built-in Pair — these are the practical ways to hold two or more values together (and use them as map keys)." },
+    streams: { what: "Streams are lazy pipelines (filter → map → collect) over collections — great for one-line conversions, slower in hot loops." },
+    math: { what: "Math helpers, Integer/Long bit methods and BigInteger for numbers beyond 64 bits." },
+    sorting: { what: "How Java orders objects: Comparable gives a class its natural order; a Comparator defines any custom order." },
+    search: { what: "Binary search helpers in Java — and the lower/upper-bound loop you must write yourself, since Java has no lower_bound." }
+  },
+  py: {
+    basics: { what: "Python’s number rules (unbounded ints, floor division) and the built-in functions you use in every solution." },
+    str: { what: "str is an immutable sequence of Unicode characters with rich methods for splitting, joining, searching and formatting." },
+    list: { what: "list is Python’s dynamic array: O(1) indexing and append/pop at the end. It is also your stack." },
+    tuple: { what: "An immutable, fixed-length sequence. Hashable (if its items are), so it works as a dict key, set element or heap entry.", kinds: [["tuple", "immutable sequence"], ["namedtuple", "tuple with named fields"]] },
+    deque: { what: "collections.deque is a double-ended queue: O(1) append and pop at BOTH ends. Use it for every queue and BFS." },
+    dict: { what: "dict is Python’s hash map: key → value with average O(1) operations, and it remembers insertion order (3.7+)." },
+    counter: { what: "defaultdict creates missing values automatically; Counter counts how many times each item appears. Both are dicts underneath.", kinds: [["defaultdict(factory)", "missing key → factory() is stored"], ["Counter(iterable)", "item → count, missing items count as 0"]] },
+    ordered: { what: "OrderedDict is a dict that can move a key to either end and pop from either end in O(1) — the classic LRU-cache building block." },
+    set: { what: "set is an unordered collection of unique hashable items with O(1) membership and set algebra; frozenset is its immutable, hashable twin.", kinds: [["set", "mutable, unique items"], ["frozenset", "immutable, hashable — usable as a key"]] },
+    heapq: { what: "heapq is a set of functions that treat a plain list as a binary MIN-heap: the smallest item is always at index 0." },
+    bisect: { what: "bisect does binary search on a sorted list: find where x goes (before or after equal items) and insert while keeping the list sorted." },
+    sorting: { what: "sorted() and list.sort() are stable sorts that take a key function — the Pythonic way to sort by any criteria." },
+    itertools: { what: "itertools gives fast, memory-efficient iterators for permutations, combinations, products, prefix sums and grouping." },
+    functools: { what: "functools has memoisation (@cache / @lru_cache), a comparator adapter (cmp_to_key) and reduce." },
+    math: { what: "The math module plus built-in pow(): gcd, exact integer square root, combinatorics, modular power and bit tricks." }
+  }
+};
+
+/* "Under the hood": optional internals for interviews. */
+const INSIDE = {
+  cpp: {
+    io: { impl: "iostream buffering and the C++ integer model", points: [
+      "`ios::sync_with_stdio(false)` stops C++ streams from synchronising with C’s stdio after every operation, so cin/cout use their own buffers.",
+      "`cin.tie(nullptr)` stops cout from being flushed before every cin read.",
+      "`endl` = `'\\n'` + flush. Flushing forces a system call each time.",
+      "int is at least 16 bits and in practice 32; long long is at least 64 bits.",
+      "Signed overflow is undefined behaviour — the compiler may assume it never happens. Unsigned arithmetic wraps modulo 2ⁿ."] },
+    lambda: { impl: "A compiler-generated class with operator()", points: [
+      "Each lambda becomes a unique, unnamed class (a closure type); calling it calls its `operator()`.",
+      "Captured variables become data members: `[=]` copies them, `[&]` stores references (they dangle if the lambda outlives the scope).",
+      "Passed directly to sort, a lambda is usually inlined — faster than a function pointer.",
+      "`std::function` type-erases the lambda: it can heap-allocate and calls through an indirection, which blocks inlining.",
+      "A generic lambda (`auto` parameters) is a templated operator(); the `self` trick passes the lambda to itself so it can recurse."] },
+    string: { impl: "Contiguous char buffer + Small String Optimisation (SSO)", points: [
+      "Holds a pointer, size and capacity, like a vector of chars; the buffer is always NUL-terminated for `c_str()`.",
+      "SSO: short strings are stored inside the string object itself — no heap allocation (up to 15 chars in libstdc++, 22 in libc++ on 64-bit).",
+      "Growth is geometric, so `+=` / `push_back` are amortised O(1).",
+      "`substr` allocates a new string; `string_view` (C++17) gives a read-only window without copying.",
+      "`find` is a straightforward search with no KMP guarantee — worst case O(n·m)."],
+      qa: [["Why can `s = s + c` make a loop O(n²)?", "It builds a brand-new string (copying all n chars) every iteration; `s += c` appends in place."]] },
+    vector: { impl: "Contiguous heap buffer with geometric growth", diagram: R`size = 4, capacity = 4
+[ 5 | 3 | 8 | 1 ]                   push_back(9): no room
+→ allocate a bigger block (2× in libstdc++/libc++), move the 4 elements, free the old one
+[ 5 | 3 | 8 | 1 | 9 | _ | _ | _ ]   size = 5, capacity = 8`, points: [
+      "Internally just three pointers: begin, end of the elements, end of the capacity.",
+      "When full it reallocates to a larger buffer — ×2 in GCC/Clang, ×1.5 in MSVC — and moves every element across.",
+      "Amortised O(1) push_back: with doubling, n pushes copy fewer than 2n elements in total (1 + 2 + 4 + … < 2n).",
+      "Any reallocation invalidates ALL iterators, pointers and references into the vector.",
+      "`reserve(n)` pre-allocates; `clear()` keeps the capacity; `shrink_to_fit()` is only a request.",
+      "Contiguous memory is cache-friendly — in practice a vector often beats a linked list even for middle inserts on small sizes."],
+      qa: [["Why is push_back amortised O(1) and not O(1)?", "Most pushes are O(1), but an occasional reallocation copies everything. Spread over all pushes, the total work is still O(n)."], ["What happens to an iterator after push_back?", "It stays valid only if no reallocation happened (size < capacity before the push)."]] },
+    array: { impl: "A struct wrapping a C array — zero overhead", points: [
+      "The size is a compile-time constant, so there is no heap allocation and no size field.",
+      "Unlike a C array it doesn’t decay to a pointer: it can be copied, returned from functions and compared with ==.",
+      "`array<int, N> a{}` value-initialises (zeros); `int a[N];` inside a function is uninitialised garbage.",
+      "Local arrays live on the stack (≈1–8 MB): large ones overflow it — use globals or a vector."] },
+    deque: { impl: "A map (array) of pointers to fixed-size blocks", diagram: R`map:  [ * | * | * ]
+         |   |   └─> [ 7 | 8 | _ | _ ]   ← push_back fills to the right
+         |   └─────> [ 3 | 4 | 5 | 6 ]
+         └─────────> [ _ | _ | 1 | 2 ]   ← push_front fills to the left`, points: [
+      "Elements live in fixed-size blocks (libstdc++: 512 bytes each); a central array of pointers (the “map”) keeps the blocks in order.",
+      "Pushing at either end fills the end block or allocates a new one — elements never move, so it’s O(1).",
+      "Indexing is a two-step lookup (which block, then which slot): O(1) but slower than vector.",
+      "When the map itself fills, only the pointer array is reallocated. References to elements survive pushes at the ends (iterators don’t).",
+      "Not contiguous: no `.data()`. It is the default container behind std::stack and std::queue."] },
+    list: { impl: "Doubly linked nodes around a sentinel node", diagram: R`sentinel ⇄ [3] ⇄ [1] ⇄ [9] ⇄ sentinel     (circular)
+end() is the sentinel; begin() is the node after it`, points: [
+      "Each node is allocated separately: value + prev + next pointers (≈ 2 pointers of overhead per element, poor cache locality).",
+      "libstdc++ uses a circular list with one sentinel node — that sentinel is `end()`.",
+      "insert / erase / splice only rewire pointers: O(1), and iterators to other nodes stay valid.",
+      "`size()` is O(1) since C++11.",
+      "std::sort needs random-access iterators, so list has its own `sort()` — a merge sort, O(n log n)."] },
+    stack: { impl: "Container adaptor over deque (by default)", points: [
+      "An adaptor wraps another container and only exposes push / pop / top. Default is deque; `stack<int, vector<int>>` also works.",
+      "`pop()` returns void for exception safety: returning the removed element by value could throw after it was already removed.",
+      "Costs are those of the underlying container’s push_back / pop_back / back.",
+      "No iteration and no clear() — if you need to inspect it, use a vector as your stack."] },
+    queue: { impl: "Container adaptor over deque (by default)", points: [
+      "Exposes push (back) / pop (front) / front / back only. The underlying container needs pop_front, so deque or list — not vector.",
+      "BFS cost: every vertex is pushed and popped once and every edge looked at once → O(V + E).",
+      "Mark a node visited when you push it, so it can’t be queued twice."] },
+    pq: { impl: "Binary heap stored in a vector (make_heap / push_heap / pop_heap)", diagram: R`        9              index: 0  1  2  3  4  5
+      /   \            array: [9, 5, 8, 1, 3, 4]
+     5     8
+    / \   /            parent(i)   = (i - 1) / 2
+   1   3 4             children(i) = 2i + 1, 2i + 2`, points: [
+      "A complete binary tree packed into an array — no pointers. Every level is full except possibly the last, which fills from the left.",
+      "Heap property (max-heap): every parent ≥ its children. Siblings are unordered, so only the top is known — the array is NOT sorted.",
+      "push: append at the end, then sift up (swap with the parent while larger) → O(log n).",
+      "pop: move the last element to the root, then sift down (swap with the larger child) → O(log n).",
+      "Heapify (building from n elements) sifts down from the last parent (n/2 − 1) back to 0 → O(n), not O(n log n): most nodes are near the bottom and barely move.",
+      "Height = ⌊log₂ n⌋. Heap sort = heapify + n pops: O(n log n), in place, not stable.",
+      "No decrease-key: Dijkstra pushes a new (dist, node) and skips stale entries (lazy deletion) → O((V + E) log V).",
+      "Default comparator is less<T>, which makes a MAX-heap; greater<T> makes a min-heap."],
+      qa: [["Why is building a heap O(n)?", "Half the nodes are leaves (0 moves), a quarter move at most 1 level, an eighth 2 levels… the sum n/4·1 + n/8·2 + … is below n."], ["k-th largest of n numbers?", "Keep a MIN-heap of size k; if a new number is bigger than the top, replace it. O(n log k) time, O(k) space."], ["Heap vs balanced BST (set)?", "Heap: O(1) min/max, O(n) build, compact array — but no search, no ordered iteration. BST: everything in O(log n) and sorted iteration."]] },
+    set: { impl: "Red-black tree (self-balancing binary search tree)", diagram: R`            8(B)
+          /      \
+       4(R)      12(B)
+      /    \         \
+    2(B)   6(B)      15(R)
+
+in-order walk → 2 4 6 8 12 15 (sorted)`, points: [
+      "Each node stores the key, a colour bit and parent/left/right pointers (≈ 3 pointers of overhead per element).",
+      "Binary search tree: left subtree < node < right subtree, so an in-order walk visits keys in sorted order.",
+      "Red-black rules: the root is black, a red node has only black children, and every root-to-leaf path has the same number of black nodes.",
+      "Those rules keep the height ≤ 2·log₂(n + 1), so operations are O(log n) in the WORST case — not just on average.",
+      "Insert needs at most 2 rotations, erase at most 3, plus recolouring.",
+      "multiset is the same tree allowing equal keys; equal elements sit next to each other in order.",
+      "There is no k-th element / rank query (nodes don’t store subtree sizes). GCC’s policy-based `tree` (find_by_order / order_of_key) adds it.",
+      "Elements are const: changing one in place would break the ordering, so you erase and re-insert."],
+      qa: [["set vs unordered_set?", "set: sorted, O(log n) guaranteed, floor/ceiling queries. unordered_set: no order, O(1) average, O(n) worst."], ["Red-black vs AVL?", "AVL is more strictly balanced (faster lookups); red-black does fewer rotations on updates, which is why std::set uses it."]] },
+    map: { impl: "The same red-black tree, storing pair<const Key, Value>", points: [
+      "map and set share one tree implementation (libstdc++ `_Rb_tree`); the node holds a pair and is ordered by key only.",
+      "`m[k]` = search, and if missing, insert a default-constructed value — that’s why it needs a default constructor.",
+      "Each step compares keys, so string keys cost O(key length) per comparison.",
+      "C++17 `extract` lets you change a key without reallocating the node."] },
+    umap: { impl: "Hash table with separate chaining", diagram: R`bucket = hash(key) % bucket_count      (5 buckets)
+[0] → (10, a) → (5, c)      ← collision: same bucket
+[1] → (11, b)
+[2]
+[3] → (8, d)
+[4]
+load factor = size / buckets = 4 / 5 = 0.8`, points: [
+      "`hash(key) % bucket_count` picks a bucket; each bucket is a chain of nodes (libstdc++ threads all nodes through one singly linked list).",
+      "Load factor = size / bucket_count. Above max_load_factor (default 1.0) the table rehashes into roughly twice as many buckets: O(n) once, amortised O(1).",
+      "Collisions make a bucket’s chain long; adversarial keys can put everything in one bucket → O(n) per operation.",
+      "libstdc++’s `std::hash<int>` is the identity function, which is easy to attack — a random splitmix64 hash fixes it.",
+      "Rehashing invalidates iterators but NOT pointers/references to elements (nodes don’t move).",
+      "Node-based: more memory and cache misses than open-addressing tables (e.g. Abseil’s flat_hash_map)."],
+      qa: [["Why is the worst case O(n)?", "If many keys hash to the same bucket, lookup walks that whole chain."], ["How would you speed it up?", "`reserve(n)` to avoid rehashing, and a better hash function."]] },
+    pair: { impl: "A plain struct with two public members", points: [
+      "No heap allocation and no overhead beyond its members (plus alignment padding).",
+      "Comparison operators are defined lexicographically: first, then second.",
+      "tuple stores its elements in a recursive structure; `get<i>` is resolved at compile time (zero cost).",
+      "For more than two meaningful fields, a named struct reads better than `.first.second`."] },
+    bits: { impl: "An array of 64-bit machine words", points: [
+      "bitset<N> stores N bits in ⌈N/64⌉ words.",
+      "`&`, `|`, `^` and shifts work a whole word at a time → N/64 operations — the “/64 speed-up” used in DP and graph problems.",
+      "`count()` and `__builtin_popcount` compile to the hardware POPCNT instruction when it’s available.",
+      "N is fixed at compile time; for a runtime size use vector<bool> (also bit-packed)."] },
+    sort: { impl: "std::sort = introsort (quicksort + heapsort + insertion sort)", points: [
+      "Introsort starts as quicksort (median-of-3 pivot) and switches to heapsort if the recursion gets deeper than about 2·log₂ n → O(n log n) worst case.",
+      "Small partitions (≤ 16 elements) are finished with insertion sort, which is fastest on tiny ranges.",
+      "Not stable; uses O(log n) stack space.",
+      "stable_sort is a merge sort with an O(n) buffer; without the buffer it falls back to an in-place O(n log² n) version.",
+      "partial_sort is heap-based: O(n log k). nth_element is introselect (quickselect + fallback): O(n) on average.",
+      "Comparators must be a strict weak ordering: cmp(a, a) is false and it’s transitive. Breaking that (e.g. using <=) can read out of bounds or loop forever."],
+      qa: [["Is std::sort stable?", "No — use stable_sort when equal elements must keep their order."]] },
+    bsearch: { impl: "Repeated halving of a half-open range [first, last)", points: [
+      "lower_bound keeps a count of remaining elements: compare the middle one; if it is < x jump past it, otherwise keep the left half.",
+      "On random-access iterators: O(log n) comparisons and O(1) jumps. On list/set iterators the comparisons are still O(log n) but advancing costs O(n).",
+      "Think in “first position where the predicate becomes true” — that’s exactly partition_point and the binary-search-on-the-answer pattern."] },
+    algo: { impl: "Function templates over iterator ranges", points: [
+      "Algorithms never change a container’s size: remove / unique shift the kept elements forward and return a new logical end — you must erase the tail.",
+      "Iterator categories (input → forward → bidirectional → random access) decide which algorithms you can use and how fast they are.",
+      "next_permutation: from the right find the first a[i] < a[i+1], swap a[i] with the rightmost element bigger than it, then reverse the suffix. O(n) worst, amortised O(1).",
+      "accumulate’s result type is the type of the initial value — 0 means int.",
+      "std::gcd uses Euclid’s algorithm: O(log min(a, b))."] },
+    math: { impl: "Two’s complement integers and IEEE-754 doubles", points: [
+      "Integers are two’s complement (guaranteed since C++20); signed overflow is still undefined behaviour.",
+      "double has a 53-bit mantissa: integers are exact only up to 2⁵³ ≈ 9·10¹⁵, so big long longs lose precision in sqrt/pow.",
+      "Fast power (square-and-multiply) walks the bits of the exponent: O(log e) multiplications.",
+      "With a modulus above about 3·10⁹, a·b can overflow 64 bits — use __int128 for the product."] }
+  },
+  java: {
+    basics: { impl: "Primitives, wrapper objects and the Integer cache", points: [
+      "The 8 primitives live directly in variables and arrays. Generics can only hold objects, so List<Integer> boxes every value.",
+      "Autoboxing calls Integer.valueOf, which caches −128…127 — that’s why `==` seems to work for small numbers and fails for large ones.",
+      "An Integer object is about 16 bytes plus a 4–8 byte reference, versus 4 bytes for an int: List<Integer> uses several times the memory of int[].",
+      "Unboxing calls intValue(), so a null Integer throws NullPointerException.",
+      "Scanner parses with regular expressions (slow); BufferedReader reads 8 KB chunks."] },
+    string: { impl: "byte[] + encoding flag (Compact Strings, Java 9+)", points: [
+      "Since Java 9 a String stores Latin-1 text as 1 byte per char, otherwise UTF-16 (2 bytes).",
+      "Immutable: safe to share and use as a key; hashCode is computed once and cached.",
+      "String literals are interned in the string pool, so `==` can be true for literals and false for runtime-built strings — always use equals.",
+      "substring copies the characters (since Java 7u6): O(k).",
+      "StringBuilder grows its array to (old × 2) + 2 when full → amortised O(1) append."] },
+    arrays: { impl: "Arrays.sort: Dual-Pivot Quicksort for primitives, TimSort for objects", points: [
+      "int[] is one contiguous block; Object[] holds references to objects scattered on the heap.",
+      "Primitives use Dual-Pivot Quicksort (two pivots → three partitions), with insertion sort for tiny ranges. Older JDKs could hit O(n²) on crafted inputs; newer ones add a heapsort fallback.",
+      "Objects use TimSort because it is STABLE — for primitives stability is invisible, so the faster unstable sort is used.",
+      "fill / copyOf / copyOfRange use System.arraycopy, a native block copy."] },
+    list: { impl: "Object[] elementData + size, grows by 1.5×", points: [
+      "The default capacity of 10 is allocated on the first add.",
+      "When full: newCapacity = old + old/2 (1.5×), then copy → amortised O(1) add.",
+      "add(i, x) / remove(i) shift the tail with System.arraycopy → O(n − i).",
+      "It stores references, so every int is boxed into an Integer.",
+      "A modCount field counts structural changes; iterators check it and throw ConcurrentModificationException (fail-fast).",
+      "LinkedList uses a separate node per element: O(1) at the ends, O(n) get(i) — rarely faster in practice."] },
+    collections: { impl: "Thin wrappers over the list’s own operations", points: [
+      "Collections.sort(list) calls list.sort(null); for ArrayList that sorts the backing array in place with TimSort.",
+      "binarySearch uses index access on RandomAccess lists (ArrayList) and an iterator walk otherwise.",
+      "shuffle is Fisher–Yates: O(n).",
+      "unmodifiableList is a read-only VIEW — changes to the original show through.",
+      "nCopies stores one element and a count: O(1) memory."] },
+    deque: { impl: "Circular buffer with head and tail indices", diagram: R`capacity 8, head = 6, tail = 2
+index:  0   1   2   3   4   5   6   7
+       [c] [d] [ ] [ ] [ ] [ ] [a] [b]
+order:  a b c d   (head → wraps around → tail)`, points: [
+      "Elements live in an Object[]; head and tail indices wrap around modulo the capacity, so neither end ever needs shifting.",
+      "When full it grows (doubles while small, +50% when large) and copies the elements in order → amortised O(1).",
+      "null isn’t allowed because poll/peek use null to mean “empty”.",
+      "Faster than LinkedList (no node per element) and Stack (no synchronisation)."] },
+    pq: { impl: "Binary min-heap in an Object[] array", diagram: R`        1              array: [1, 3, 2, 7, 4, 5]
+      /   \
+     3     2           parent(i)   = (i - 1) >>> 1
+    / \   /            children(i) = 2i + 1, 2i + 2
+   7   4 5`, points: [
+      "Same array heap as everywhere: a complete binary tree packed into an array, smallest element at index 0.",
+      "offer → place at the end and siftUp; poll → move the last element to the root and siftDown: both O(log n).",
+      "Constructing from a collection heapifies bottom-up in O(n).",
+      "The iterator (and toString) walk the array in storage order — NOT sorted.",
+      "remove(Object) / contains are a linear scan → O(n).",
+      "Grows ×2 while small (< 64), then ×1.5. Not thread-safe (PriorityBlockingQueue is)."],
+      qa: [["Why is heapify O(n)?", "Most nodes are near the bottom and sift down only a level or two; summed over all levels the work is below 2n."], ["How do you update a priority?", "remove(obj) + offer(obj) is O(n); better: push a new entry and ignore stale ones when they are polled."]] },
+    hashmap: { impl: "Array of buckets; long chains turn into red-black trees", diagram: R`table length 8:  index = (h ^ (h >>> 16)) & 7
+[0] → ("b", 3)
+[1]
+[2] → ("a", 1) → ("q", 9)     ← collision chain
+[3] …
+resize (×2) when size > 0.75 × 8 = 6`, points: [
+      "The table length is always a power of two; index = (h ^ (h >>> 16)) & (n − 1). The XOR mixes the high bits into the low ones.",
+      "Default capacity 16, load factor 0.75: when size > 0.75 × capacity the table doubles and each entry moves to index i or i + oldCapacity.",
+      "Collisions form a linked list in the bucket; a bucket with 8+ entries (once the table has ≥ 64 slots) becomes a red-black tree → worst O(log n).",
+      "HashSet is a HashMap whose keys are your elements and whose values are a shared dummy object.",
+      "Keys must keep equals/hashCode stable: mutating a key after inserting it makes it unfindable.",
+      "Iteration visits every bucket: O(capacity + n)."],
+      qa: [["What happens on a collision?", "Both entries share the bucket (linked list, or a tree if the bucket gets large); lookups compare hash, then equals."], ["Why must equals and hashCode agree?", "Equal objects must land in the same bucket, otherwise get() looks in the wrong place."]] },
+    linked: { impl: "HashMap + a doubly linked list through all entries", points: [
+      "Every entry also has before/after pointers, linking all entries in insertion order.",
+      "With accessOrder = true, get/put moves the entry to the tail: the tail is the most recently used, the head the eldest.",
+      "removeEldestEntry is called after each put — return true to evict the head. That’s an O(1) LRU cache.",
+      "Iteration follows the list: O(n), no empty buckets."] },
+    tree: { impl: "Red-black tree", points: [
+      "A self-balancing BST: height ≤ 2·log₂(n + 1), so get/put/remove are O(log n) in the worst case.",
+      "Order comes from compareTo or your Comparator — equals() is NOT used: compare() == 0 means “same key”.",
+      "floorKey / ceilingKey / higherKey descend the tree once: O(log n).",
+      "headMap / tailMap / subMap are live views, not copies.",
+      "No index or rank access; for “k-th smallest” you need an augmented tree or a Fenwick tree over values.",
+      "TreeSet is a TreeMap with a dummy value."],
+      qa: [["TreeMap vs HashMap?", "TreeMap: sorted, O(log n), floor/ceiling. HashMap: unordered, O(1) average."]] },
+    pair: { impl: "Records: final classes with final fields and generated methods", points: [
+      "A record auto-generates the constructor, accessors (x(), y()), equals, hashCode and toString.",
+      "Arrays use identity equality: two int[] with the same contents are different HashMap keys.",
+      "Map.entry is immutable and rejects null.",
+      "Every pair object costs a header (≈12–16 bytes) plus fields; in hot paths, pack two ints into a long: `((long) a << 32) | (b & 0xffffffffL)`."] },
+    streams: { impl: "A pipeline of lazy stages pulled by a terminal operation", points: [
+      "Intermediate operations (filter, map, sorted) are lazy — nothing runs until a terminal operation (collect, sum, forEach).",
+      "Elements flow one at a time through all stages, except stateful ones (sorted, distinct) which buffer everything: O(n) memory.",
+      "IntStream / LongStream avoid boxing.",
+      "The lambda and iterator machinery makes streams noticeably slower than plain loops in tight code."] },
+    math: { impl: "Two’s complement ints; BigInteger = int[] magnitude + sign", points: [
+      "int overflow wraps silently — no exception (use Math.addExact to detect it).",
+      "`>>` keeps the sign (arithmetic shift), `>>>` fills with zeros (logical shift).",
+      "Shift distances are masked: for int, `x << 33` equals `x << 1`.",
+      "Integer.bitCount and numberOfTrailingZeros are JIT intrinsics (single CPU instructions).",
+      "BigInteger is immutable — every operation allocates. Multiplication switches from schoolbook to Karatsuba and Toom-Cook for large numbers."] },
+    sorting: { impl: "TimSort for objects, Dual-Pivot Quicksort for primitives", points: [
+      "TimSort finds natural runs (ascending, or strictly descending which it reverses), extends short runs with binary insertion sort, then merges them.",
+      "Galloping mode speeds up merges when one run keeps winning.",
+      "Stable; O(n) on already-sorted input, O(n log n) worst case, up to n/2 temporary space.",
+      "An inconsistent comparator can throw “Comparison method violates its general contract!”."] },
+    search: { impl: "Arrays.binarySearch = the classic halving loop", points: [
+      "Returns the index if found, otherwise −(insertionPoint) − 1, so the result is negative exactly when the key is missing.",
+      "With duplicates, any matching index can come back.",
+      "mid = (low + high) >>> 1 avoids the overflow bug that famously sat in the JDK’s binarySearch until 2006.",
+      "TreeSet.ceiling / floor walk down the red-black tree: O(log n)."] }
+  },
+  py: {
+    basics: { impl: "Everything is an object; ints have arbitrary precision", points: [
+      "Every value is a heap object with a reference count and a type pointer — a small int is about 28 bytes.",
+      "Ints −5…256 are cached singletons, which is why `is` sometimes “works” on numbers.",
+      "Big ints are arrays of 30-bit digits: no overflow, but arithmetic gets slower as numbers grow.",
+      "`//` floors and `%` takes the divisor’s sign, so (a // b) * b + a % b == a always holds.",
+      "CPython interprets bytecode; built-ins (sum, sorted, max, map) run in C — prefer them to manual loops."] },
+    str: { impl: "Compact Unicode array (PEP 393): 1, 2 or 4 bytes per character", points: [
+      "CPython chooses the narrowest width that fits the widest character (ASCII/Latin-1 → 1 byte each).",
+      "Fixed width makes s[i] O(1); slicing copies the characters.",
+      "Immutable: hashable, and the hash is cached after the first use.",
+      "`in` / find use a fast-search algorithm; since 3.10, long patterns use the two-way algorithm (linear worst case).",
+      "`''.join(parts)` adds up the total length first, then copies once: O(total length)."] },
+    list: { impl: "Array of object pointers with ~1.125× over-allocation", points: [
+      "A list stores pointers to objects, so items can be any type (and numbers are separate objects).",
+      "Growth adds about 1/8 extra plus a constant → amortised O(1) append.",
+      "pop() at the end is O(1); insert(0, x) / pop(0) shift every pointer → O(n).",
+      "`x in lst` compares items one by one: O(n).",
+      "sort() is Timsort: stable, O(n) on already-sorted data, up to n/2 extra pointers.",
+      "Slices copy references (shallow). `[[0] * m] * n` repeats one inner list n times."] },
+    tuple: { impl: "A fixed array of references, allocated once", points: [
+      "No over-allocation, so a tuple is smaller than the equivalent list.",
+      "hash(t) combines the items’ hashes (an xxHash-style mix since 3.8); it is recomputed each time: O(n).",
+      "Comparison is lexicographic, item by item.",
+      "namedtuple is a tuple subclass with properties for the fields — no per-instance dict, same memory as a tuple."] },
+    deque: { impl: "Doubly linked list of 64-item blocks", diagram: R`[block 64] ⇄ [block 64] ⇄ [block 64]
+   ↑ appendleft fills here     ↑ append fills here`, points: [
+      "Items live in blocks of 64 pointers linked in both directions.",
+      "append / appendleft fill the end block or allocate a new one: O(1), nothing shifts.",
+      "Indexing walks blocks from the nearer end: O(1) near the ends, O(n) in the middle.",
+      "With maxlen, adding to one end drops an item from the other automatically.",
+      "append and popleft are thread-safe, so deque is also used as a simple queue between threads."] },
+    dict: { impl: "Open addressing + a compact entries array (3.6+)", diagram: R`indices: [ -, 1, -, 0, -, 2, -, - ]   ← slot from hash & 7, plus probing
+entries: 0: (hash, "b", 2)
+         1: (hash, "a", 1)            ← kept in insertion order
+         2: (hash, "c", 3)`, points: [
+      "Two arrays: a sparse index table of small integers, and a dense entries array of (hash, key, value) in insertion order — that’s why dicts are ordered and compact.",
+      "Open addressing: a collision probes another slot, j = (5·j + 1 + perturb) mod size, with perturb feeding in the high bits of the hash. No linked chains.",
+      "The table resizes once it is about 2/3 full → amortised O(1) inserts.",
+      "Deleting leaves a dummy slot (tombstone); the next resize cleans them up.",
+      "hash(int) is the int itself (except −1), so crafted integer keys can collide → O(n) worst case. Strings are hashed with a per-process random seed."],
+      qa: [["Why are dict lookups O(1) on average?", "The hash points almost directly at the slot; with ≤ 2/3 load, the expected number of probes is a small constant."], ["Why can’t lists be dict keys?", "They are mutable: if a key’s contents changed, its hash would change and the entry would be lost."]] },
+    counter: { impl: "Both are dict subclasses using __missing__", points: [
+      "defaultdict overrides __missing__: d[k] for a missing key calls default_factory() and STORES the result. get() and `in` don’t trigger it.",
+      "Counter.__missing__ returns 0 WITHOUT inserting the key.",
+      "most_common(k) uses heapq.nlargest → O(n log k); most_common() with no argument sorts everything: O(n log n).",
+      "Counter arithmetic (+, -, &, |) builds a new Counter and drops counts ≤ 0."] },
+    ordered: { impl: "dict + a doubly linked list of keys (in C)", points: [
+      "Plain dicts are ordered since 3.7, but OrderedDict adds O(1) move_to_end and popitem(last=False).",
+      "Equality is order-sensitive between OrderedDicts; plain dict equality ignores order.",
+      "It uses more memory than a dict because of the extra links.",
+      "functools.lru_cache itself is built the same way: a dict plus a circular doubly linked list."] },
+    set: { impl: "Open-addressing hash table of keys only", points: [
+      "Like a dict without values. Collisions first check a few neighbouring slots (cache-friendly linear probing), then jump using the hash bits.",
+      "It resizes when about 60% full.",
+      "a & b iterates over the smaller set: O(min(n, m)); a | b copies one set and adds the other: O(n + m).",
+      "frozenset is immutable and hashable (its hash is cached).",
+      "pop() removes an arbitrary element (whatever comes first in the table)."] },
+    heapq: { impl: "Array binary heap on a plain list — min at index 0", diagram: R`        1              list: [1, 3, 2, 7, 4, 5]
+      /   \
+     3     2           children of k: 2k + 1, 2k + 2
+    / \   /            invariant: h[k] <= both children
+   7   4 5`, points: [
+      "Invariant: h[k] <= h[2k+1] and h[k] <= h[2k+2]. h[0] is the smallest; the list as a whole is NOT sorted.",
+      "heappush appends, then moves the item up towards the root: O(log n).",
+      "heappop moves the last item to the root and sifts it down (CPython goes to a leaf first, then bubbles up — fewer comparisons): O(log n).",
+      "heapify works bottom-up from the last parent: O(n).",
+      "Tuples compare item by item, so (priority, counter, item) gives stable ties and never compares the items themselves.",
+      "No decrease-key — push the new priority and skip stale entries when popped (lazy deletion).",
+      "nlargest/nsmallest keep a k-sized heap: O(n log k). For k = 1 use min/max; when k is close to n, sorted() is faster."],
+      qa: [["Why is heapify O(n)?", "Most nodes sit near the bottom and sift down only a little; the total work sums to under 2n."], ["How do you get a max-heap?", "Push negated numbers (or (-priority, item)); Python 3.14 adds heappush_max / heappop_max."]] },
+    bisect: { impl: "A halving loop implemented in C", points: [
+      "bisect_left returns the position before any equal items, bisect_right the position after them.",
+      "insort = bisect (O(log n)) + list.insert (O(n) memory shift — fast in practice, but still O(n)).",
+      "With key= (3.10+), the key is applied to the list items, NOT to x — pass key(x) yourself.",
+      "The standard library has no balanced BST. SortedList (sortedcontainers) keeps a list of sorted sub-lists of ~1000 items, giving fast O(log n)-like updates."] },
+    sorting: { impl: "Timsort (powersort merge policy since 3.11)", points: [
+      "Finds natural runs, extends short ones with binary insertion sort (to 32–64 items), then merges them; galloping speeds up lopsided merges.",
+      "Stable: equal keys keep their order, so you can sort by a secondary key first and the primary key second.",
+      "The key function is called exactly once per element (decorate–sort–undecorate).",
+      "O(n) on sorted or reverse-sorted input, O(n log n) worst case, up to n/2 extra space.",
+      "cmp_to_key wraps a comparator into key objects — it works, but is slower than a plain key."] },
+    itertools: { impl: "Lazy iterators implemented in C", points: [
+      "Items are produced on demand: O(1) memory — except permutations / combinations / product, which first store the input as a tuple (O(n)).",
+      "groupby only groups CONSECUTIVE equal keys; a group shares the main iterator, so consume it before moving on.",
+      "Iterators are single-use: once exhausted they yield nothing.",
+      "permutations(n, r) yields n!/(n−r)! items and combinations C(n, r) — only feasible for small n (≈ n ≤ 10 for full permutations)."] },
+    functools: { impl: "lru_cache: dict keyed by the arguments + a circular linked list (in C)", points: [
+      "The cache key is built from the positional and keyword arguments — they must be hashable.",
+      "maxsize=None (or @cache) skips the LRU bookkeeping: just a dict, the fastest option.",
+      "Memoised recursion still recurses: depth is limited by sys.getrecursionlimit() (default 1000) and the C stack.",
+      "cache_info() reports hits and misses; cache_clear() resets it.",
+      "cmp_to_key returns a small class whose __lt__ calls your cmp; reduce is a simple left fold."] },
+    math: { impl: "C library wrappers + exact big-integer algorithms", points: [
+      "math.gcd uses Euclid’s algorithm (Lehmer’s variant for big numbers): O(log min(a, b)) steps.",
+      "math.isqrt uses integer Newton iteration — exact, no float rounding errors.",
+      "pow(b, e, m) is square-and-multiply over the bits of e: O(log e) multiplications.",
+      "comb / perm / factorial are exact big-int results (factorial uses divide and conquer).",
+      "Floats have a 53-bit mantissa: integers above 2⁵³ aren’t exact as floats.",
+      "Ints behave like infinite two’s complement for bit operations: ~x == −x − 1."] }
+  }
+};
+
 /* Cross-language map: [concept, C++, Java, Python] */
 const MAP = [
   ['Dynamic array', 'vector<T>', 'ArrayList<T>', 'list'],
@@ -1758,12 +2194,13 @@ const MAP = [
 
   function card(i) {
     const key = lang + '-' + i.id, isDone = !!(done[lang] || {})[i.id], isClosed = !!closed[key];
-    const many = i.ops.length > OPS_PREVIEW + 2, sp = (SPACE[lang] || {})[i.id] || {}, cx = (CX[lang] || {})[i.id] || [];
+    const many = i.ops.length > OPS_PREVIEW + 2, sp = (SPACE[lang] || {})[i.id] || {}, cx = (CX[lang] || {})[i.id] || [], ab = (ABOUT[lang] || {})[i.id], ins = (INSIDE[lang] || {})[i.id];
     const ops = i.ops.map((o, n) => `<div class="op${many && n >= OPS_PREVIEW ? ' extra hide' : ''}" data-text="${esc((o[0] + ' ' + o[1]).toLowerCase())}"><div class="sig">${esc(o[0])}</div><div class="desc">${rich(o[1])}</div><div class="cost">${o[2] ? `<span class="big ${costClass(o[2])}" title="time">${esc(o[2])}</span>` : ''}${sp[o[0]] ? `<span class="big spc" title="extra space">S: ${esc(sp[o[0]])}</span>` : ''}</div></div>`).join('');
-    const text = [i.t, i.inc, i.use, ...i.ops.flat(), ...cx.flat(), ...(i.tips || []), i.code || ''].join(' ').toLowerCase();
+    const text = [i.t, i.inc, i.use, ...i.ops.flat(), ...cx.flat(), ab ? ab.what : '', ...((ab && ab.kinds) || []).flat(), ins ? ins.impl : '', ...((ins && ins.points) || []), ...(i.tips || []), i.code || ''].join(' ').toLowerCase();
     return `<article class="card${isDone ? ' done' : ''}${isClosed ? ' closed' : ''}" id="${key}" data-id="${i.id}" data-text="${esc(text)}">
-      <div class="card-h" data-act="toggle"><div class="em">${i.icon}</div><div style="min-width:0"><h3>${esc(i.t)}</h3><div class="use">${rich(i.use)}</div></div>${isDone ? '<span class="ok">✓ revised</span>' : ''}<span class="chev">▾</span></div>
+      <div class="card-h" data-act="toggle"><div class="em">${i.icon}</div><div style="min-width:0"><h3>${esc(i.t)}</h3><div class="use">${rich(i.use)}</div></div>${isDone ? '<span class="ok">✓ revised</span>' : ''}${ins ? `<button class="hood-btn" data-act="hood" title="How it works internally (optional)">🔬<span> Under the hood</span></button>` : ''}<span class="chev">▾</span></div>
       <div class="card-b">
+        ${ab ? `<div class="about"><p><b>What it is:</b> ${rich(ab.what)}</p>${ab.kinds ? `<div class="kinds">${ab.kinds.map(k => `<code>${esc(k[0])}</code><span>${rich(k[1])}</span>`).join('')}</div>` : ''}</div>` : ''}
         <div class="meta">${i.inc && i.inc !== 'checklist' ? `<button class="inc" data-copy="${esc(i.inc)}" title="Copy">${esc(i.inc)}</button>` : ''}<span class="cx">${i.ops.length} entries</span></div>
         ${cx.length ? `<div class="cxs"><span class="h">Complexity · time &amp; space</span>${cx.map(c => `<span class="cxc${/space/i.test(c[0]) ? ' space' : ''}">${/space/i.test(c[0]) ? '💾' : '⏱'} ${esc(c[0])} <b>${esc(c[1])}</b></span>`).join('')}</div>` : ''}
         <div class="ops">${ops}${many ? `<button class="more-ops" data-act="more">Show all ${i.ops.length} ▾</button>` : ''}</div>
@@ -1811,6 +2248,8 @@ const MAP = [
     const el = e.target.closest('[data-act]'); if (!el) return;
     const c = el.closest('.card'), act = el.dataset.act;
     if (act === 'toggle') { c.classList.toggle('closed'); if (c.classList.contains('closed')) closed[c.id] = 1; else delete closed[c.id]; store.set('closed', closed); }
+    else if (act === 'hood') { openHood(c.dataset.id); }
+    else if (act === 'close-hood') { closeHood(); }
     else if (act === 'more') { c.classList.add('all'); $$('.op.extra', c).forEach(r => r.classList.remove('hide')); el.remove(); }
     else if (act === 'copy-code') { const it = items(lang).find(i => i.id === c.dataset.id); toast(await copy(it.code) ? 'Code copied' : 'Copy failed'); }
     else if (act === 'done') { const d = done[lang] = done[lang] || {}; if (d[c.dataset.id]) delete d[c.dataset.id]; else d[c.dataset.id] = 1; store.set('done', done); const y = window.scrollY; render(); window.scrollTo(0, y); }
@@ -1818,16 +2257,32 @@ const MAP = [
     else if (act === 'code') { showCode = !showCode; store.set('code', showCode); render(); }
     else if (act === 'expand' || act === 'collapse') { $$('.card[data-id]').forEach(k => { k.classList.toggle('closed', act === 'collapse'); if (act === 'collapse') closed[k.id] = 1; else delete closed[k.id]; }); store.set('closed', closed); }
   });
+  let hoodReturn = null;
+  function openHood(id) {
+    const it = items(lang).find(i => i.id === id), d = (INSIDE[lang] || {})[id]; if (!it || !d) return;
+    hoodReturn = document.activeElement;
+    $('#hood-sheet').innerHTML = `<div class="sheet-h"><div class="em">${it.icon}</div><div style="min-width:0"><h3 id="hood-t">${esc(it.t)} — under the hood</h3><div class="impl">🔬 ${rich(d.impl)}</div></div><button class="icon-btn x" data-act="close-hood" aria-label="Close">✕</button></div>
+      <div class="sheet-b"><p class="opt">Optional deep dive — what the ${esc(DATA[lang].name)} library does internally, and the terms interviewers expect you to know.</p>
+      ${d.diagram ? `<h4>Picture it</h4><pre class="diagram">${esc(d.diagram)}</pre>` : ''}
+      <h4>Key points</h4><ul class="pts">${d.points.map(p => `<li>${rich(p)}</li>`).join('')}</ul>
+      ${d.qa && d.qa.length ? `<h4>Interview questions</h4>${d.qa.map(q => `<details><summary>${rich(q[0])}</summary><p>${rich(q[1])}</p></details>`).join('')}` : ''}</div>`;
+    $('#hood').hidden = false; document.body.classList.add('modal-open');
+    $('#hood-sheet').scrollTop = 0; $('#hood .x').focus();
+  }
+  function closeHood() { $('#hood').hidden = true; document.body.classList.remove('modal-open'); if (hoodReturn && hoodReturn.focus) hoodReturn.focus(); }
+  $('#hood').addEventListener('click', e => { if (e.target.id === 'hood') closeHood(); });
   function setLang(l) {
     if (!LANGS.includes(l) || l === lang) return;
     lang = l; store.set('lang', l);
     const u = new URL(location.href); u.searchParams.set('lang', l); u.hash = ''; history.replaceState(null, '', u);
+    if (!$('#hood').hidden) closeHood();
     render(); window.scrollTo({ top: 0 });
   }
   let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; applySearch(); if (query) window.scrollTo({ top: 0 }); }, 120); });
   document.addEventListener('keydown', e => {
     const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
     if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); }
+    else if (e.key === 'Escape' && !$('#hood').hidden) { closeHood(); }
     else if (e.key === 'Escape') { if (typing) { $('#q').value = ''; query = ''; applySearch(); $('#q').blur(); } document.body.classList.remove('nav-open'); }
     else if (!typing && !e.metaKey && !e.ctrlKey && ['1', '2', '3'].includes(e.key)) setLang(LANGS[Number(e.key) - 1]);
   });
