@@ -1436,11 +1436,13 @@ label.f { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; fo
   };
 
   /* ───────────────────────────── AI actions (API or copy-paste) ───────────────────────────── */
-  function aiActions(task, label, key) {
+  function aiActions(task, label, key, opts) {
     const k = task + ':' + (key || ''), man = S.manual[k], busy = S.busy === k, ed = canEdit();
+    const copyOnly = !!(opts && opts.copyOnly); // task that only works through copy & paste (e.g. a whole interview in another chat)
     if (!ed) return '<div class="small muted">AI features need edit access.</div>';
-    const api = S.ai.configured ? `<button class="btn sm primary" data-act="ai-run" data-v="${task}" data-key="${esc(key || '')}" ${S.busy ? 'disabled' : ''}>${busy ? '<span class="spinner" style="width:13px;height:13px;border-color:rgba(255,255,255,.5);border-top-color:#fff"></span> Thinking…' : '✨ ' + esc(label)}</button>` : '';
-    return `<div class="row wrap" style="gap:6px">${api}<button class="btn sm ${S.ai.configured ? 'ghost' : ''}" data-act="ai-copy" data-v="${task}" data-key="${esc(key || '')}" title="Copy a ready-made prompt for ChatGPT, Gemini, Claude or any AI chat">📋 ${S.ai.configured ? 'Copy prompt' : 'Copy prompt for a free AI'}</button></div>
+    const api = S.ai.configured && !copyOnly ? `<button class="btn sm primary" data-act="ai-run" data-v="${task}" data-key="${esc(key || '')}" ${S.busy ? 'disabled' : ''}>${busy ? '<span class="spinner" style="width:13px;height:13px;border-color:rgba(255,255,255,.5);border-top-color:#fff"></span> Thinking…' : '✨ ' + esc(label)}</button>` : '';
+    const copyLabel = copyOnly ? (label || 'Copy prompt') : S.ai.configured ? 'Copy prompt' : 'Copy prompt for a free AI';
+    return `<div class="row wrap" style="gap:6px">${api}<button class="btn sm ${S.ai.configured && !copyOnly ? 'ghost' : copyOnly ? 'primary' : ''}" data-act="ai-copy" data-v="${task}" data-key="${esc(key || '')}" title="Copy a ready-made prompt for ChatGPT, Gemini, Claude or any AI chat">📋 ${esc(copyLabel)}</button></div>
       ${man ? `<div class="manual"><ol><li>${man.copied ? '<b>Prompt copied ✓</b>' : 'Copy the prompt below'} — paste it into any AI chat: <span class="free-ai">${FREE_AI.map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${a[0]} ↗</a>`).join('')}</span></li>
           <li>Copy the AI’s ${man.json ? '<b>JSON</b> reply (it starts with { )' : 'whole reply'} and paste it here:</li></ol>
         ${man.copied ? '' : `<textarea class="input mono" readonly style="min-height:110px;font-size:11.5px" data-sel>${esc(man.prompt)}</textarea>`}
@@ -1730,9 +1732,15 @@ label.f { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; fo
         <div class="score mt-s">${['communication', 'correctness', 'optimization', 'problem_solving'].map(x => `<div class="s"><b>${Number(ev.scores[x]) || 0}</b><span class="tiny muted">${x.replace('_', ' ')}</span></div>`).join('')}</div>
         ${ev.summary ? `<p class="mt">${esc(ev.summary)}</p>` : ''}<div class="grid g3 mt-s">${[['strengths', '✅ Strengths'], ['improvements', '🛠 Improve'], ['next_steps', '➡️ Next']].map(x => `<div><div class="sec-t">${x[1]}</div><ul class="small" style="padding-left:18px;margin:0">${(ev[x[0]] || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
         <button class="btn sm mt" data-act="mock-reset">New interview</button></div>` : '';
-    const manual = `<div class="ai-box"><div class="ai-h"><h4>${S.ai.configured ? '…or run it in a free AI chat' : '🎤 Mock interview in any free AI chat'}</h4></div>
-      <p class="small muted mt-xs">Copy the interview prompt, have the whole conversation in ChatGPT / Gemini / Claude, type <b>END</b> when done, then paste the JSON feedback here to record your score.</p>
-      <div class="mt-s">${aiActions('interview_full', '', p.key)}</div></div>`;
+    const manual = `<div class="ai-box"><div class="ai-h"><h4>${S.ai.configured ? '💬 Prefer ChatGPT, Gemini or Claude? Do the interview there' : '🎤 Mock interview in any free AI chat'}</h4></div>
+      <p class="small muted mt-xs">${S.ai.configured ? 'Optional — same interview, but in another AI chat (no API key used).' : 'No API key needed — the interview runs in a free AI chat and your score is saved here.'}</p>
+      <ol class="small mt-s" style="padding-left:20px;margin-bottom:0;line-height:1.7">
+        <li><b>Copy the interview prompt</b> below — it already contains this problem and the interviewer’s rules.</li>
+        <li>Paste it into ChatGPT, Gemini or Claude and <b>answer the interviewer’s questions there</b>, one message at a time.</li>
+        <li>When you’re finished, type <b>END</b>. The AI replies with your scorecard as JSON (it starts with <code>{</code>).</li>
+        <li>Paste that JSON into the box that appears here and press <b>📥 Save answer</b> — your score shows below and is added to your interview history.</li>
+      </ol>
+      <div class="mt-s">${aiActions('interview_full', 'Copy interview prompt', p.key, { copyOnly: true })}</div></div>`;
     if (!canEdit()) return '<div class="notice">Mock interviews need edit access.</div>';
     if (!S.ai.configured) return manual + evHtml;
     return `<div class="ai-box"><div class="ai-h"><h4>🎤 Mock interview with the AI</h4><span class="sp"></span>${chat.length ? '<button class="btn sm ghost" data-act="mock-reset">Restart</button>' : ''}</div>

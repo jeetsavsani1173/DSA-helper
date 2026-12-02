@@ -26,3 +26,10 @@ test('page-layout classes are not restyled by other components (class-name colli
   });
   ok(!/(^|[\s,}])\.info(?![\w-])/.test(css), '.info is reserved for .notice.info — help buttons use .ib');
 });
+test('copy-and-paste-only AI tasks never get a one-click AI button (the server rejects them)', () => {
+  const calls = js.match(/aiActions\('interview_full'[^)]*\)/g) || [];
+  ok(calls.length > 0, 'interview_full card not found');
+  calls.forEach(c => ok(/copyOnly:\s*true/.test(c), 'interview_full must pass { copyOnly: true }: ' + c));
+  const gs = require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'Code.gs'), 'utf8');
+  ok(!/AI_TASKS\s*=\s*\[[^\]]*'interview_full'/.test(gs), 'interview_full is manual-only on the server');
+});
