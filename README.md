@@ -2,6 +2,10 @@
 
 AI-assisted DSA interview prep that runs free in **your own Google account**.
 
+## 🎬 [Watch the 3-minute walkthrough demo](https://drive.google.com/file/d/1G42K8pL_zdR2jCon2qhluILsM0dBqf3N/view?usp=sharing)
+
+New here? See the whole platform in action before you set it up: planner, revision, AI coach, mock interviews and Library Recall.
+
 ## 🚀 [Set up DSA Helper → jeetsavsani1173.github.io/DSA-helper](https://jeetsavsani1173.github.io/DSA-helper/)
 
 A step-by-step setup page: personalise your settings, copy the two files, deploy. About 10 minutes.
